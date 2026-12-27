@@ -293,10 +293,9 @@ def embed_figure_html(fig_stem: str, caption: str) -> str:
             f'<div class="fig-box"><div class="fig-missing">[Figure placeholder: figures/{fig_stem}.png]</div>'
             f'<div class="fig-cap">{caption}</div></div>'
         )
-    b64 = base64.b64encode(png_path.read_bytes()).decode("ascii")
     return (
         f'<figure class="fig-box">'
-        f'<img src="data:image/png;base64,{b64}" alt="{fig_stem}" />'
+        f'<img src="../figures/{fig_stem}.png" alt="{fig_stem}" />'
         f'<figcaption class="fig-cap">{caption}</figcaption>'
         f'</figure>'
     )
@@ -1055,7 +1054,7 @@ def main():
 </body>
 </html>
 """
-    weasyprint.HTML(string=full_html, base_url=str(ROOT.resolve())).write_pdf(str(PDF_PATH))
+    weasyprint.HTML(string=full_html, base_url=str(DOCS_DIR.resolve())).write_pdf(str(PDF_PATH))
     print(f"[OK] Built print-ready White Paper v2.0 PDF: {PDF_PATH} ({PDF_PATH.stat().st_size / 1e6:.2f} MB)")
 
 

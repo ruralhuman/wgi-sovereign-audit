@@ -48,7 +48,7 @@ REL_DIR.mkdir(exist_ok=True)
 def b64_img(path: Path) -> str:
     if not path.exists():
         return ""
-    return "data:image/png;base64," + base64.b64encode(path.read_bytes()).decode("ascii")
+    return f"../figures/{path.name}"
 
 
 def render_pdf_page_to_png(pdf_path: Path, png_path: Path, dpi: int = 300) -> bool:
@@ -1346,7 +1346,7 @@ def build_magazine_explainer() -> Path:
     html_out = DOCS_DIR / "WGI_2026_Visual_Explainer_Magazine.html"
     pdf_out = REL_DIR / "WGI_2026_Visual_Explainer_Magazine_mutursprache-v2.0.pdf"
     html_out.write_text(full_html, encoding="utf-8")
-    weasyprint.HTML(string=full_html, base_url=str(ROOT.resolve())).write_pdf(str(pdf_out))
+    weasyprint.HTML(string=full_html, base_url=str(DOCS_DIR.resolve())).write_pdf(str(pdf_out))
     print(f"  [OK] Saved Magazine HTML: {html_out}")
     print(f"  [OK] Saved Magazine PDF:  {pdf_out} ({pdf_out.stat().st_size / 1e6:.2f} MB)")
     return pdf_out
@@ -1538,7 +1538,7 @@ def build_figure_explainers() -> Path:
 </body></html>"""
 
     pdf_out = REL_DIR / "WGI_2026_Figure_Explainers_mutursprache-v2.0.pdf"
-    weasyprint.HTML(string=html, base_url=str(ROOT.resolve())).write_pdf(str(pdf_out))
+    weasyprint.HTML(string=html, base_url=str(DOCS_DIR.resolve())).write_pdf(str(pdf_out))
     print(f"  [OK] Saved Figure Explainers PDF: {pdf_out} ({pdf_out.stat().st_size / 1e6:.2f} MB)")
     return pdf_out
 
