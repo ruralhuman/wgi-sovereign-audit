@@ -2,22 +2,24 @@
 
 [![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/)
 [![ISSN](https://img.shields.io/badge/ISSN-3056--6541-blue.svg)](https://mutursprache.de)
-[![Release](https://img.shields.io/badge/Release-v2.0.0-18345c.svg)](./RELEASE_NOTES.md)
+[![Release](https://img.shields.io/badge/Release-v2.0.0-18345c.svg)](https://github.com/ruralhuman/wgi-sovereign-audit/releases/tag/v2.0.0)
 
 Open-science replication repository for the forensic methodological audit of the **World Bank Worldwide Governance Indicators (WGI 2026)** Unobserved Components Model (UCM), its correlated-error standard error understatement, and its downstream transmission into **U.S. Millennium Challenge Corporation (MCC)** grant eligibility (`FY2012–FY2027`) and **Fitch Ratings’ Sovereign Rating Model (SRM)** (`April 27, 2026` Master Criteria), accompanied by a full stress test on the **Republic of India (`IND`)**. Companion to the [V-Dem Forensic Methodological Audit Trilogy](https://github.com/ruralhuman/vdem-v16-audit-india).
 
 ---
 
-## Publication Suite (`v2.0.0`)
+## Published White Paper & Companion Suite (`v2.0.0`)
 
-Compiled PDF binaries live under `releases/` (gitignored; verify via `releases/RELEASE_SHA256SUMS.txt`):
+All three publication PDFs and their cryptographic checksum manifest (`RELEASE_SHA256SUMS.txt`) are bundled under GitHub Release **[`v2.0.0`](https://github.com/ruralhuman/wgi-sovereign-audit/releases/tag/v2.0.0)** (PDF binaries are kept out of Git history via `.gitignore`):
 
-| Document | Audience & Scope | Release PDF (`releases/`) | Markdown / Source Companion |
+| Document | Audience &amp; Scope | Release PDF (`v2.0.0`) | Markdown / Source Companion |
 | :--- | :--- | :--- | :--- |
-| **Full White Paper (v2.0)** | Subject-matter experts, sovereign risk &amp; aid analysts (19 pages, 6 figures, 11+ tables) | `WGI_2026_Sovereign_Audit_mutursprache-v2.0.pdf` | [`docs/WGI_2026_Sovereign_Audit_White_Paper.md`](./docs/WGI_2026_Sovereign_Audit_White_Paper.md) |
-| **Visual Explainer Magazine** | WhatsApp, mobile &amp; general readers (12 pages, analogies, Reader Playbook &amp; glossary) | `WGI_2026_Visual_Explainer_Magazine_mutursprache-v2.0.pdf` | [`docs/WGI_2026_Visual_Explainer_Magazine.html`](./docs/WGI_2026_Visual_Explainer_Magazine.html) |
-| **Figure Explainers Companion** | Non-expert chart-by-chart walkthrough for Figures 1–6 (7 pages, reading caveats) | `WGI_2026_Figure_Explainers_mutursprache-v2.0.pdf` | [`docs/figure-explainers.md`](./docs/figure-explainers.md) |
+| **Full White Paper (v2.0)** | Subject-matter experts, sovereign risk &amp; aid analysts (19 pages, 6 figures, 11 tables) | [`WGI_2026_Sovereign_Audit_mutursprache-v2.0.pdf`](https://github.com/ruralhuman/wgi-sovereign-audit/releases/download/v2.0.0/WGI_2026_Sovereign_Audit_mutursprache-v2.0.pdf) | [`docs/WGI_2026_Sovereign_Audit_White_Paper.md`](./docs/WGI_2026_Sovereign_Audit_White_Paper.md) |
+| **Visual Explainer Magazine** | WhatsApp, mobile &amp; general readers (12 pages, analogies, Reader Playbook &amp; glossary) | [`WGI_2026_Visual_Explainer_Magazine_mutursprache-v2.0.pdf`](https://github.com/ruralhuman/wgi-sovereign-audit/releases/download/v2.0.0/WGI_2026_Visual_Explainer_Magazine_mutursprache-v2.0.pdf) | [`docs/WGI_2026_Visual_Explainer_Magazine.html`](./docs/WGI_2026_Visual_Explainer_Magazine.html) |
+| **Figure Explainers Companion** | Non-expert chart-by-chart walkthrough for Figures 1–6 (7 pages, reading caveats) | [`WGI_2026_Figure_Explainers_mutursprache-v2.0.pdf`](https://github.com/ruralhuman/wgi-sovereign-audit/releases/download/v2.0.0/WGI_2026_Figure_Explainers_mutursprache-v2.0.pdf) | [`docs/figure-explainers.md`](./docs/figure-explainers.md) |
 | **WhatsApp Infographic Cards** | 6 standalone 300-DPI shareable summary cards (`wgi_card_01.png`–`06.png`) | [`figures/README.md`](./figures/README.md) | [`scripts/build_wgi_companion_suite.py`](./scripts/build_wgi_companion_suite.py) |
+
+* **Release Checksums:** Download [`RELEASE_SHA256SUMS.txt`](https://github.com/ruralhuman/wgi-sovereign-audit/releases/download/v2.0.0/RELEASE_SHA256SUMS.txt) and verify locally with `shasum -a 256 -c RELEASE_SHA256SUMS.txt` (see [`RELEASE_NOTES.md`](./RELEASE_NOTES.md) for the full changelog and [`docs/SOURCE_DOCUMENTS.md`](./docs/SOURCE_DOCUMENTS.md) for primary archive provenance).
 
 ---
 
@@ -36,14 +38,20 @@ Compiled PDF binaries live under `releases/` (gitignored; verify via `releases/R
 
 ## Quick Start
 
-> **Full Developer Runbook:** See **[`REPLICATION.md`](./REPLICATION.md)** for the local `archive/` layout, exact verification checkpoints, and SHA-256 commands.
+> **Full Developer Runbook:** See **[`REPLICATION.md`](./REPLICATION.md)** for the local `archive/` layout, exact verification checkpoints across Phases 1–4, and SHA-256 commands.
 
 ```bash
+git clone https://github.com/ruralhuman/wgi-sovereign-audit.git
+cd wgi-sovereign-audit
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-# 1. Data Audits (Phases 3A–3C)
+# 1. Phases 1–3 Quantitative Audits (requires primary archives under archive/)
+python3 scripts/wgi_phase1_source_decomposition.py
+python3 scripts/wgi_phase1b_echo_chamber_and_drift.py
+python3 scripts/wgi_phase2_exact_ucm_and_flaws.py
+python3 scripts/wgi_phase2b_exact_fixes.py
 python3 scripts/wgi_phase3_complete_audit.py
 python3 scripts/wgi_phase3c_global_vintage_shock.py
 
@@ -57,9 +65,9 @@ python3 scripts/build_wgi_companion_suite.py
 
 ## Visual Gallery (Six Shareable Public-Explainer Cards)
 
-For chart-by-chart walkthroughs of the six quantitative figures (`fig01`–`fig06`), see [`docs/figure-explainers.md`](./docs/figure-explainers.md) and [`figures/README.md`](./figures/README.md).
+For chart-by-chart walkthroughs of the six dual-panel quantitative figures (`fig01`–`fig06`), see [`docs/figure-explainers.md`](./docs/figure-explainers.md) and [`figures/README.md`](./figures/README.md).
 
-| Infographic Card | Flaw & Headline Takeaway |
+| Infographic Card | Flaw &amp; Headline Takeaway |
 | :--- | :--- |
 | ![Flaw 01](figures/wgi_card_01.png) | **Flaw #1 — The Echo-Chamber Microphone:** `99.4%` NGO/Commercial vs. `0.6%` Gallup/IMD in India `VA`; `62.9 pp` global P95 equal-weight shift (`r = 0.05`); `+0.63n` India gain. |
 | ![Flaw 02](figures/wgi_card_02.png) | **Flaw #2 — The Shrinking Margin of Error:** Off-diagonal residual correlations inflate true SEs by `+44.0%` to `+61.7%` (`1.44×–1.62×`), compounding `5.2%–11.5%` LOCF compression. |
@@ -74,34 +82,45 @@ For chart-by-chart walkthroughs of the six quantitative figures (`fig01`–`fig0
 
 ```text
 wgi-sovereign-audit/
-├── README.md                                        # Overview, headline findings & Visual Gallery
-├── REPLICATION.md                                   # Step 0–4 developer runbook & checkpoints
-├── RELEASE_NOTES.md                                 # Versioned changelog (v1.0.0 -> v2.0.0)
-├── CITATION.cff                                     # Machine-readable citation manifest
+├── README.md                                        # Overview, release links, findings & Visual Gallery
+├── LICENSE                                          # CC BY-SA 4.0 license notice
+├── CITATION.cff                                     # Machine-readable citation manifest (v2.0.0)
+├── REPLICATION.md                                   # Sequential Phases 1–4 runbook & checkpoints
+├── RELEASE_NOTES.md                                 # Versioned release changelog
+├── SHA256SUMS.txt                                   # Tracked-artifact SHA-256 checksum manifest
 ├── requirements.txt                                 # Python dependencies
 ├── .gitignore                                       # Excludes .venv/, archive/, downloads/, releases/
 ├── docs/
-│   ├── WGI_2026_Sovereign_Audit_White_Paper.md      # Complete White Paper v2.0 manuscript
+│   ├── WGI_2026_Sovereign_Audit_White_Paper.md      # Complete White Paper v2.0 manuscript (19 pp PDF)
 │   ├── WGI_2026_Visual_Explainer_Magazine.html      # 12-page Magazine Visual Guide HTML source
-│   └── figure-explainers.md                         # Non-expert walkthroughs for Figures 1–6
+│   ├── figure-explainers.md                         # Non-expert walkthroughs for Figures 1–6
+│   └── SOURCE_DOCUMENTS.md                          # Provenance catalog of audited WGI, MCC & Fitch files
 ├── scripts/
-│   ├── wgi_phase3_complete_audit.py                 # Verified FY2012–FY2027 MCC + Global Fitch SRM
-│   ├── wgi_phase3c_global_vintage_shock.py          # Calibrated WGI 2024->2026 vintage & India 2000–25
-│   ├── wgi_phase4_charts.py                         # 6 dual-panel publication figures (SVG + 300-DPI PNG)
-│   ├── build_wgi_whitepaper_v2.py                   # White Paper v2.0 Markdown + PDF builder
+│   ├── wgi_phase1_source_decomposition.py           # Phase 1: Exact UCM source-weight decomposition
+│   ├── wgi_phase1b_echo_chamber_and_drift.py        # Phase 1B: Echo-chamber & early drift diagnostics
+│   ├── wgi_phase2_exact_ucm_and_flaws.py            # Phase 2A: Equal-weight rank audit & counterfactuals
+│   ├── wgi_phase2b_exact_fixes.py                   # Phase 2B: Off-diagonal residual covariance & true SEs
+│   ├── wgi_phase3_mcc_fragility.py                  # Phase 3 (diagnostic): Initial MCC scorecard parser
+│   ├── wgi_phase3b_fitch_srm_and_mcc26.py           # Phase 3B (diagnostic): FY2026 MCC schema & Fitch SRM
+│   ├── wgi_phase3_complete_audit.py                 # Phase 3A/3B: Consolidated FY12–FY27 MCC & Fitch SRM
+│   ├── wgi_phase3c_global_vintage_shock.py          # Phase 3C: Calibrated WGI 2024->2026 vintage & India
+│   ├── wgi_phase4_charts.py                         # Phase 4: 6 dual-panel figures (SVG + 300-DPI PNG)
+│   ├── build_wgi_whitepaper_v2.py                   # White Paper v2.0 Markdown + 19-page PDF builder
 │   └── build_wgi_companion_suite.py                 # 6 WhatsApp cards, Magazine Guide, Explainers & Docs
-├── outputs/                                         # 12+ verified CSV audit tables
+├── outputs/                                         # 27 verified CSV audit tables (Phases 1–3)
 └── figures/
     ├── README.md                                    # Figure & card provenance catalog
-    ├── fig01_*.{svg,png} ... fig06_*.{svg,png}      # 6 dual-panel quantitative figures
-    └── wgi_card_01.png ... wgi_card_06.png          # 6 shareable 300-DPI infographic cards
+    ├── fig01_*.{svg,png} ... fig06_*.{svg,png}  # 6 dual-panel quantitative figures
+    └── wgi_card_01.png ... wgi_card_06.png          # 6 shareable 300-DPI WhatsApp infographic cards
 ```
+
+> Raw third-party datasets (`archive/`) and compiled PDF binaries (`releases/`) are excluded from Git tracking via `.gitignore`; all compiled PDFs are distributed directly via [GitHub Releases (`v2.0.0`)](https://github.com/ruralhuman/wgi-sovereign-audit/releases/tag/v2.0.0).
 
 ---
 
-## AI Transparency, Citation & License
+## AI Transparency &amp; Citation
 
-This audit pipeline, white paper, and visual explainers were directed, executed locally against official primary archives, and verified by **Ajay Kumar** using **Google Gemini** (2026). Licensed under **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)**.
+This audit pipeline, white paper, and visual explainers were directed, executed locally against official primary archives, and verified by **Ajay Kumar** using **Google Gemini** (2026).
 
 ```bibtex
 @report{Kumar2026WGISovereignAudit,
@@ -113,8 +132,15 @@ This audit pipeline, white paper, and visual explainers were directed, executed 
   institution = {mutursprache},
   issn        = {3056-6541},
   date        = {2026-12-27},
+  url         = {https://github.com/ruralhuman/wgi-sovereign-audit},
   note        = {Audits WGI 2026 UCM, correlated-error SEs, 16-year MCC grant
                  cliffs (FY2012--FY2027), and Fitch Ratings April 2026 SRM;
                  licensed under CC BY-SA 4.0}
 }
 ```
+
+---
+
+## License &amp; Attribution
+
+Licensed under **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)** (see [`LICENSE`](./LICENSE)). When adapting or redistributing derivative works, attribute the World Bank WGI team (Jiang, Jain, Romano, et al., 2025, 2026; Kaufmann, Kraay, &amp; Mastruzzi, 2011; CC BY 4.0), U.S. MCC public scorecards, Fitch Ratings (2025, 2026), and Ajay Kumar (2026d, *mutursprache*, ISSN 3056-6541), note modifications, and retain the CC BY-SA 4.0 license.

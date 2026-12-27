@@ -12,7 +12,7 @@
 | **Release Version &amp; Date** | Version 2.0 (Expanded Subject-Matter &amp; Econometric Edition) — December 27, 2026 |
 | **Audited Primary Archives** | World Bank WGI 2026 Release &amp; Reproducibility Package (`2025` cross-section, n = 206–215 economies, 35 sources) + *WGI 2025 Revision* (Dec 2025) &amp; *WGI 2026 Methodology* (Sep 2026); WGI 2024 Legacy Release (`wgidataset.dta`, 2000–2023 overlap, n = 199); 16 U.S. MCC Country Scorecard Archives (`FY2012–FY2027`, 1,377 country-years); Fitch Ratings *Master Sovereign Rating Criteria* (27 Apr 2026, 15 Sep 2025, 27 Apr 2020) &amp; *Interactive SRM Presentation* (Feb 2025) |
 | **Analytical Scope** | Exact UCM weight decomposition, empirical residual covariance &amp; SE inflation, 16-year MCC binary hurdle fragility, Fitch SRM rating-notch transmission, WGI `0–100` scale-swap distortion, global `2024 → 2026` vintage audit, and an end-to-end stress test on the Republic of India (`IND`) |
-| **Replication Repository** | Local Git repository `wgi-sovereign-audit` (`v1.1.x`; open Python scripts under `scripts/`, verified CSV tables under `outputs/`, vector/raster figures under `figures/`) |
+| **Replication Repository** | [https://github.com/ruralhuman/wgi-sovereign-audit](https://github.com/ruralhuman/wgi-sovereign-audit) (`v2.0.0`; open Python scripts under `scripts/`, `27` verified CSV tables under `outputs/`, vector/raster figures &amp; cards under `figures/`) |
 | **Open License** | Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) |
 
 <div class="notice-box">
@@ -464,6 +464,7 @@ python3 scripts/build_wgi_whitepaper_v2.py
   institution = {mutursprache},
   issn        = {3056-6541},
   date        = {2026-12-27},
+  url         = {https://github.com/ruralhuman/wgi-sovereign-audit},
   note        = {Audits WGI 2026 UCM, correlated-error SEs, 16-year MCC grant
                  cliffs (FY2012--FY2027), and Fitch Ratings April 2026 SRM;
                  licensed under CC BY-SA 4.0}

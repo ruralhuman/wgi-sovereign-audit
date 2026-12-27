@@ -5,7 +5,18 @@ title: "WGI 2026 Sovereign Audit: From Perception Noise to Sovereign Credit & Ai
 version: "2.0.0"
 date-released: "2026-12-27"
 license: "CC-BY-SA-4.0"
+repository-code: "https://github.com/ruralhuman/wgi-sovereign-audit"
 url: "https://mutursprache.de"
+keywords:
+  - "world-bank"
+  - "wgi"
+  - "governance-indicators"
+  - "sovereign-credit"
+  - "fitch-ratings"
+  - "mcc"
+  - "econometrics"
+  - "india"
+  - "open-science"
 abstract: "Open-science forensic methodological audit of the World Bank Worldwide Governance Indicators (WGI 2026) Unobserved Components Model (UCM), correlated-error standard error understatement, 16-year U.S. MCC grant-eligibility fragility (FY2012-FY2027), Fitch Ratings Sovereign Rating Model transmission (April 27, 2026 Master Criteria), WGI 0-100 scale-swap distortion, and retroactive vintage drift across 206 economies."
 authors:
   - family-names: "Kumar"
@@ -23,6 +34,7 @@ references:
       - family-names: "Kumar"
         given-names: "Ajay"
     year: 2026
+    url: "https://github.com/ruralhuman/wgi-sovereign-audit"
     license: "CC-BY-SA-4.0"
   - type: dataset
     title: "Worldwide Governance Indicators (WGI) 2026 Release & Reproducibility Package"
