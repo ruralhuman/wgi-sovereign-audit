@@ -1,0 +1,8 @@
+numpy>=1.26
+pandas>=2.1
+openpyxl>=3.1
+matplotlib>=3.8
+markdown>=3.5
+weasyprint>=60.0
+pypdfium2>=4.25
+pypdf>=4.0

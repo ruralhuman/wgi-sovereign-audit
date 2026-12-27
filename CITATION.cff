@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this audit repository, scripts, white paper, or visual explainers, please cite it as below."
+type: software
+title: "WGI 2026 Sovereign Audit: From Perception Noise to Sovereign Credit & Aid Cliffs"
+version: "2.0.0"
+date-released: "2026-12-27"
+license: "CC-BY-SA-4.0"
+url: "https://mutursprache.de"
+abstract: "Open-science forensic methodological audit of the World Bank Worldwide Governance Indicators (WGI 2026) Unobserved Components Model (UCM), correlated-error standard error understatement, 16-year U.S. MCC grant-eligibility fragility (FY2012-FY2027), Fitch Ratings Sovereign Rating Model transmission (April 27, 2026 Master Criteria), WGI 0-100 scale-swap distortion, and retroactive vintage drift across 206 economies."
+authors:
+  - family-names: "Kumar"
+    given-names: "Ajay"
+    address: "Münster"
+    country: "DE"
+identifiers:
+  - type: other
+    value: "ISSN 3056-6541"
+    description: "mutursprache publication ISSN"
+references:
+  - type: report
+    title: "From Perception Noise to Sovereign Credit & Aid Cliffs? A Forensic Methodological Audit of the World Bank Worldwide Governance Indicators (WGI 2026)"
+    authors:
+      - family-names: "Kumar"
+        given-names: "Ajay"
+    year: 2026
+    license: "CC-BY-SA-4.0"
+  - type: dataset
+    title: "Worldwide Governance Indicators (WGI) 2026 Release & Reproducibility Package"
+    authors:
+      - name: "World Bank Group (DECIG)"
+    year: 2026
+    url: "https://www.govindicators.org"

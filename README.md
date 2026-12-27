@@ -1,19 +1,72 @@
 # WGI 2026 Sovereign Audit: From Perception Noise to Sovereign Credit & Aid Cliffs
 
-Independent quantitative audit of the **World Bank Worldwide Governance Indicators (WGI 2026)** Unobserved Components Model (UCM), its correlated-error standard error understatement, and its downstream transmission into **U.S. Millennium Challenge Corporation (MCC)** grant eligibility (`FY2012–FY2027`) and **Fitch Ratings' Sovereign Rating Model (SRM)** (`April 27, 2026` Master Criteria).
+[![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/)
+[![ISSN](https://img.shields.io/badge/ISSN-3056--6541-blue.svg)](https://mutursprache.de)
+[![Release](https://img.shields.io/badge/Release-v2.0.0-18345c.svg)](./RELEASE_NOTES.md)
+
+Open-science replication repository for the forensic methodological audit of the **World Bank Worldwide Governance Indicators (WGI 2026)** Unobserved Components Model (UCM), its correlated-error standard error understatement, and its downstream transmission into **U.S. Millennium Challenge Corporation (MCC)** grant eligibility (`FY2012–FY2027`) and **Fitch Ratings’ Sovereign Rating Model (SRM)** (`April 27, 2026` Master Criteria), accompanied by a full stress test on the **Republic of India (`IND`)**. Companion to the [V-Dem Forensic Methodological Audit Trilogy](https://github.com/ruralhuman/vdem-v16-audit-india).
 
 ---
 
-## Key Quantitative Findings
+## Publication Suite (`v2.0.0`)
 
-| Audit Pillar | Scope | Headline Result |
-| :--- | :--- | :--- |
-| **1. Source Architecture & Equal-Weight Illusion** | WGI 2026 (`2025` cross-section, `n = 208–215`) | UCM precision weighting gives NGO & commercial experts **99.4%** of India's Voice & Accountability weight (**0.6%** citizen/firm surveys). Switching to equal weights shifts global 95th-percentile ranks by up to **62.9 pp** (`VA`, `r = 0.05`) and lifts India by **+8.01 pp** (**+0.63** Fitch notches). |
-| **2. Correlated-Error SE Inflation** | UCM residual covariance across 6 dimensions (`2025`) | Positive residual correlations across expert/NGO sources violate WGI's conditional independence assumption, inflating true standard errors by **+44.0% (`PV`) to +61.7% (`VA`)** (`1.44×–1.62×`). |
-| **3. MCC 16-Year Grant Cliff** | `1,377` country-years (`FY2012–FY2027`), `625` decisive `ConCor` rulings | **72.0% (`108/150`)** of countries blocked on WGI Control of Corruption sat inside WGI's published 90% CI (**54.7%** within `1.0 SE`); under correlated-error SEs (`1.578×`), **89.3% (`134/150`)** fall inside the true 90% noise band. |
-| **4. Fitch SRM Rating-Notch Noise** | `206` full-6-dim sovereigns (`2025` WGI; Fitch `27 Apr 2026` coef `+0.079`) | WGI is Fitch's **#1 single SRM variable (`22.1%` weight)**. True correlated-error 90% CI width spans a median of **1.80–2.18 rating notches** (`90.8%–94.7%` of sovereigns `≥ 1.00` full notch; India: **1.80–2.17 notches** around `BBB−`). |
-| **5. WGI 2026 Scale-Swap Shock** | `206` economies (`0–100` score vs. empirical percentile rank) | WGI 2026 replaced `pctrank` with `governance score (0-100)` while Fitch's active April 2026 criteria still specifies percentile ranks. Substituting the `0–100` score shifts **64.6% (`133/206`)** of sovereigns by `≥ 0.50` notches and **35.9% (`74/206`)** by `≥ 1.00` full notch (`-0.78n` to `+1.80n`). |
-| **6. Vintage Revision & India Case Study** | `WGI 2024 → WGI 2026` (`2023` overlap, `n = 199`; India `2000–2025`) | Pure `2023` cross-sectional median shift is modest (`-0.017n`), but masks regional asymmetry (`ECA +0.063n` vs. `EAP -0.143n`, `South Asia -0.096n`). For India, a **2020 sign flip** erases **85%** of its `2014–2023` gain (`+6.19 pp → +0.95 pp`, `-0.41n` swing), while removing the correlated NGO cluster in `2025` lifts India by **+7.76 pp (+0.613 Fitch notches)**. |
+Compiled PDF binaries live under `releases/` (gitignored; verify via `releases/RELEASE_SHA256SUMS.txt`):
+
+| Document | Audience & Scope | Release PDF (`releases/`) | Markdown / Source Companion |
+| :--- | :--- | :--- | :--- |
+| **Full White Paper (v2.0)** | Subject-matter experts, sovereign risk &amp; aid analysts (20 pages, 6 figures, 11+ tables) | `WGI_2026_Sovereign_Audit_mutursprache-v2.0.pdf` | [`docs/WGI_2026_Sovereign_Audit_White_Paper.md`](./docs/WGI_2026_Sovereign_Audit_White_Paper.md) |
+| **Visual Explainer Magazine** | WhatsApp, mobile &amp; general readers (12 pages, analogies, Reader Playbook &amp; glossary) | `WGI_2026_Visual_Explainer_Magazine_mutursprache-v2.0.pdf` | [`docs/WGI_2026_Visual_Explainer_Magazine.html`](./docs/WGI_2026_Visual_Explainer_Magazine.html) |
+| **Figure Explainers Companion** | Non-expert chart-by-chart walkthrough for Figures 1–6 (7 pages, reading caveats) | `WGI_2026_Figure_Explainers_mutursprache-v2.0.pdf` | [`docs/figure-explainers.md`](./docs/figure-explainers.md) |
+| **WhatsApp Infographic Cards** | 6 standalone 300-DPI shareable summary cards (`wgi_card_01.png`–`06.png`) | [`figures/README.md`](./figures/README.md) | [`scripts/build_wgi_companion_suite.py`](./scripts/build_wgi_companion_suite.py) |
+
+---
+
+## Six Verified Headline Findings
+
+| # | Structural Flaw | Scope | Verified Quantitative Evidence |
+| :---: | :--- | :--- | :--- |
+| **1** | **Equal-Weight Illusion &amp; Expert Concentration** | WGI 2026 (`2025`, `n = 208–215`) | In India `VA`, NGOs (`73.9%`) + Commercial (`25.5%`) hold **`99.4%`** of UCM weight vs. **`0.6%`** for Gallup &amp; IMD surveys (`+2.52` signal). Equal weights shift global P95 ranks up to **`62.9 pp`** (`VA`, `r = 0.05`) and lift India **`+8.01 pp` (`+0.63n`)**. |
+| **2** | **Correlated-Error SE Understatement** | UCM Residuals (`2025`, 6 dims) | Positive residual covariance inflates true SEs by **`+44.0%` (`PV`) to `+61.7%` (`VA`)** (`1.44×–1.62×`; `CC = 1.578×`)—on top of `5.2%–11.5%` LOCF compression admitted by WGI 2026 (p. 20). |
+| **3** | **16-Year MCC Grant Cliff** | `FY2012–FY2027` (`n = 1,377`, `625` decisive) | **`72.0%` (`108/150`)** of `ConCor`-blocked rejections sat inside WGI’s published `90%` CI (`54.7%` `< 1.0 SE`); **`89.3%` (`134/150`)** inside true correlated-error `90%` CI; **9** failed at exact `0.000`. |
+| **4** | **Fitch SRM Rating-Notch Noise** | `206` sovereigns (`27 Apr 2026` coef `+0.079`) | WGI is Fitch’s **`#1` variable (`22.1%` wt., `2.40×` Gross Debt)**. With cross-dim `r = 0.819`, true `90%` noise spans **`1.80–2.18` notches** median (**`90.8%–94.7% ≥ 1.0n`**; India: **`1.80–2.17n`** around `BBB−`). |
+| **5** | **WGI 2026 Scale-Swap Shock** | `0–100` score vs. `pctrank` (`n = 206`) | WGI 2026 dropped `pctrank` from its default workbook while Fitch still specifies percentile ranks. Substituting scales shifts **`64.6%` (`133/206`)** by `≥ 0.50n` and **`35.9%` (`74/206`)** by `≥ 1.00n` (`-0.78n` to `+1.80n`). |
+| **6** | **Vintage Reversal &amp; NGO Cluster Drag** | `WGI 2024 → 2026` (`n = 199`) &amp; India (`2000–2025`) | Pure `2023` median is `-0.017n`, but regional means diverge (`ECA +0.063n` vs. `EAP -0.143n`, `South Asia -0.096n`). For India, a **2020 sign flip** erases **`85%`** of its `2014–2023` gain (`-0.41n`), while removing correlated NGOs in `2025` lifts India **`+7.76 pp` (`+0.613n`)**. |
+
+---
+
+## Quick Start
+
+> **Full Developer Runbook:** See **[`REPLICATION.md`](./REPLICATION.md)** for the local `archive/` layout, exact verification checkpoints, and SHA-256 commands.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+# 1. Data Audits (Phases 3A–3C)
+python3 scripts/wgi_phase3_complete_audit.py
+python3 scripts/wgi_phase3c_global_vintage_shock.py
+
+# 2. Publication Figures, White Paper v2.0, Magazine Guide, Figure Explainers & WhatsApp Cards
+python3 scripts/wgi_phase4_charts.py
+python3 scripts/build_wgi_whitepaper_v2.py
+python3 scripts/build_wgi_companion_suite.py
+```
+
+---
+
+## Visual Gallery (Six Shareable Public-Explainer Cards)
+
+For chart-by-chart walkthroughs of the six quantitative figures (`fig01`–`fig06`), see [`docs/figure-explainers.md`](./docs/figure-explainers.md) and [`figures/README.md`](./figures/README.md).
+
+| Infographic Card | Flaw & Headline Takeaway |
+| :--- | :--- |
+| ![Flaw 01](figures/wgi_card_01.png) | **Flaw #1 — The Echo-Chamber Microphone:** `99.4%` NGO/Commercial vs. `0.6%` Gallup/IMD in India `VA`; `62.9 pp` global P95 equal-weight shift (`r = 0.05`); `+0.63n` India gain. |
+| ![Flaw 02](figures/wgi_card_02.png) | **Flaw #2 — The Shrinking Margin of Error:** Off-diagonal residual correlations inflate true SEs by `+44.0%` to `+61.7%` (`1.44×–1.62×`), compounding `5.2%–11.5%` LOCF compression. |
+| ![Flaw 03](figures/wgi_card_03.png) | **Flaw #3 — The Aid Grant Cliff (MCC `FY12–FY27`):** `72.0%` (`108/150`) of `ConCor`-blocked rejections sat inside published `90%` CI (`89.3%` true); `9` exact `0.000` failures. |
+| ![Flaw 04](figures/wgi_card_04.png) | **Flaw #4 — Two Notches of Noise in Fitch’s `#1` Input:** `22.1%` SRM weight (`2.40×` Gross Debt); `1.80–2.18` notches median noise (`90.8%–94.7% ≥ 1.0n`; India `1.80–2.17n`). |
+| ![Flaw 05](figures/wgi_card_05.png) | **Flaw #5 — The `0–100` Scale-Swap Shock:** Swapping WGI 2026’s `0–100` score into Fitch’s percentile equation shifts `64.6%` of sovereigns `≥ 0.50n` (`-0.78n` to `+1.80n`). |
+| ![Flaw 06](figures/wgi_card_06.png) | **Flaw #6 — Rewriting History &amp; The NGO Cluster Penalty:** India’s `2020` sign flip erased `85%` of its `2014–2023` gain; excluding correlated NGOs lifts India `+0.613n` (`BBB− → BBB`). |
 
 ---
 
@@ -21,70 +74,47 @@ Independent quantitative audit of the **World Bank Worldwide Governance Indicato
 
 ```text
 wgi-sovereign-audit/
-├── README.md
-├── RELEASE_NOTES.md
-├── .gitignore
+├── README.md                                        # Overview, headline findings & Visual Gallery
+├── REPLICATION.md                                   # Step 0–4 developer runbook & checkpoints
+├── RELEASE_NOTES.md                                 # Versioned changelog (v1.0.0 -> v2.0.0)
+├── CITATION.cff                                     # Machine-readable citation manifest
+├── requirements.txt                                 # Python dependencies
+├── .gitignore                                       # Excludes .venv/, archive/, downloads/, releases/
+├── docs/
+│   ├── WGI_2026_Sovereign_Audit_White_Paper.md      # Complete White Paper v2.0 manuscript
+│   ├── WGI_2026_Visual_Explainer_Magazine.html      # 12-page Magazine Visual Guide HTML source
+│   └── figure-explainers.md                         # Non-expert walkthroughs for Figures 1–6
 ├── scripts/
-│   ├── wgi_phase3_mcc_fragility.py          # 16-year MCC ConCor hurdle fragility (initial pass)
-│   ├── wgi_phase3_complete_audit.py         # Verified FY2012-FY2027 MCC + Global Fitch SRM audit
-│   ├── wgi_phase3c_global_vintage_shock.py  # Calibrated WGI 2024->2026 vintage shock & India 2000-2023
-│   └── wgi_phase4_charts.py                 # Publication-grade 6-figure suite (SVG + 300-DPI PNG)
-├── outputs/
-│   ├── global_2025_ucm_vs_equal_weight_illusion.csv
-│   ├── india_2025_pillar_summary.csv
-│   ├── india_2025_source_weights_detail.csv
-│   ├── india_2025_exact_counterfactuals.csv
-│   ├── india_2025_fitch_counterfactual_notches.csv
-│   ├── india_2000_2023_vintage_fitch_notches.csv
-│   ├── residual_corr_*_2025.csv
-│   ├── mcc_fy2012_fy2027_verified_panel.csv
-│   ├── mcc_yearly_verified_summary.csv
-│   ├── fitch_srm_global_2025_audit.csv
-│   ├── fitch_srm_global_vintage_shock_2023.csv
-│   └── fitch_srm_vintage_shock_by_region.csv
+│   ├── wgi_phase3_complete_audit.py                 # Verified FY2012–FY2027 MCC + Global Fitch SRM
+│   ├── wgi_phase3c_global_vintage_shock.py          # Calibrated WGI 2024->2026 vintage & India 2000–25
+│   ├── wgi_phase4_charts.py                         # 6 dual-panel publication figures (SVG + 300-DPI PNG)
+│   ├── build_wgi_whitepaper_v2.py                   # White Paper v2.0 Markdown + PDF builder
+│   └── build_wgi_companion_suite.py                 # 6 WhatsApp cards, Magazine Guide, Explainers & Docs
+├── outputs/                                         # 12+ verified CSV audit tables
 └── figures/
-    ├── fig01_wgi_equal_weight_and_pillars.{svg,png}
-    ├── fig02_correlated_error_and_se_inflation.{svg,png}
-    ├── fig03_mcc_16yr_grant_cliff.{svg,png}
-    ├── fig04_fitch_srm_uncertainty_and_scaleswap.{svg,png}
-    ├── fig05_global_vintage_shock_2023.{svg,png}
-    └── fig06_india_deep_dive_vintage_and_counterfactuals.{svg,png}
+    ├── README.md                                    # Figure & card provenance catalog
+    ├── fig01_*.{svg,png} ... fig06_*.{svg,png}      # 6 dual-panel quantitative figures
+    └── wgi_card_01.png ... wgi_card_06.png          # 6 shareable 300-DPI infographic cards
 ```
 
 ---
 
-## Reproducibility Guide
+## AI Transparency, Citation & License
 
-### 1. Environment Setup
-```zsh
-python3 -m venv .venv
-source .venv/bin/activate
-pip install numpy pandas openpyxl matplotlib
+This audit pipeline, white paper, and visual explainers were directed, executed locally against official primary archives, and verified by **Ajay Kumar** using **Google Gemini** (2026). Licensed under **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)**.
+
+```bibtex
+@report{Kumar2026WGISovereignAudit,
+  author      = {Kumar, Ajay},
+  title       = {From Perception Noise to Sovereign Credit \& Aid Cliffs?
+                 A Forensic Methodological Audit of the World Bank Worldwide
+                 Governance Indicators (WGI 2026)},
+  type        = {Open-Science Audit White Paper (v2.0)},
+  institution = {mutursprache},
+  issn        = {3056-6541},
+  date        = {2026-12-27},
+  note        = {Audits WGI 2026 UCM, correlated-error SEs, 16-year MCC grant
+                 cliffs (FY2012--FY2027), and Fitch Ratings April 2026 SRM;
+                 licensed under CC BY-SA 4.0}
+}
 ```
-
-### 2. Required Third-Party Primary Archives (`archive/` — not tracked in Git)
-Place the following primary public datasets inside `archive/` before re-running the full pipeline:
-1. **World Bank WGI 2026 Release & Reproducibility Package:** `archive/wgidataset_with_sourcedata-2026.xlsx` and `archive/reproducibility-package/`.
-2. **World Bank WGI 2024 Legacy Release:** `archive/wgidataset.dta`.
-3. **MCC Scorecard Lab Archives (`FY2012–FY2027`):** `archive/mcc/mcc-scorecard-lab-site/cards/fy2012.json` through `fy2027.json`.
-4. **Fitch Ratings Master Criteria (Reference PDFs):** *Sovereign Rating Criteria* (`27 April 2026`, `15 September 2025`, `27 April 2020`) and *Interactive SRM Annual Presentation* (`February 2025`).
-
-### 3. Execution Order
-```zsh
-# Phase 3A & 3B: Verified 16-year MCC Grant Cliff + Global Fitch SRM Uncertainty & Scale-Swap
-python3 scripts/wgi_phase3_complete_audit.py
-
-# Phase 3C: Calibrated WGI 2024 -> 2026 Vintage Shock & India Longitudinal Trajectory
-python3 scripts/wgi_phase3c_global_vintage_shock.py
-
-# Phase 4: Regenerate all 6 dual-panel publication figures (SVG + 300-DPI PNG)
-python3 scripts/wgi_phase4_charts.py
-```
-
----
-
-## Primary Citations
-* **World Bank (2026).** *Worldwide Governance Indicators (WGI) 2026 Release & Reproducibility Package*.
-* **Fitch Ratings (27 April 2026).** *Sovereign Rating Criteria — Master Criteria* (pp. 8, 10, 27; Governance Indicators weight `22.1%`, coefficient `+0.079`, intercept `+4.877`).
-* **Fitch Ratings (February 2025).** *Interactive Sovereign Rating Model: Latest Annual Presentation* (model fit: `38%` exact match, `79%` within `±1` notch as of end-Dec 2024).
-* **Millennium Challenge Corporation (FY2012–FY2027).** *Country Scorecards Archive* (`mcc-scorecard-lab-site`).

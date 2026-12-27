@@ -1,23 +1,16 @@
-# Release Notes — `v1.0.0` (WGI 2026 Sovereign Audit)
+# Release Notes — `v2.0.0` (WGI 2026 Sovereign Audit Complete Publication Suite)
 
 **Date:** December 27, 2026  
-**Scope:** Complete reproducible data pipeline, verified CSV outputs, and 6-figure publication suite (`SVG` + `300-DPI PNG`).
+**Scope:** Complete publication parity with the V-Dem Audit Trilogy (`v1.3.3`) — White Paper v2.0, Magazine-Style Visual Explainer Guide, Standalone Figure Explainers, 6 WhatsApp Infographic Cards, and full open-science replication governance.
 
-## What's Included in `v1.0.0`
-* **Phase 1 & 2 (WGI 2026 UCM Architecture & Correlated-Error Audit):**
-  * Exact UCM weight decomposition across mutually exclusive source pillars (`NGO_Expert`, `Commercial_Expert`, `Survey`, `IO_Expert`) and global `UCM vs. Equal-Weight` rank shift tables.
-  * Empirical off-diagonal UCM residual correlation matrices (`residual_corr_*_2025.csv`) and correlated-error SE inflation multipliers (`1.440×` to `1.617×`).
-* **Phase 3A (MCC 16-Year Grant Cliff, `FY2012–FY2027`):**
-  * Full-panel audit across `1,377` country-years properly handling MCC's `FY2026` schema overhaul (`20 → 22` indicators; `concor_pass → ctrlofcorrandacct`; `democratic_rights → personal_freedom`).
-* **Phase 3B & 3C (Fitch SRM Transmission & Vintage Shock):**
-  * Global 90% governance noise bands and `0–100` scale-swap distortion across `206` economies under Fitch's active April 27, 2026 criteria (`+0.079` notches/pct pt).
-  * Calibrated `WGI 2024 → WGI 2026` pure vintage revision (`mid_nm1`, `MAE = 0.0298 pp`) across `199` economies plus India's `2000–2023` longitudinal reversal and `2025` exact counterfactual notch ladder.
-* **Phase 4 (Publication Figure Suite):**
-  * Six dual-panel figures (`fig01`–`fig06`) rendered in path-outlined vector `SVG` and `300-DPI PNG` using `DejaVu Sans` with zero missing glyphs or label collisions.
-
-## Verification Checklist
-- [x] All `scripts/` execute cleanly with zero warnings.
-- [x] All `outputs/*.csv` verified against raw World Bank, MCC, and Fitch primary sources.
-- [x] All 12 assets in `figures/` (`6 SVG + 6 PNG`) visually QA'd.
-- [ ] White Paper Markdown/PDF manuscript (scheduled for `v1.1.0`).
-- [ ] Visual Explainer Guide HTML/PDF (scheduled for `v1.1.0`).
+## What’s New in `v2.0.0`
+* **White Paper v2.0 (`docs/WGI_2026_Sovereign_Audit_White_Paper.md` &amp; `releases/WGI_2026_Sovereign_Audit_mutursprache-v2.0.pdf`):**
+  * Expanded to 20 pages (~10,283 words) with direct engagement of World Bank’s December 2025 / September 2026 Methodology papers (PCA UCM, Section 5.2 equal-weight critique, Section 5.3 LOCF SE compression) and Fitch’s April 27, 2026 Master Criteria (`2020 → 2026` weight creep, Focus-16 sovereign table).
+  * Fixed Acrobat font-extraction errors via strict `DejaVu` stack and HTML `<sub>`/`<sup>`, resolved v1.0 rating-scale typo (`7.50 = BBB`), and restored AI Transparency, CC BY-SA 4.0, and Replication Checksums.
+* **12-Page Magazine Visual Explainer (`releases/WGI_2026_Visual_Explainer_Magazine_mutursprache-v2.0.pdf`):**
+  * Warm ivory/navy/terracotta editorial magazine designed for WhatsApp and mobile sharing, with Plain-English Analogies, “Ask This Question” prompts, India VA micro-spotlight, “You Can Say This / Do Not Say This” Reader Playbook, and Plain-English Glossary.
+* **7-Page Standalone Figure Explainers (`docs/figure-explainers.md` &amp; `releases/WGI_2026_Figure_Explainers_mutursprache-v2.0.pdf`):**
+  * Non-expert chart-by-chart walkthroughs for Figures 1–6 with explicit denominators and caveats.
+* **6 Programmatic WhatsApp Infographic Cards (`figures/wgi_card_01.png`–`06.png`):**
+  * Crisp 300-DPI `STEP 1 / STEP 2 / STEP 3` summary plates matching V-Dem WP3 Appendix A cards.
+* **Open-Science Governance Parity:** Added `REPLICATION.md`, `CITATION.cff`, `requirements.txt`, `figures/README.md`, and upgraded root `README.md` with badges and inline Visual Gallery.
