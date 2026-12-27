@@ -786,7 +786,7 @@ python3 scripts/build_wgi_whitepaper_v2.py
 CSS = r"""
 @page {
   size: A4;
-  margin: 18mm 16mm 19mm 16mm;
+  margin: 15.5mm 15mm 16.5mm 15mm;
   @bottom-left {
     content: "mutursprache.de (ISSN 3056-6541)  |  Open-Science White Paper v2.0 (WGI 2026 Sovereign Audit)";
     font-family: "DejaVu Sans", Arial, sans-serif;
@@ -810,8 +810,8 @@ CSS = r"""
 
 body {
   font-family: "DejaVu Serif", Georgia, serif;
-  font-size: 9.2pt;
-  line-height: 1.48;
+  font-size: 9.0pt;
+  line-height: 1.43;
   color: #1E293B;
   margin: 0;
   padding: 0;
@@ -832,7 +832,7 @@ h1 {
   font-size: 17.5pt;
   line-height: 1.2;
   color: #18345C;
-  margin: 0 0 7pt 0;
+  margin: 0 0 5.5pt 0;
   font-weight: 700;
 }
 
@@ -859,7 +859,7 @@ h2 {
   color: #18345C;
   border-bottom: 1.2pt solid #CBD5E0;
   padding-bottom: 3pt;
-  margin: 16pt 0 7pt 0;
+  margin: 13pt 0 6pt 0;
   break-after: avoid;
   page-break-after: avoid;
 }
@@ -874,7 +874,7 @@ h3 {
 }
 
 p {
-  margin: 0 0 7pt 0;
+  margin: 0 0 5.5pt 0;
   text-align: justify;
   hyphens: auto;
 }
@@ -978,8 +978,8 @@ code {
 
 pre {
   font-family: "DejaVu Sans Mono", monospace;
-  font-size: 7.3pt;
-  line-height: 1.38;
+  font-size: 7.1pt;
+  line-height: 1.32;
   background: #F8FAFC;
   border: 0.6pt solid #CBD5E0;
   border-left: 3pt solid #18345C;
@@ -997,7 +997,7 @@ pre code {
 }
 
 .fig-box {
-  margin: 10pt 0 12pt 0;
+  margin: 8pt 0 10pt 0;
   padding: 6pt;
   border: 0.6pt solid #CBD5E0;
   background: #FFFFFF;
