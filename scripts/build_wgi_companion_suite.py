@@ -597,385 +597,78 @@ def build_infographic_cards() -> list[Path]:
 # PART 2: 12-PAGE MAGAZINE-STYLE VISUAL EXPLAINER GUIDE (WhatsApp / Mobile PDF)
 # ---------------------------------------------------------------------------
 MAG_CSS = r"""
-@page {
-  size: A4;
-  margin: 0;
-}
+@page { size: A4; margin: 0; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  font-family: "DejaVu Sans", Arial, sans-serif;
-  color: #1E293B;
-  background: #FFFFFF;
-}
-code {
-  font-family: "DejaVu Sans Mono", monospace;
-  font-size: 7.4pt;
-  background: #EFECE2;
-  padding: 0.6pt 2.5pt;
-  border-radius: 2pt;
-  color: #18345C;
-}
-.page {
-  width: 210mm;
-  height: 296.5mm;
-  padding: 11mm 13mm 15mm 13mm;
-  background: #FAF8F2;
-  position: relative;
-  page-break-after: always;
-  break-after: page;
-  overflow: hidden;
-}
+body { font-family: "DejaVu Sans", Arial, sans-serif; color: #1E293B; background: #FFFFFF; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.2pt; background: #EFECE2; padding: 0.8pt 3pt; border-radius: 2pt; color: #18345C; }
+.page { width: 210mm; height: 296.5mm; padding: 13mm 14mm 17mm 14mm; background: #FAF8F2; position: relative; page-break-after: always; break-after: page; overflow: hidden; }
 .page:last-child { page-break-after: auto; break-after: auto; }
-
-/* Cover & Back Cover (Warm Parchment + Deep Navy Framing) */
-.cover-page {
-  background: #F8F4E8;
-  padding: 14mm;
-}
-.cover-frame {
-  height: 268mm;
-  background: #12284A;
-  color: #FFFFFF;
-  border-radius: 10px;
-  padding: 18mm 15mm 14mm 15mm;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  border-top: 8px solid #B83A2D;
-  border-bottom: 6px solid #2C5C44;
-}
-.cover-top-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #2B4870;
-  padding-bottom: 10px;
-}
-.cover-kicker {
-  font-size: 8.8pt;
-  font-weight: bold;
-  letter-spacing: 0.09em;
-  color: #FCD34D;
-  text-transform: uppercase;
-}
-.cover-rel {
-  font-size: 8.3pt;
-  color: #CBD5E1;
-  font-weight: bold;
-  letter-spacing: 0.06em;
-}
+.cover-page { background: #F8F4E8; padding: 14mm; }
+.cover-frame { height: 268mm; background: #12284A; color: #FFFFFF; border-radius: 10px; padding: 18mm 15mm 14mm 15mm; display: flex; flex-direction: column; justify-content: space-between; border-top: 8px solid #B83A2D; border-bottom: 6px solid #2C5C44; }
+.cover-top-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2B4870; padding-bottom: 10px; }
+.cover-kicker { font-size: 9pt; font-weight: bold; letter-spacing: 0.09em; color: #FCD34D; text-transform: uppercase; }
+.cover-rel { font-size: 8.5pt; color: #CBD5E1; font-weight: bold; letter-spacing: 0.06em; }
 .cover-mid { margin: auto 0; }
-.cover-eyebrow {
-  display: inline-block;
-  background: #B83A2D;
-  color: #FFFFFF;
-  font-size: 8.4pt;
-  font-weight: bold;
-  padding: 4px 12px;
-  border-radius: 4px;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  margin-bottom: 14px;
-}
-.cover-title {
-  font-family: "DejaVu Serif", Georgia, serif;
-  font-size: 30pt;
-  line-height: 1.14;
-  font-weight: bold;
-  color: #FFFFFF;
-  margin-bottom: 14px;
-}
-.cover-sub {
-  font-size: 12.5pt;
-  line-height: 1.42;
-  color: #E2E8F0;
-  margin-bottom: 16px;
-}
-.cover-lead {
-  font-size: 9.6pt;
-  line-height: 1.5;
-  color: #CBD5E1;
-  border-left: 3px solid #F59E0B;
-  padding-left: 12px;
-  margin-bottom: 20px;
-}
-.cover-pills {
-  display: flex;
-  gap: 10px;
-}
-.cover-pill {
-  flex: 1;
-  background: #1B365D;
-  border: 1px solid #355885;
-  border-radius: 6px;
-  padding: 10px 10px;
-  text-align: center;
-}
-.cover-pill strong {
-  display: block;
-  font-size: 13pt;
-  color: #FCD34D;
-  margin-bottom: 3px;
-}
-.cover-pill span {
-  font-size: 7.8pt;
-  color: #CBD5E1;
-  line-height: 1.35;
-}
-.cover-foot {
-  border-top: 1px solid #2B4870;
-  padding-top: 10px;
-  display: flex;
-  justify-content: space-between;
-  font-size: 8.2pt;
-  color: #CBD5E1;
-}
-
-/* Running Top & Absolute Pinned Bottom Bar */
-.top-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1.5pt solid #18345C;
-  padding-bottom: 4pt;
-  margin-bottom: 7pt;
-}
-.top-kicker {
-  font-size: 7.6pt;
-  font-weight: bold;
-  letter-spacing: 0.08em;
-  color: #9C2828;
-  text-transform: uppercase;
-}
-.top-pg {
-  font-size: 7.6pt;
-  font-weight: bold;
-  color: #18345C;
-}
-.mag-h1 {
-  font-family: "DejaVu Serif", Georgia, serif;
-  font-size: 16.5pt;
-  line-height: 1.18;
-  color: #18345C;
-  font-weight: bold;
-  margin-bottom: 5pt;
-}
-.mag-intro {
-  font-size: 8.7pt;
-  line-height: 1.42;
-  color: #334155;
-  margin-bottom: 7pt;
-}
-.analogy-box {
-  background: #F8F0DC;
-  border: 0.8pt solid #E5D5B0;
-  border-left: 3.5pt solid #B45028;
-  border-radius: 5px;
-  padding: 6.5pt 9pt;
-  font-size: 8.2pt;
-  line-height: 1.4;
-  color: #3B2814;
-  margin-bottom: 8pt;
-}
+.cover-eyebrow { display: inline-block; background: #B83A2D; color: #FFFFFF; font-size: 8.6pt; font-weight: bold; padding: 4.5px 13px; border-radius: 4px; letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 14px; }
+.cover-title { font-family: "DejaVu Serif", Georgia, serif; font-size: 31pt; line-height: 1.14; font-weight: bold; color: #FFFFFF; margin-bottom: 15px; }
+.cover-sub { font-size: 13pt; line-height: 1.44; color: #E2E8F0; margin-bottom: 18px; }
+.cover-lead { font-size: 10pt; line-height: 1.54; color: #CBD5E1; border-left: 3.5px solid #F59E0B; padding-left: 13px; margin-bottom: 22px; }
+.cover-pills { display: flex; gap: 10px; }
+.cover-pill { flex: 1; background: #1B365D; border: 1px solid #355885; border-radius: 6px; padding: 11px 10px; text-align: center; }
+.cover-pill strong { display: block; font-size: 13.5pt; color: #FCD34D; margin-bottom: 3px; }
+.cover-pill span { font-size: 8.1pt; color: #CBD5E1; line-height: 1.38; }
+.cover-foot { border-top: 1px solid #2B4870; padding-top: 10px; display: flex; justify-content: space-between; font-size: 8.4pt; color: #CBD5E1; }
+.top-bar { display: flex; justify-content: space-between; align-items: center; border-bottom: 1.8pt solid #18345C; padding-bottom: 5pt; margin-bottom: 11pt; }
+.top-kicker { font-size: 8.2pt; font-weight: bold; letter-spacing: 0.08em; color: #9C2828; text-transform: uppercase; }
+.top-pg { font-size: 8.2pt; font-weight: bold; color: #18345C; }
+.mag-h1 { font-family: "DejaVu Serif", Georgia, serif; font-size: 18.8pt; line-height: 1.2; color: #18345C; font-weight: bold; margin-bottom: 9pt; }
+.mag-intro { font-size: 9.8pt; line-height: 1.5; color: #334155; margin-bottom: 12pt; }
+.analogy-box { background: #F8F0DC; border: 0.8pt solid #E5D5B0; border-left: 4pt solid #B45028; border-radius: 6px; padding: 9pt 11.5pt; font-size: 9.2pt; line-height: 1.46; color: #3B2814; margin-bottom: 12pt; }
 .analogy-box strong { color: #8A3310; }
-.chart-wrap {
-  background: #FFFFFF;
-  border: 0.8pt solid #CBD5E1;
-  border-radius: 6px;
-  padding: 5pt;
-  margin-bottom: 8pt;
-  text-align: center;
-}
-.chart-wrap img {
-  width: 100%;
-  max-height: 98mm;
-  object-fit: contain;
-  display: block;
-  margin: 0 auto;
-}
-.chart-cap {
-  font-size: 7.3pt;
-  line-height: 1.32;
-  color: #475569;
-  text-align: left;
-  padding-top: 4pt;
-  border-top: 0.5pt solid #E2E8F0;
-  margin-top: 4pt;
-}
-.kpi-grid-4, .kpi-grid-3, .kpi-grid-2 {
-  display: flex;
-  gap: 7pt;
-  margin-bottom: 8pt;
-}
-.card {
-  flex: 1;
-  background: #FFFFFF;
-  border: 0.8pt solid #D5D0C3;
-  border-top: 3pt solid #18345C;
-  border-radius: 5px;
-  padding: 6.5pt 8pt;
-}
+.chart-wrap { background: #FFFFFF; border: 0.9pt solid #CBD5E1; border-radius: 7px; padding: 7pt; margin-bottom: 12pt; text-align: center; }
+.chart-wrap img { width: 100%; max-height: 104mm; object-fit: contain; display: block; margin: 0 auto; }
+.chart-cap { font-size: 8.1pt; line-height: 1.4; color: #475569; text-align: left; padding-top: 6pt; border-top: 0.6pt solid #E2E8F0; margin-top: 6pt; }
+.kpi-grid-4, .kpi-grid-3, .kpi-grid-2 { display: flex; gap: 9pt; margin-bottom: 13pt; }
+.card { flex: 1; background: #FFFFFF; border: 0.8pt solid #D5D0C3; border-top: 3.5pt solid #18345C; border-radius: 6px; padding: 10pt 10.5pt; }
 .card.crimson { border-top-color: #9C2828; }
 .card.teal { border-top-color: #2C5C44; }
 .card.amber { border-top-color: #B45028; }
-.card-big {
-  font-size: 15.5pt;
-  font-weight: bold;
-  color: #18345C;
-  margin-bottom: 2pt;
-}
+.card-big { font-size: 19.5pt; font-weight: bold; color: #18345C; margin-bottom: 4pt; }
 .card.crimson .card-big { color: #9C2828; }
 .card.teal .card-big { color: #2C5C44; }
 .card.amber .card-big { color: #B45028; }
-.card-title {
-  font-size: 7.6pt;
-  font-weight: bold;
-  letter-spacing: 0.04em;
-  color: #18345C;
-  text-transform: uppercase;
-  margin-bottom: 3pt;
-}
+.card-title { font-size: 8.7pt; font-weight: bold; letter-spacing: 0.01em; color: #18345C; margin-bottom: 5pt; }
 .card.crimson .card-title { color: #9C2828; }
 .card.teal .card-title { color: #2C5C44; }
 .card.amber .card-title { color: #B45028; }
-.card p, .card li {
-  font-size: 7.8pt;
-  line-height: 1.38;
-  color: #334155;
-}
-.card ul { padding-left: 12pt; margin-top: 2pt; }
-.card li { margin-bottom: 3pt; }
-
-.belt {
-  background: #FFFFFF;
-  border: 0.8pt solid #D5D0C3;
-  border-radius: 6px;
-  padding: 8pt 9pt;
-  margin-bottom: 8pt;
-}
-.belt-title {
-  font-size: 7.8pt;
-  font-weight: bold;
-  color: #18345C;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  margin-bottom: 6pt;
-}
-.belt-flow {
-  display: flex;
-  align-items: center;
-  gap: 5pt;
-}
-.belt-node {
-  flex: 1;
-  background: #F8F4E8;
-  border: 0.8pt solid #CBD5E1;
-  border-radius: 5px;
-  padding: 6pt 6pt;
-  text-align: center;
-}
+.card p, .card li { font-size: 8.8pt; line-height: 1.48; color: #334155; }
+.card ul { padding-left: 12pt; margin-top: 3pt; }
+.card li { margin-bottom: 4pt; }
+.belt { background: #FFFFFF; border: 0.9pt solid #D5D0C3; border-radius: 7px; padding: 12pt 12pt; margin-bottom: 14pt; }
+.belt-title { font-size: 8.6pt; font-weight: bold; color: #18345C; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 9pt; }
+.belt-flow { display: flex; align-items: center; gap: 6pt; }
+.belt-node { flex: 1; background: #F8F4E8; border: 0.8pt solid #CBD5E1; border-radius: 6px; padding: 9pt 7pt; text-align: center; }
 .belt-node.alert { background: #FDF2F2; border-color: #E2A3A3; }
-.belt-node strong { display: block; font-size: 8.1pt; color: #18345C; margin-bottom: 2pt; }
+.belt-node strong { display: block; font-size: 8.9pt; color: #18345C; margin-bottom: 4pt; }
 .belt-node.alert strong { color: #9C2828; }
-.belt-node span { font-size: 7.2pt; color: #475569; line-height: 1.3; display: block; }
-.belt-arrow { font-size: 13pt; font-weight: bold; color: #9C2828; }
-
-.ask-box {
-  position: absolute;
-  left: 13mm;
-  right: 13mm;
-  bottom: 16mm;
-  background: #18345C;
-  color: #FFFFFF;
-  border-radius: 5px;
-  padding: 7pt 10pt;
-  font-size: 8.2pt;
-  line-height: 1.38;
-}
-.ask-label {
-  display: inline-block;
-  background: #B83A2D;
-  color: #FFFFFF;
-  font-size: 6.9pt;
-  font-weight: bold;
-  letter-spacing: 0.06em;
-  padding: 2pt 6pt;
-  border-radius: 3px;
-  margin-right: 6pt;
-  text-transform: uppercase;
-}
-.fair-box {
-  background: #EEF6F1;
-  border: 0.8pt solid #B7D6C4;
-  border-left: 3.5pt solid #2C5C44;
-  border-radius: 5px;
-  padding: 7pt 9.5pt;
-  font-size: 8pt;
-  line-height: 1.4;
-  color: #1F3B2C;
-}
+.belt-node span { font-size: 8pt; color: #475569; line-height: 1.38; display: block; }
+.belt-arrow { font-size: 15pt; font-weight: bold; color: #9C2828; }
+.ask-box { position: absolute; left: 14mm; right: 14mm; bottom: 17mm; background: #18345C; color: #FFFFFF; border-radius: 6px; padding: 9.5pt 12pt; font-size: 9pt; line-height: 1.44; }
+.ask-label { display: inline-block; background: #B83A2D; color: #FFFFFF; font-size: 7.4pt; font-weight: bold; letter-spacing: 0.06em; padding: 2.5pt 7pt; border-radius: 3px; margin-right: 7pt; text-transform: uppercase; }
+.fair-box { background: #EEF6F1; border: 0.9pt solid #B7D6C4; border-left: 4pt solid #2C5C44; border-radius: 6px; padding: 10pt 12pt; font-size: 8.9pt; line-height: 1.48; color: #1F3B2C; }
 .fair-box strong { color: #1E4D36; }
-
-.mag-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 7.5pt;
-  line-height: 1.3;
-  background: #FFFFFF;
-  margin-bottom: 8pt;
-}
-.mag-table th {
-  background: #18345C;
-  color: #FFFFFF;
-  padding: 4pt 5.5pt;
-  text-align: left;
-  font-weight: bold;
-}
-.mag-table td {
-  padding: 3.8pt 5.5pt;
-  border: 0.5pt solid #D5D0C3;
-  vertical-align: top;
-}
+.mag-table { width: 100%; border-collapse: collapse; font-size: 8.4pt; line-height: 1.38; background: #FFFFFF; margin-bottom: 12pt; }
+.mag-table th { background: #18345C; color: #FFFFFF; padding: 5.5pt 7pt; text-align: left; font-weight: bold; }
+.mag-table td { padding: 4.8pt 7pt; border: 0.5pt solid #D5D0C3; vertical-align: top; }
 .mag-table tr:nth-child(even) td { background: #FAF8F2; }
-
-.play-cols {
-  display: flex;
-  gap: 8pt;
-  margin-bottom: 6pt;
-}
-.play-box {
-  flex: 1;
-  background: #FFFFFF;
-  border: 0.8pt solid #D5D0C3;
-  border-top: 4pt solid #2C5C44;
-  border-radius: 6px;
-  padding: 8.5pt 9.5pt;
-}
+.play-cols { display: flex; gap: 10pt; margin-bottom: 10pt; }
+.play-box { flex: 1; background: #FFFFFF; border: 0.9pt solid #D5D0C3; border-top: 4.5pt solid #2C5C44; border-radius: 7px; padding: 12pt 12pt; }
 .play-box.dont { border-top-color: #9C2828; background: #FFFBFB; }
-.play-head {
-  font-size: 8.3pt;
-  font-weight: bold;
-  letter-spacing: 0.04em;
-  color: #2C5C44;
-  text-transform: uppercase;
-  margin-bottom: 6pt;
-}
+.play-head { font-size: 9.1pt; font-weight: bold; letter-spacing: 0.04em; color: #2C5C44; text-transform: uppercase; margin-bottom: 8pt; }
 .play-box.dont .play-head { color: #9C2828; }
-.play-box ul { padding-left: 11pt; }
-.play-box li { font-size: 7.9pt; line-height: 1.4; margin-bottom: 5pt; color: #1E293B; }
-
-.page-foot {
-  position: absolute;
-  left: 13mm;
-  right: 13mm;
-  bottom: 7mm;
-  border-top: 0.6pt solid #CBD5E1;
-  padding-top: 4pt;
-  display: flex;
-  justify-content: space-between;
-  font-size: 7pt;
-  color: #64748B;
-}
+.play-box ul { padding-left: 13pt; }
+.play-box li { font-size: 8.8pt; line-height: 1.48; margin-bottom: 7pt; color: #1E293B; }
+.page-foot { position: absolute; left: 14mm; right: 14mm; bottom: 7.5mm; border-top: 0.7pt solid #CBD5E1; padding-top: 4.5pt; display: flex; justify-content: space-between; font-size: 7.5pt; color: #64748B; }
 """
 
 
@@ -1296,7 +989,7 @@ def build_magazine_explainer() -> Path:
           </tbody>
         </table>
 
-        <div class="fair-box"><strong>100% OPEN SCIENCE — VERIFY EVERY NUMBER YOURSELF:</strong> Full 20-page White Paper v2.0, Standalone Figure Explainers, 6 WhatsApp Infographic Cards, verified CSV outputs, and Python replication scripts are archived under <strong>CC BY-SA 4.0</strong> at <strong>mutursprache.de (ISSN 3056-6541)</strong> (companion to <code>github.com/ruralhuman/vdem-v16-audit-india</code>).</div>
+        <div class="fair-box"><strong>100% OPEN SCIENCE — VERIFY EVERY NUMBER YOURSELF:</strong> Full 19-page White Paper v2.0, Standalone Figure Explainers, 6 WhatsApp Infographic Cards, verified CSV outputs, and Python replication scripts are archived under <strong>CC BY-SA 4.0</strong> at <strong>mutursprache.de (ISSN 3056-6541)</strong> (companion to <code>github.com/ruralhuman/vdem-v16-audit-india</code>).</div>
       </div>
       <div class="page-foot"><span>Ajay Kumar (Münster, Germany) &middot; WGI 2026 Visual Guide</span><span>December 2026 &middot; CC BY-SA 4.0</span></div>
     </section>
@@ -1497,18 +1190,17 @@ def build_figure_explainers() -> Path:
           <div class="caveat"><div class="caveat-title">CAVEATS &amp; SUMMARY EXPLAINER</div>{caveat}</div>
         </div>
         """
-        md_lines.extend([
-            f"## {tag} — {title}",
-            "",
-            f"![{tag}](../figures/{stem}.png)",
-            "",
-            lead,
-            "",
-        ])
+        def clean_md(txt: str) -> str:
+            return (txt.replace('<strong>', '**').replace('</strong>', '**')
+                .replace('<code>', '`').replace('</code>', '`')
+                .replace('<em>', '*').replace('</em>', '*')
+                .replace('&amp;', '&').replace('&minus;', '−')
+                .replace('&times;', '×').replace('&ge;', '≥')
+                .replace('&rarr;', '→').replace('&plusmn;', '±'))
+        md_lines.extend([f'## {tag} — {title}', '', f'![{tag}](../figures/{stem}.png)', '', clean_md(lead), ''])
         for b in bullets:
-            clean_b = b.replace("<strong>", "**").replace("</strong>", "**").replace("<code>", "`").replace("</code>", "`").replace("<em>", "*").replace("</em>", "*").replace("&amp;", "&").replace("&minus;", "−").replace("&times;", "×").replace("&ge;", "≥").replace("&rarr;", "→")
-            md_lines.append(f"* {clean_b}")
-        md_lines.extend(["", f"> **Caveats & Summary Explainer:** {caveat}", "", "---", ""])
+            md_lines.append(f'* {clean_md(b)}')
+        md_lines.extend(['', f'> **Caveats & Summary Explainer:** {clean_md(caveat)}', '', '---', ''])
 
     md_out = DOCS_DIR / "figure-explainers.md"
     md_out.write_text("\n".join(md_lines), encoding="utf-8")
@@ -1750,7 +1442,7 @@ Compiled PDF binaries live under `releases/` (gitignored; verify via `releases/R
 
 | Document | Audience & Scope | Release PDF (`releases/`) | Markdown / Source Companion |
 | :--- | :--- | :--- | :--- |
-| **Full White Paper (v2.0)** | Subject-matter experts, sovereign risk &amp; aid analysts (20 pages, 6 figures, 11+ tables) | `WGI_2026_Sovereign_Audit_mutursprache-v2.0.pdf` | [`docs/WGI_2026_Sovereign_Audit_White_Paper.md`](./docs/WGI_2026_Sovereign_Audit_White_Paper.md) |
+| **Full White Paper (v2.0)** | Subject-matter experts, sovereign risk &amp; aid analysts (19 pages, 6 figures, 11+ tables) | `WGI_2026_Sovereign_Audit_mutursprache-v2.0.pdf` | [`docs/WGI_2026_Sovereign_Audit_White_Paper.md`](./docs/WGI_2026_Sovereign_Audit_White_Paper.md) |
 | **Visual Explainer Magazine** | WhatsApp, mobile &amp; general readers (12 pages, analogies, Reader Playbook &amp; glossary) | `WGI_2026_Visual_Explainer_Magazine_mutursprache-v2.0.pdf` | [`docs/WGI_2026_Visual_Explainer_Magazine.html`](./docs/WGI_2026_Visual_Explainer_Magazine.html) |
 | **Figure Explainers Companion** | Non-expert chart-by-chart walkthrough for Figures 1–6 (7 pages, reading caveats) | `WGI_2026_Figure_Explainers_mutursprache-v2.0.pdf` | [`docs/figure-explainers.md`](./docs/figure-explainers.md) |
 | **WhatsApp Infographic Cards** | 6 standalone 300-DPI shareable summary cards (`wgi_card_01.png`–`06.png`) | [`figures/README.md`](./figures/README.md) | [`scripts/build_wgi_companion_suite.py`](./scripts/build_wgi_companion_suite.py) |
@@ -1866,7 +1558,7 @@ This audit pipeline, white paper, and visual explainers were directed, executed 
 
 ## What’s New in `v2.0.0`
 * **White Paper v2.0 (`docs/WGI_2026_Sovereign_Audit_White_Paper.md` &amp; `releases/WGI_2026_Sovereign_Audit_mutursprache-v2.0.pdf`):**
-  * Expanded to 20 pages (~10,283 words) with direct engagement of World Bank’s December 2025 / September 2026 Methodology papers (PCA UCM, Section 5.2 equal-weight critique, Section 5.3 LOCF SE compression) and Fitch’s April 27, 2026 Master Criteria (`2020 → 2026` weight creep, Focus-16 sovereign table).
+  * Expanded to 19 pages (~10,283 words) with direct engagement of World Bank’s December 2025 / September 2026 Methodology papers (PCA UCM, Section 5.2 equal-weight critique, Section 5.3 LOCF SE compression) and Fitch’s April 27, 2026 Master Criteria (`2020 → 2026` weight creep, Focus-16 sovereign table).
   * Fixed Acrobat font-extraction errors via strict `DejaVu` stack and HTML `<sub>`/`<sup>`, resolved v1.0 rating-scale typo (`7.50 = BBB`), and restored AI Transparency, CC BY-SA 4.0, and Replication Checksums.
 * **12-Page Magazine Visual Explainer (`releases/WGI_2026_Visual_Explainer_Magazine_mutursprache-v2.0.pdf`):**
   * Warm ivory/navy/terracotta editorial magazine designed for WhatsApp and mobile sharing, with Plain-English Analogies, “Ask This Question” prompts, India VA micro-spotlight, “You Can Say This / Do Not Say This” Reader Playbook, and Plain-English Glossary.

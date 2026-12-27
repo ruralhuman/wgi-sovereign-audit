@@ -21,7 +21,7 @@ This figure tests whether WGI behaves like a balanced blend of citizen surveys a
 
 ![Fig 2](../figures/fig02_correlated_error_and_se_inflation.png)
 
-This figure tests WGI’s foundational error assumption—that measurement mistakes across its 35 sources are mutually uncorrelated (<code>Cov(ε_k, ε_m) = 0</code>).
+This figure tests WGI’s foundational error assumption—that measurement mistakes across its 35 sources are mutually uncorrelated (`Cov(ε_k, ε_m) = 0`).
 
 * **Panel A (Off-Diagonal Residual Correlations, CC 2025):** Masking the 1.00 diagonal exposes structured within-cluster positive error correlations (WCY–GCS +0.49, PIA–IFD +0.40, PIA–GII +0.37, GII–ADB +0.34) alongside systematic negative cross-cluster divergences between commercial risk desks and survey/multilateral sources (WMO–WCY −0.50, WJP–PIA −0.47, PIA–GWP −0.47).
 * **Panel B (True SE Inflation Across All 6 Dimensions):** Plugging the empirical residual covariance matrix into the composite variance formula proves WGI’s published SEs understate true uncertainty by **+44.0% (PV) to +61.7% (VA)** (1.44×–1.62×; CC = 1.578×), compounding an extra 5.2%–11.5% LOCF carry-forward compression admitted in WGI 2026 Sec. 5.3.
@@ -52,7 +52,7 @@ This figure translates WGI 2026 into Fitch Ratings’ active April 27, 2026 Sove
 * **Panel A (Governance Noise Inside Fitch’s #1 Input):** Because WGI’s six dimensions correlate at `r = 0.819` in 2025, averaging them does not wash out error. True correlated-error 90% noise spans a global median of **1.80–2.18 notches** (90.8%–94.7% of all 206 sovereigns ≥ 1.00 full notch; India: **1.80–2.17n** around BBB−).
 * **Panel B (WGI 2026 Scale-Swap Shock):** WGI 2026 dropped `pctrank` from its default workbook in favor of a tail-compressed `0–100` score while Fitch’s April 2026 criteria still specifies percentile ranks. Substituting scales shifts **64.6% (133/206)** of sovereigns ≥ 0.50n and **35.9% (74/206)** ≥ 1.00 full notch (LUX −0.65n, JPN −0.64n vs. ZWE +1.80n, RUS +1.67n, IND +0.67n).
 
-> **Caveats & Summary Explainer:** Fitch committees apply a &plusmn;3-notch Qualitative Overlay (QO) on top of the SRM, yet 38% of ratings match SRM exactly (79% within &plusmn;1n), and Fitch’s QO criteria explicitly rely on WGI’s understated published margins of error.
+> **Caveats & Summary Explainer:** Fitch committees apply a ±3-notch Qualitative Overlay (QO) on top of the SRM, yet 38% of ratings match SRM exactly (79% within ±1n), and Fitch’s QO criteria explicitly rely on WGI’s understated published margins of error.
 
 ---
 
@@ -60,12 +60,12 @@ This figure translates WGI 2026 into Fitch Ratings’ active April 27, 2026 Sove
 
 ![Fig 5](../figures/fig05_global_vintage_shock_2023.png)
 
-This figure holds the calendar year strictly constant at 2023 (calibrated <code>mid_nm1</code> formula, MAE = 0.0298 pp) to isolate pure methodological revisions between WGI 2024 and WGI 2026.
+This figure holds the calendar year strictly constant at 2023 (calibrated `mid_nm1` formula, MAE = 0.0298 pp) to isolate pure methodological revisions between WGI 2024 and WGI 2026.
 
 * **Panel A (Regional Asymmetry):** While the global cross-sectional median shift is near zero (−0.017n; only 1.0% ≥ 0.50n), regional means diverge cleanly: **East Asia & Pacific (−0.143n, n=32)** and **South Asia (−0.096n mean / −0.135n median, n=8)** moved downward, whereas **Europe & Central Asia (+0.063n, n=51)** and **Latin America (+0.041n, n=36)** moved upward.
 * **Panel B (Biggest Tail Revisions):** Five of the top-10 global pure vintage gainers are heavily authoritarian or sanctioned regimes (Turkmenistan +0.37n, North Korea +0.36n, Belarus +0.35n, Russia +0.34n, Azerbaijan +0.33n), whereas top losers cluster in Asia-Pacific, the Gulf, and South Asia (Marshall Islands −0.71n, Bahrain −0.40n, Brunei −0.39n, UAE −0.32n, Philippines −0.30n, India −0.20n).
 
-> **Caveats & Summary Explainer:** Cross-sectional 2023 vintage shifts are modest for most countries (only 2/199 cross &plusmn;0.50n)—proving why candid audits rank vintage cross-sections below correlated-error noise (1.80–2.18n) while flagging systematic regional and longitudinal trend shifts.
+> **Caveats & Summary Explainer:** Cross-sectional 2023 vintage shifts are modest for most countries (only 2/199 cross ±0.50n)—proving why candid audits rank vintage cross-sections below correlated-error noise (1.80–2.18n) while flagging systematic regional and longitudinal trend shifts.
 
 ---
 
@@ -73,7 +73,7 @@ This figure holds the calendar year strictly constant at 2023 (calibrated <code>
 
 ![Fig 6](../figures/fig06_india_deep_dive_vintage_and_counterfactuals.png)
 
-This figure synthesizes how retroactive vintage rewrites and correlated NGO weighting compound for a major investment-grade borderline sovereign (India, Fitch BBB&minus; Stable).
+This figure synthesizes how retroactive vintage rewrites and correlated NGO weighting compound for a major investment-grade borderline sovereign (India, Fitch BBB− Stable).
 
 * **Panel A (2000–2023 Retroactive Trend Reversal):** WGI 2026 revised India *upward* in every benchmark year from 2005–2019 (+1.06 to +3.65 pp) and *downward* in 2020–2023 (−1.08 to −2.53 pp). That **2020 sign flip** erases **85%** of India’s 2014–2023 gain (+6.19 pp → +0.95 pp; −0.41n swing) and flips 2016–2023 from +2.64 pp to −2.97 pp (−0.44n swing).
 * **Panel B (2025 Exact Counterfactual Fitch Notch Ladder):** Removing V-Dem alone moves India only **+0.080n** (+1.01 pp) and removing the V-Dem/FRH/RSF trio moves India +0.130n (+1.65 pp). Removing the full correlated NGO cluster lifts India **+7.76 pp (+0.613 Fitch notches)**, clearing Fitch’s 0.50n cliff (VA +14.4, PV +13.0, RL +7.0, CC +7.0 pp).

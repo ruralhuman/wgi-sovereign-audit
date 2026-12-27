@@ -14,7 +14,7 @@ Compiled PDF binaries live under `releases/` (gitignored; verify via `releases/R
 
 | Document | Audience & Scope | Release PDF (`releases/`) | Markdown / Source Companion |
 | :--- | :--- | :--- | :--- |
-| **Full White Paper (v2.0)** | Subject-matter experts, sovereign risk &amp; aid analysts (20 pages, 6 figures, 11+ tables) | `WGI_2026_Sovereign_Audit_mutursprache-v2.0.pdf` | [`docs/WGI_2026_Sovereign_Audit_White_Paper.md`](./docs/WGI_2026_Sovereign_Audit_White_Paper.md) |
+| **Full White Paper (v2.0)** | Subject-matter experts, sovereign risk &amp; aid analysts (19 pages, 6 figures, 11+ tables) | `WGI_2026_Sovereign_Audit_mutursprache-v2.0.pdf` | [`docs/WGI_2026_Sovereign_Audit_White_Paper.md`](./docs/WGI_2026_Sovereign_Audit_White_Paper.md) |
 | **Visual Explainer Magazine** | WhatsApp, mobile &amp; general readers (12 pages, analogies, Reader Playbook &amp; glossary) | `WGI_2026_Visual_Explainer_Magazine_mutursprache-v2.0.pdf` | [`docs/WGI_2026_Visual_Explainer_Magazine.html`](./docs/WGI_2026_Visual_Explainer_Magazine.html) |
 | **Figure Explainers Companion** | Non-expert chart-by-chart walkthrough for Figures 1–6 (7 pages, reading caveats) | `WGI_2026_Figure_Explainers_mutursprache-v2.0.pdf` | [`docs/figure-explainers.md`](./docs/figure-explainers.md) |
 | **WhatsApp Infographic Cards** | 6 standalone 300-DPI shareable summary cards (`wgi_card_01.png`–`06.png`) | [`figures/README.md`](./figures/README.md) | [`scripts/build_wgi_companion_suite.py`](./scripts/build_wgi_companion_suite.py) |
