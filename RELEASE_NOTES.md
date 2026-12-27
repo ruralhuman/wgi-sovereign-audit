@@ -13,4 +13,4 @@
   * Non-expert chart-by-chart walkthroughs for Figures 1–6 with explicit denominators and caveats.
 * **6 Programmatic WhatsApp Infographic Cards (`figures/wgi_card_01.png`–`06.png`):**
   * Crisp 300-DPI `STEP 1 / STEP 2 / STEP 3` summary plates matching V-Dem WP3 Appendix A cards.
-* **Open-Science Governance Parity:** Added `REPLICATION.md`, `CITATION.cff`, `requirements.txt`, `figures/README.md`, and upgraded root `README.md` with badges and inline Visual Gallery.
+* **Open-Science Governance Parity:** Added `LICENSE`, `REPLICATION.md`, `CITATION.cff`, `requirements.txt`, `SHA256SUMS.txt`, `docs/SOURCE_DOCUMENTS.md`, `figures/README.md`, and upgraded root `README.md` with badges, direct release links, and inline Visual Gallery.

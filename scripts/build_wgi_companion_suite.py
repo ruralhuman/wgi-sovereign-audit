@@ -989,7 +989,7 @@ def build_magazine_explainer() -> Path:
           </tbody>
         </table>
 
-        <div class="fair-box"><strong>100% OPEN SCIENCE — VERIFY EVERY NUMBER YOURSELF:</strong> Full 19-page White Paper v2.0, Standalone Figure Explainers, 6 WhatsApp Infographic Cards, verified CSV outputs, and Python replication scripts are archived under <strong>CC BY-SA 4.0</strong> at <strong>mutursprache.de (ISSN 3056-6541)</strong> at <code>github.com/ruralhuman/wgi-sovereign-audit</code> (companion to <code>vdem-v16-audit-india</code>).</div>
+        <div class="fair-box"><strong>100% OPEN SCIENCE — VERIFY EVERY NUMBER YOURSELF:</strong> Full 19-page White Paper v2.0, Standalone Figure Explainers, 6 WhatsApp Infographic Cards, verified CSV outputs, and Python replication scripts are archived under <strong>CC BY-SA 4.0</strong> at <strong>mutursprache.de (ISSN 3056-6541)</strong> and <code>github.com/ruralhuman/wgi-sovereign-audit</code> (companion to <code>vdem-v16-audit-india</code>).</div>
       </div>
       <div class="page-foot"><span>Ajay Kumar (Münster, Germany) &middot; WGI 2026 Visual Guide</span><span>December 2026 &middot; CC BY-SA 4.0</span></div>
     </section>
@@ -1620,7 +1620,7 @@ Licensed under **Creative Commons Attribution-ShareAlike 4.0 International (CC B
   * Non-expert chart-by-chart walkthroughs for Figures 1–6 with explicit denominators and caveats.
 * **6 Programmatic WhatsApp Infographic Cards (`figures/wgi_card_01.png`–`06.png`):**
   * Crisp 300-DPI `STEP 1 / STEP 2 / STEP 3` summary plates matching V-Dem WP3 Appendix A cards.
-* **Open-Science Governance Parity:** Added `REPLICATION.md`, `CITATION.cff`, `requirements.txt`, `figures/README.md`, and upgraded root `README.md` with badges and inline Visual Gallery.
+* **Open-Science Governance Parity:** Added `LICENSE`, `REPLICATION.md`, `CITATION.cff`, `requirements.txt`, `SHA256SUMS.txt`, `docs/SOURCE_DOCUMENTS.md`, `figures/README.md`, and upgraded root `README.md` with badges, direct release links, and inline Visual Gallery.
 """
     (ROOT / "RELEASE_NOTES.md").write_text(rel_notes, encoding="utf-8")
     print("  [OK] Wrote updated RELEASE_NOTES.md")
