@@ -213,7 +213,7 @@ Converting a continuous latent estimate with a `±0.22` to `±0.35` margin of er
 | MCC Eligibility Subset (`FY2012–FY2027`) | Total (`n`) | Within `1.00 × SE` (68% Noise) | Within Published `90%` CI (`1.64 × SE`) | Calibrated `90%` CI (`1.105×` Off-Diag / `1.220×` +LOCF) |
 | :--- | :---: | :---: | :---: | :---: |
 | **All Country-Years with Published WGI SE** | `1,377` | `366` (`26.6%`) | `587` (`42.6%`) | — |
-| **All Decisive `ConCor` Rulings (Pass or Reject)** | `625` | — | **`287` (`45.9%`)** | **`49.3% (308/625)` / `53.4% (334/625)`** |
+| **All Decisive `ConCor` Rulings (Pass or Reject)** | `625` | — | **`288` (`46.1%`)** | **`49.3% (308/625)` / `53.4% (334/625)`** |
 | **MCC Rejections Blocked Solely by `ConCor`** | `150` | **`82` (`54.7%`)** | **`108` (`72.0%`)** | **`76.0% (114/150)` / `80.7% (121/150)`** |
 | **MCC Overall Passes Clearing `ConCor`** | `475` | — | `179` (`37.7%`) | — |
 
@@ -442,7 +442,7 @@ python3 scripts/wgi_v21_full_rebuild.py
 ```
 
 * **Phase 1 &amp; 2 Checksums:** India `2025` VA UCM weights = `73.91%` NGO, `25.50%` Commercial, `0.59%` Survey (`GWP 0.28% / +2.598`, `WCY 0.31% / +2.450`); Phase 5 Check 1 standardized implied-signal EW P95 shift = `63.21 pp` (`VA r_pct = 0.632`, `r_est = 0.048`; pillar-balanced `r_pct = 0.611`, `60.05 pp`); India 6-dim gain = `+8.05 pp` (`+0.636n` std EW) to `+8.63 pp` (`+0.682n` pillar EW); Phase 5 Check 2 pure off-diag pos. SE multipliers = `VA 1.122×`, `PV 1.139×`, `GE 1.105×`, `RQ 1.083×`, `RL 1.206×`, `CC 1.105×` (L2O-debiased `0.781×–1.010×`; combined with admitted LOCF `1.184×–1.287×`).
-* **Phase 3A Checksums (MCC `FY2012–FY2027`):** `1,377` country-years with SE; `625` decisive `ConCor` rulings (`45.9%` in pub `90%` CI; `49.3% (308/625)` at `1.105×`; `53.4% (334/625)` at `1.220×`); `150` `ConCor`-blocked rejections (`108/150 = 72.0%` pub `90%` CI; `82/150 = 54.7%` within `1.0 SE`; `76.0% (114/150)` at `1.105×`; `80.7% (121/150)` at `1.220×`); `9` exact `0.000` failures; `FY2026–2027` mismatches = `11` (`FY26`) &amp; `12` (`FY27`).
+* **Phase 3A Checksums (MCC `FY2012–FY2027`):** `1,377` country-years with SE; `625` decisive `ConCor` rulings (`46.1%` in pub `90%` CI; `63.7%` in true `90%` CI); `150` `ConCor`-blocked rejections (`108/150 = 72.0%` pub `90%` CI; `82/150 = 54.7%` within `1.0 SE`; `134/150 = 89.3%` true `90%` CI); `9` exact `0.000` failures; `FY2026–2027` mismatches = `11` (`FY26`) &amp; `12` (`FY27`).
 * **Phase 3B &amp; 3C Checksums (Fitch SRM &amp; Vintage):** `n = 206` economies (`2025` cross-dim `r = 0.819`); Phase 5 Check 3 direct empirical cross-dim error `r = 0.181` (same-prov) to `0.509` (full pos); median `90%` CI width = `1.00n` (`52.4% ≥ 1.0n`) to `1.35n` (`77.2% ≥ 1.0n`; India `1.31n–1.81n`); Scale-Swap Shock = `-0.78n` to `+1.80n` (`64.6% ≥ 0.50n`, `35.9% ≥ 1.00n`); `2023` vintage (`n = 199`, `mid_nm1 MAE = 0.0298 pp`): median `-0.017n`, `ECA +0.063n` vs. `EAP -0.143n` &amp; `South Asia -0.096n`; India `2014 → 2023` swing = `-5.24 pp` (`-0.41n`); India `2025` `No NGO` = `+7.76 pp` (`+0.613n` PE) and `+7.41 pp` (`+0.585n` Global GE, `n = 200`).
 
 ---

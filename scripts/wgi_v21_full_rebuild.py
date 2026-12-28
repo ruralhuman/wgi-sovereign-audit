@@ -379,7 +379,7 @@ def regenerate_figures_and_cards(mcc: dict):
             ax2.text(bar.get_x() + bar.get_width()/2, h + 0.02, f"{h:.2f}×", ha="center", va="bottom", fontsize=6.8, fontweight="bold", color=CRIMSON)
         for bar in b_off:
             h = bar.get_height()
-            ax2.text(bar.get_x() + bar.get_width()/2, h + 0.02, f"{h:.2f}×", ha="center", va="bottom", fontsize=6.5, fontweight="bold", color="#92400E")
+            ax2.text(bar.get_x() + bar.get_width()/2 + 0.03, h + 0.018, f"{h + 1e-9:.2f}×", ha="center", va="bottom", fontsize=5.8, fontweight="bold", color="#92400E")
         ax2.set_xticks(x); ax2.set_xticklabels(dlabels, rotation=18, ha="right", fontsize=8)
         ax2.set_ylim(0.6, 1.48); ax2.set_ylabel("Median SE Multiplier (vs. Published WGI SE = 1.00×)", fontsize=8.5)
         ax2.set_title("B. Exact 2025 Bayesian MSE SE Decomposition (v2.0 1.44×–1.62× Retired)", fontsize=9.6, fontweight="bold", color="#1E293B", pad=10)
@@ -498,8 +498,9 @@ def regenerate_figures_and_cards(mcc: dict):
         ax1.scatter(sub16["ci90_emp_full_pos"], y, color=CRIMSON, marker="D", s=40, zorder=5, label="Direct Empirical: Full Positive (med 1.35n)")
         ax1.axvline(0.50, color=AMBER, ls=":", lw=1.2)
         ax1.axvline(1.00, color=NAVY, ls="--", lw=1.3)
-        ax1.text(0.52, len(sub16) - 0.5, "0.50n\nCliff", fontsize=7.2, fontweight="bold", color="#92400E", va="top")
-        ax1.text(1.02, len(sub16) - 0.5, "1.00n Full\nRating Notch", fontsize=7.2, fontweight="bold", color=NAVY, va="top")
+        ax1.set_ylim(-0.7, len(sub16) + 0.85)
+        ax1.text(0.52, len(sub16) - 0.15, "0.50n Cliff", fontsize=7.2, fontweight="bold", color="#92400E", va="bottom")
+        ax1.text(1.02, len(sub16) - 0.15, "1.00n Full Rating Notch", fontsize=7.2, fontweight="bold", color=NAVY, va="bottom")
         ind_idx = sub16[sub16["code"] == "IND"].index[0]
         ind_row = sub16.loc[ind_idx]
         ax1.text(ind_row["ci90_emp_full_pos"] + 0.04, ind_idx,
@@ -532,7 +533,7 @@ def regenerate_figures_and_cards(mcc: dict):
                 ax2.axhline(1.00, color=SLATE, ls=":", lw=0.9)
                 ax2.scatter(xv, yv, c=cols_pt, s=16, alpha=0.85, zorder=3)
                 for tag, dx, dy in [("ZWE", 8, 0.02), ("RUS", 10, -0.05), ("MEX", 12, 0.02), ("TUR", 12, 0.00),
-                                    ("BRA", 12, 0.02), ("IND", -22, 0.02), ("USA", 10, 0.05), ("JPN", -18, -0.14), ("LUX", 6, 0.14)]:
+                                    ("BRA", 12, 0.02), ("IND", -22, 0.02), ("USA", 10, 0.05), ("JPN", -18, -0.14), ("LUX", -20, 0.18)]:
                     m = f3b[f3b[ccol].astype(str).str.upper() == tag]
                     if not m.empty:
                         px, py = float(m[xcol].iloc[0]), float(m[ycol].iloc[0])
@@ -730,7 +731,7 @@ This canonical erratum records the Phase 5 econometric stress tests (`scripts/wg
 
 ## 1. Bounds Retired From `v2.0` & Replaced in `v2.1`
 * **Standard Error Multipliers (Check 2):** Retired the `v2.0` `1.44×–1.62×` (`+44.0%` to `+61.7%`; `CC = 1.578×`) SE multipliers. Exact `2025` Bayesian MSE decomposition (`MSE = (1 − Σw)² + wᵀΣw`) yields: `2025` diagonal-only variance `0.844×–0.922×`, within-pillar positive correlation `1.020×–1.150×`, **pure off-diagonal positive correlation (pooled `σ_k` locked) `1.083×–1.206×`** (`+8.3%` to `+20.6%`; `VA 1.122×`, `PV 1.139×`, `GE 1.105×`, `RQ 1.083×`, `RL 1.206×`, `CC 1.105×`), and Leave-Two-Out (L2O) debiased PSD `0.781×–1.010×` (`shrunk20`: `0.825×–1.021×`)—compounding WGI’s own admitted `5.2%–11.5%` LOCF carry-forward compression (*WGI 2026 Methodology*, Sec. 5.3).
-* **Cascading MCC True-Noise Rate (Check 5):** Because `1.578×` on `CC` is retired, the `v2.0` `89.3%` (`134/150`) and `63.7%` (`398/625`) MCC true-noise shares are retired. The assumption-free published-SE findings stand untouched (**`72.0%` / `108/150`** blocked inside published `90%` CI; **`54.7%` / `82/150`** within `1.00 SE`; **`45.9%` / `287/625`** decisive rulings; **9 exact `0.000`** failures). Under Phase 5 calibrated `CC` bounds, `ConCor`-blocked rejections inside `90%` CI are **`{mcc_off_blk}`** (`1.105×` pure off-diag) and **`{mcc_cmb_blk}`** (`1.220×` off-diag + admitted `9.4%` LOCF), with decisive rulings at **`{mcc_off_dec}`** and **`{mcc_cmb_dec}`**.
+* **Cascading MCC True-Noise Rate (Check 5):** Because `1.578×` on `CC` is retired, the `v2.0` `89.3%` (`134/150`) and `63.7%` (`398/625`) MCC true-noise shares are retired. The assumption-free published-SE findings stand untouched (**`72.0%` / `108/150`** blocked inside published `90%` CI; **`54.7%` / `82/150`** within `1.00 SE`; **`46.1%` / `288/625`** decisive rulings; **9 exact `0.000`** failures). Under Phase 5 calibrated `CC` bounds, `ConCor`-blocked rejections inside `90%` CI are **`{mcc_off_blk}`** (`1.105×` pure off-diag) and **`{mcc_cmb_blk}`** (`1.220×` off-diag + admitted `9.4%` LOCF), with decisive rulings at **`{mcc_off_dec}`** and **`{mcc_cmb_dec}`**.
 * **Fitch SRM Noise Band (Check 3):** Retired the `v2.0` `1.80–2.18n` global median (`90.8%–94.7% ≥ 1.00n`; India `1.80–2.17n`) which proxied cross-dimension error correlation with score-level correlation (`r = 0.819`). Direct empirical cross-dimension error correlation across `15` dimension pairs is **`0.181`** (same-provider only), **`0.022`** (full signed), and **`0.509`** (full positive), yielding a direct empirical Fitch SRM `90%` CI global median of **`1.00n–1.35n`** (**`52.4%–77.2%`** of `206` sovereigns `≥ 1.00n`; **`89.3%–95.6% ≥ 0.50n`**; **India `1.31n–1.81n`**).
 * **Equal-Weight `VA` Correlation Clarification (Check 1):** Clarified that `r = 0.048` (`0.05`) in `v2.0` was the unwinsorized implied-signal Pearson correlation on *estimates* (sensitive to unclipped `z` tails), not the percentile-rank correlation. Actual percentile-rank (`r_pct` / Spearman) correlation is **`0.632`** under Standardized Implied-Signal EW (`P95 = 63.2 pp`; `42.3% ≥ 10 pp`) and **`0.611`** under 4-Pillar-Balanced EW (`P95 = 60.0 pp`).
 
@@ -794,7 +795,7 @@ This figure tests WGI’s foundational error assumption—that measurement mista
 This figure audits what happens when a noisy governance estimate is turned into a binary statutory cutoff gating $300M–$700M U.S. Millennium Challenge Corporation grant compacts.
 
 * **Panel A (All 150 ConCor-Blocked Rejections):** Using WGI’s *own published* SEs (zero modeling assumptions), **72.0% (108/150)** of countries disqualified solely on WGI Control of Corruption sat inside the published 90% CI around 0.00 (**54.7% / 82/150** within 1.0 SE), rising under Phase 5 calibrated CC bounds to **{mcc_off_blk}** (`1.105×` pure off-diag) and **{mcc_cmb_blk}** (`1.220×` off-diag + admitted `9.4%` LOCF). Nine countries—including El Salvador ’19 (15/20) and Kenya ’20 (15/20)—failed at an exact `0.000`.
-* **Panel B (16-Cycle Persistence & FY2026 Overhaul):** Across all 625 decisive ConCor rulings, **45.9% (287/625)** fell inside the published 90% CI (`{mcc_off_dec}` at `1.105×`; `{mcc_cmb_dec}` at `1.220×`). In FY2026–27, MCC added a Government Accountability escape hatch (rescuing 11 & 12 nations)—yet 100% of remaining pure ConCor blocks (2/2 in FY26, 3/3 in FY27) still fell inside WGI’s noise band.
+* **Panel B (16-Cycle Persistence & FY2026 Overhaul):** Across all 625 decisive ConCor rulings, **46.1% (288/625)** fell inside the published 90% CI (`{mcc_off_dec}` at `1.105×`; `{mcc_cmb_dec}` at `1.220×`). In FY2026–27, MCC added a Government Accountability escape hatch (rescuing 11 & 12 nations)—yet 100% of remaining pure ConCor blocks (2/2 in FY26, 3/3 in FY27) still fell inside WGI’s noise band.
 
 > **Caveats & Summary Explainer:** Falling inside a 90% confidence interval does not prove a country is corruption-free; it proves WGI’s data cannot statistically distinguish that country from passing peers on the opposite side of 0.00.
 
@@ -1072,8 +1073,8 @@ Even under the ultra-conservative **Same-Provider-Only** specification (`r = 0.1
             "Phase 5 Check 1 standardized implied-signal EW P95 shift = `63.21 pp` (`VA r_pct = 0.632`, `r_est = 0.048`; pillar-balanced `r_pct = 0.611`, `60.05 pp`); India 6-dim gain = `+8.05 pp` (`+0.636n` std EW) to `+8.63 pp` (`+0.682n` pillar EW); Phase 5 Check 2 pure off-diag pos. SE multipliers = `VA 1.122×`, `PV 1.139×`, `GE 1.105×`, `RQ 1.083×`, `RL 1.206×`, `CC 1.105×` (L2O-debiased `0.781×–1.010×`; combined with admitted LOCF `1.184×–1.287×`)."
         )
         s = s.replace(
-            "(`45.9%` in pub `90%` CI; `63.7%` in true `90%` CI); `150` `ConCor`-blocked rejections (`108/150 = 72.0%` pub `90%` CI; `82/150 = 54.7%` within `1.0 SE`; `134/150 = 89.3%` true `90%` CI);",
-            f"(`45.9%` in pub `90%` CI; `{mcc_off_dec}` at `1.105×`; `{mcc_cmb_dec}` at `1.220×`); `150` `ConCor`-blocked rejections (`108/150 = 72.0%` pub `90%` CI; `82/150 = 54.7%` within `1.0 SE`; `{mcc_off_blk}` at `1.105×`; `{mcc_cmb_blk}` at `1.220×`);"
+            "(`46.1%` in pub `90%` CI; `63.7%` in true `90%` CI); `150` `ConCor`-blocked rejections (`108/150 = 72.0%` pub `90%` CI; `82/150 = 54.7%` within `1.0 SE`; `134/150 = 89.3%` true `90%` CI);",
+            f"(`46.1%` in pub `90%` CI; `{mcc_off_dec}` at `1.105×`; `{mcc_cmb_dec}` at `1.220×`); `150` `ConCor`-blocked rejections (`108/150 = 72.0%` pub `90%` CI; `82/150 = 54.7%` within `1.0 SE`; `{mcc_off_blk}` at `1.105×`; `{mcc_cmb_blk}` at `1.220×`);"
         )
         s = s.replace(
             "median `90%` CI width = `1.80n` (`r = 0.50`, `90.8% ≥ 1.0n`) to `2.18n` (`r = 0.82`, `94.7% ≥ 1.0n`);",
@@ -1220,8 +1221,8 @@ Even under the ultra-conservative **Same-Provider-Only** specification (`r = 0.1
             ("v2.0", "v2.1"),
             ("global equal-weight P95 shift `62.91 pp` (`VA`, `r = 0.048`); India 6-dim equal-weight gain `+8.01 pp` (`+0.63n`); correlated-error SE multipliers `VA 1.617×`, `RL 1.608×`, `GE 1.594×`, `RQ 1.592×`, `CC 1.578×`, `PV 1.440×`.",
              "Phase 5 Check 1 std implied-signal EW P95 `63.21 pp` (`VA r_pct = 0.632`, `r_est = 0.048`; pillar-balanced `r_pct = 0.611`), India `+8.05`–`+8.63 pp` (`+0.64–+0.68n`); Phase 5 Check 2 pure off-diag pos. SEs `VA 1.122×`, `PV 1.139×`, `GE 1.105×`, `RQ 1.083×`, `RL 1.206×`, `CC 1.105×` (L2O `0.781×–1.010×`; combined with LOCF `1.184×–1.287×`)."),
-            ("`625` decisive (`45.9%` pub 90% CI / `63.7%` true); `150` rejections (`108/150 = 72.0%` pub 90% CI; `82/150 = 54.7%` `<1 SE`; `134/150 = 89.3%` true);",
-             f"`625` decisive (`45.9%` pub 90% CI; `{mcc_off_dec}` at `1.105×`; `{mcc_cmb_dec}` +LOCF); `150` rejections (`108/150 = 72.0%` pub 90% CI; `82/150 = 54.7%` `<1 SE`; `{mcc_off_blk}` at `1.105×`; `{mcc_cmb_blk}` +LOCF);"),
+            ("`625` decisive (`46.1%` pub 90% CI / `63.7%` true); `150` rejections (`108/150 = 72.0%` pub 90% CI; `82/150 = 54.7%` `<1 SE`; `134/150 = 89.3%` true);",
+             f"`625` decisive (`46.1%` pub 90% CI; `{mcc_off_dec}` at `1.105×`; `{mcc_cmb_dec}` +LOCF); `150` rejections (`108/150 = 72.0%` pub 90% CI; `82/150 = 54.7%` `<1 SE`; `{mcc_off_blk}` at `1.105×`; `{mcc_cmb_blk}` +LOCF);"),
             ("Fitch (`n=206`, cross-dim `r=0.819`): true 90% CI median `1.80n` (`r=0.50`, `90.8% ≥ 1n`) to `2.18n` (`r=0.82`, `94.7% ≥ 1n`);",
              "Fitch (`n=206`, Phase 5 Check 3 direct empirical cross-dim error `r=0.181–0.509`): `90%` CI median `1.00n` (`52.4% ≥ 1n`) to `1.35n` (`77.2% ≥ 1n`; India `1.31–1.81n`);"),
             ("+0.613n", "+0.613n PE / +0.585n Global GE (n=200)"),
