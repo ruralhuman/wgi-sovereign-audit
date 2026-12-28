@@ -1323,6 +1323,7 @@ h3 { font-family: "DejaVu Sans", sans-serif; font-size: 10.2pt; color: #9C2828; 
 .eq-box { font-family: "DejaVu Sans Mono", monospace; font-size: 8.6pt; background: #F8FAFC; border: 0.7pt solid #CBD5E1; padding: 6pt 10pt; margin: 8pt 0; text-align: center; }
 table { width: 100%; border-collapse: collapse; font-family: "DejaVu Sans", sans-serif; font-size: 7.7pt; margin: 8pt 0; }
 th { background: #18345C; color: #FFFFFF; padding: 4.5pt 5.5pt; text-align: left; }
+tr { page-break-inside: avoid; break-inside: avoid; }
 td { padding: 4pt 5.5pt; border: 0.5pt solid #CBD5E1; vertical-align: top; }
 tr:nth-child(even) td { background: #FAF8F2; }
 code { font-family: "DejaVu Sans Mono", monospace; font-size: 8pt; background: #F1F5F9; padding: 0.5pt 2.5pt; border-radius: 2pt; color: #18345C; }
