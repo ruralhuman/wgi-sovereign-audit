@@ -4,9 +4,9 @@ WGI 2026 Sovereign Audit — Complete Companion Publication & Repo Suite Builder
 
 Brings `wgi-sovereign-audit` to full publication parity with the V-Dem Audit Trilogy (v1.3.3)
 in a single reproducible run:
-  1. Six WhatsApp-ready / Appendix A Infographic Cards (300-DPI PNG + PDF):
+  1. Six public sharing-ready / Appendix A Infographic Cards (300-DPI PNG + PDF):
        figures/wgi_card_01.png ... figures/wgi_card_06.png
-  2. Twelve-Page Magazine-Style Visual Explainer Guide (WhatsApp & General Readers):
+  2. Twelve-Page Magazine-Style Visual Explainer Guide (public sharing & General Readers):
        releases/WGI_2026_Visual_Explainer_Magazine_mutursprache-v2.0.pdf
        docs/WGI_2026_Visual_Explainer_Magazine.html
   3. Seven-Page Standalone Figure Explainers Companion (Non-Expert Chart Walkthroughs):
@@ -85,7 +85,7 @@ def render_pdf_page_to_png(pdf_path: Path, png_path: Path, dpi: int = 300) -> bo
 
 
 # ---------------------------------------------------------------------------
-# PART 1: SIX WHATSAPP / APPENDIX A INFOGRAPHIC CARDS (V-Dem WP3 Card Style)
+# PART 1: SIX public_explainer / APPENDIX A INFOGRAPHIC CARDS (V-Dem WP3 Card Style)
 # ---------------------------------------------------------------------------
 CARD_CSS = r"""
 @page { size: 1080px 1020px; margin: 0; }
@@ -518,7 +518,7 @@ CARDS_DATA = [
 
 
 def build_infographic_cards() -> list[Path]:
-    print("=== PART 1: BUILDING 6 WHATSAPP / APPENDIX A INFOGRAPHIC CARDS ===")
+    print("=== PART 1: BUILDING 6 public_explainer / APPENDIX A INFOGRAPHIC CARDS ===")
     png_paths = []
     for c in CARDS_DATA:
         bars_html = ""
@@ -584,7 +584,7 @@ def build_infographic_cards() -> list[Path]:
         ok = render_pdf_page_to_png(tmp_pdf, out_png, dpi=300)
         if ok:
             tmp_pdf.unlink(missing_ok=True)
-            print(f"  [OK] Saved WhatsApp Card PNG: {out_png} ({out_png.stat().st_size / 1024:.1f} KB)")
+            print(f"  [OK] Saved public sharing Card PNG: {out_png} ({out_png.stat().st_size / 1024:.1f} KB)")
             png_paths.append(out_png)
         else:
             fallback_pdf = FIG_DIR / f"wgi_card_{c['num']}.pdf"
@@ -594,7 +594,7 @@ def build_infographic_cards() -> list[Path]:
 
 
 # ---------------------------------------------------------------------------
-# PART 2: 12-PAGE MAGAZINE-STYLE VISUAL EXPLAINER GUIDE (WhatsApp / Mobile PDF)
+# PART 2: 12-PAGE MAGAZINE-STYLE VISUAL EXPLAINER GUIDE (public sharing / Mobile PDF)
 # ---------------------------------------------------------------------------
 MAG_CSS = r"""
 @page { size: A4; margin: 0; }
@@ -989,7 +989,7 @@ def build_magazine_explainer() -> Path:
           </tbody>
         </table>
 
-        <div class="fair-box"><strong>100% OPEN SCIENCE — VERIFY EVERY NUMBER YOURSELF:</strong> Full 19-page White Paper v2.0, Standalone Figure Explainers, 6 WhatsApp Infographic Cards, verified CSV outputs, and Python replication scripts are archived under <strong>CC BY-SA 4.0</strong> at <strong>mutursprache.de (ISSN 3056-6541)</strong> and <code>github.com/ruralhuman/wgi-sovereign-audit</code> (companion to <code>vdem-v16-audit-india</code>).</div>
+        <div class="fair-box"><strong>100% OPEN SCIENCE — VERIFY EVERY NUMBER YOURSELF:</strong> Full 19-page White Paper v2.0, Standalone Figure Explainers, 6 Public Explainers, verified CSV outputs, and Python replication scripts are archived under <strong>CC BY-SA 4.0</strong> at <strong>mutursprache.de (ISSN 3056-6541)</strong> and <code>github.com/ruralhuman/wgi-sovereign-audit</code> (companion to <code>vdem-v16-audit-india</code>).</div>
       </div>
       <div class="page-foot"><span>Ajay Kumar (Münster, Germany) &middot; WGI 2026 Visual Guide</span><span>December 2026 &middot; CC BY-SA 4.0</span></div>
     </section>
@@ -1305,7 +1305,7 @@ references:
     print("  [OK] Wrote CITATION.cff")
 
     # 3. figures/README.md (mirroring V-Dem images/README.md)
-    fig_readme = """# Audit Figures & WhatsApp Infographic Cards
+    fig_readme = """# Audit Figures & Public Explainers
 
 **License:** All figures and infographic cards in this directory are released under **CC BY-SA 4.0** (attribute Ajay Kumar / `mutursprache.de`, World Bank WGI 2026, U.S. MCC, and Fitch Ratings 2026).
 
@@ -1322,7 +1322,7 @@ Visual assets for the **WGI 2026 Sovereign Audit White Paper (v2.0)**, **Figure 
 | `fig05_global_vintage_shock_2023.{svg,png}` | `scripts/wgi_phase4_charts.py` | Global `WGI 2024 → WGI 2026` pure `2023` vintage revision by World Bank region (`ECA +0.063n` vs. `EAP -0.143n`, `South Asia -0.096n`) & top tail gainers/losers (`n = 199`). |
 | `fig06_india_deep_dive_vintage_and_counterfactuals.{svg,png}` | `scripts/wgi_phase4_charts.py` | India `2000–2023` retroactive trend reversal (`2020` sign flip erasing `85%` of `2014–2023` gain) & `2025` exact counterfactual Fitch SRM notch ladder (`No VDM +0.080n` vs. `No NGO +0.613n`). |
 
-## Programmatic Public-Explainer / WhatsApp Cards (`wgi_card_01`–`wgi_card_06`, 300-DPI PNG)
+## Programmatic Public-Explainer / Public Explainers (`wgi_card_01`–`wgi_card_06`, 300-DPI PNG)
 
 | File | Generator Script | Flaw Summarized |
 | :--- | :--- | :--- |
@@ -1339,7 +1339,7 @@ Visual assets for the **WGI 2026 Sovereign Audit White Paper (v2.0)**, **Figure 
     # 4. REPLICATION.md (mirroring V-Dem Step 0-6 developer runbook)
     repl_md = """# End-to-End Replication & Verification Guide (WGI 2026 Sovereign Audit `v2.0.0`)
 
-This runbook provides sequential, copy-paste instructions for developers, methodologists, and sovereign risk analysts to reproduce every CSV table, statistical test, dual-panel figure, WhatsApp infographic card, and publication PDF in **`wgi-sovereign-audit`** (`v2.0.0`).
+This runbook provides sequential, copy-paste instructions for developers, methodologists, and sovereign risk analysts to reproduce every CSV table, statistical test, dual-panel figure, public sharing infographic card, and publication PDF in **`wgi-sovereign-audit`** (`v2.0.0`).
 
 > **Source Provenance:** For exact editions, official URLs, and scope of all audited World Bank WGI, U.S. MCC, and Fitch Ratings primary files, see [`docs/SOURCE_DOCUMENTS.md`](./docs/SOURCE_DOCUMENTS.md).
 
@@ -1349,7 +1349,7 @@ This runbook provides sequential, copy-paste instructions for developers, method
 
 * **Software:** Python `3.11+`, Git, `shasum` (macOS/Linux).
 * **System libraries (macOS WeasyPrint):** If WeasyPrint reports missing shared libraries on macOS, install Cairo/Pango via Homebrew (`brew install pango cairo gdk-pixbuf libffi`). All pure data-audit and Matplotlib scripts run without WeasyPrint.
-* **Runtime expectations:** Complete Phases 1–4 audit pipeline, all 6 charts, all 6 WhatsApp PNG cards, and all 3 publication PDFs execute in under **90 seconds** on Apple Silicon.
+* **Runtime expectations:** Complete Phases 1–4 audit pipeline, all 6 charts, all 6 public explainer PNGs, and all 3 publication PDFs execute in under **90 seconds** on Apple Silicon.
 
 ```bash
 git clone https://github.com/ruralhuman/wgi-sovereign-audit.git
@@ -1422,7 +1422,7 @@ python3 scripts/wgi_phase4_charts.py
 # 2. Rebuild Full White Paper v2.0 (Markdown + 19-page Print-Ready PDF)
 python3 scripts/build_wgi_whitepaper_v2.py
 
-# 3. Rebuild 6 WhatsApp Cards (300-DPI PNG), 12-page Magazine Guide, 7-page Figure Explainers & Repo Docs
+# 3. Rebuild 6 Public Explainers (300-DPI PNG), 12-page Magazine Guide, 7-page Figure Explainers & Repo Docs
 python3 scripts/build_wgi_companion_suite.py
 ```
 
@@ -1430,7 +1430,7 @@ python3 scripts/build_wgi_companion_suite.py
 
 ## Step 4 — Cryptographic Checksum Verification
 
-Verify all tracked scripts, CSV outputs, figures, WhatsApp cards, and documentation against `SHA256SUMS.txt`:
+Verify all tracked scripts, CSV outputs, figures, public explainers, and documentation against `SHA256SUMS.txt`:
 
 ```bash
 shasum -a 256 -c SHA256SUMS.txt
@@ -1471,9 +1471,9 @@ All three publication PDFs and their cryptographic checksum manifest (`RELEASE_S
 | Document | Audience &amp; Scope | Release PDF (`v2.0.0`) | Markdown / Source Companion |
 | :--- | :--- | :--- | :--- |
 | **Full White Paper (v2.0)** | Subject-matter experts, sovereign risk &amp; aid analysts (19 pages, 6 figures, 11 tables) | [`WGI_2026_Sovereign_Audit_mutursprache-v2.0.pdf`](https://github.com/ruralhuman/wgi-sovereign-audit/releases/download/v2.0.0/WGI_2026_Sovereign_Audit_mutursprache-v2.0.pdf) | [`docs/WGI_2026_Sovereign_Audit_White_Paper.md`](./docs/WGI_2026_Sovereign_Audit_White_Paper.md) |
-| **Visual Explainer Magazine** | WhatsApp, mobile &amp; general readers (12 pages, analogies, Reader Playbook &amp; glossary) | [`WGI_2026_Visual_Explainer_Magazine_mutursprache-v2.0.pdf`](https://github.com/ruralhuman/wgi-sovereign-audit/releases/download/v2.0.0/WGI_2026_Visual_Explainer_Magazine_mutursprache-v2.0.pdf) | [`docs/WGI_2026_Visual_Explainer_Magazine.html`](./docs/WGI_2026_Visual_Explainer_Magazine.html) |
+| **Visual Explainer Magazine** | Mobile &amp; general readers (12 pages, analogies, Reader Playbook &amp; glossary) | [`WGI_2026_Visual_Explainer_Magazine_mutursprache-v2.0.pdf`](https://github.com/ruralhuman/wgi-sovereign-audit/releases/download/v2.0.0/WGI_2026_Visual_Explainer_Magazine_mutursprache-v2.0.pdf) | [`docs/WGI_2026_Visual_Explainer_Magazine.html`](./docs/WGI_2026_Visual_Explainer_Magazine.html) |
 | **Figure Explainers Companion** | Non-expert chart-by-chart walkthrough for Figures 1–6 (7 pages, reading caveats) | [`WGI_2026_Figure_Explainers_mutursprache-v2.0.pdf`](https://github.com/ruralhuman/wgi-sovereign-audit/releases/download/v2.0.0/WGI_2026_Figure_Explainers_mutursprache-v2.0.pdf) | [`docs/figure-explainers.md`](./docs/figure-explainers.md) |
-| **WhatsApp Infographic Cards** | 6 standalone 300-DPI shareable summary cards (`wgi_card_01.png`–`06.png`) | [`figures/README.md`](./figures/README.md) | [`scripts/build_wgi_companion_suite.py`](./scripts/build_wgi_companion_suite.py) |
+| **Public Explainers** | 6 standalone 300-DPI shareable summary cards (`wgi_card_01.png`–`06.png`) | [`figures/README.md`](./figures/README.md) | [`scripts/build_wgi_companion_suite.py`](./scripts/build_wgi_companion_suite.py) |
 
 * **Release Checksums:** Download [`RELEASE_SHA256SUMS.txt`](https://github.com/ruralhuman/wgi-sovereign-audit/releases/download/v2.0.0/RELEASE_SHA256SUMS.txt) and verify locally with `shasum -a 256 -c RELEASE_SHA256SUMS.txt` (see [`RELEASE_NOTES.md`](./RELEASE_NOTES.md) for the full changelog and [`docs/SOURCE_DOCUMENTS.md`](./docs/SOURCE_DOCUMENTS.md) for primary archive provenance).
 
@@ -1511,7 +1511,7 @@ python3 scripts/wgi_phase2b_exact_fixes.py
 python3 scripts/wgi_phase3_complete_audit.py
 python3 scripts/wgi_phase3c_global_vintage_shock.py
 
-# 2. Publication Figures, White Paper v2.0, Magazine Guide, Figure Explainers & WhatsApp Cards
+# 2. Publication Figures, White Paper v2.0, Magazine Guide, Figure Explainers & Public Explainers
 python3 scripts/wgi_phase4_charts.py
 python3 scripts/build_wgi_whitepaper_v2.py
 python3 scripts/build_wgi_companion_suite.py
@@ -1562,12 +1562,12 @@ wgi-sovereign-audit/
 │   ├── wgi_phase3c_global_vintage_shock.py          # Phase 3C: Calibrated WGI 2024->2026 vintage & India
 │   ├── wgi_phase4_charts.py                         # Phase 4: 6 dual-panel figures (SVG + 300-DPI PNG)
 │   ├── build_wgi_whitepaper_v2.py                   # White Paper v2.0 Markdown + 19-page PDF builder
-│   └── build_wgi_companion_suite.py                 # 6 WhatsApp cards, Magazine Guide, Explainers & Docs
+│   └── build_wgi_companion_suite.py                 # 6 public explainers, Magazine Guide, Explainers & Docs
 ├── outputs/                                         # 27 verified CSV audit tables (Phases 1–3)
 └── figures/
     ├── README.md                                    # Figure & card provenance catalog
     ├── fig01_*.{svg,png} ... fig06_*.{svg,png}  # 6 dual-panel quantitative figures
-    └── wgi_card_01.png ... wgi_card_06.png          # 6 shareable 300-DPI WhatsApp infographic cards
+    └── wgi_card_01.png ... wgi_card_06.png          # 6 shareable 300-DPI public explainers
 ```
 
 > Raw third-party datasets (`archive/`) and compiled PDF binaries (`releases/`) are excluded from Git tracking via `.gitignore`; all compiled PDFs are distributed directly via [GitHub Releases (`v2.0.0`)](https://github.com/ruralhuman/wgi-sovereign-audit/releases/tag/v2.0.0).
@@ -1608,17 +1608,17 @@ Licensed under **Creative Commons Attribution-ShareAlike 4.0 International (CC B
     rel_notes = """# Release Notes — `v2.0.0` (WGI 2026 Sovereign Audit Complete Publication Suite)
 
 **Date:** December 27, 2026  
-**Scope:** Complete publication parity with the V-Dem Audit Trilogy (`v1.3.3`) — White Paper v2.0, Magazine-Style Visual Explainer Guide, Standalone Figure Explainers, 6 WhatsApp Infographic Cards, and full open-science replication governance.
+**Scope:** Complete publication parity with the V-Dem Audit Trilogy (`v1.3.3`) — White Paper v2.0, Magazine-Style Visual Explainer Guide, Standalone Figure Explainers, 6 Public Explainers, and full open-science replication governance.
 
 ## What’s New in `v2.0.0`
 * **White Paper v2.0 (`docs/WGI_2026_Sovereign_Audit_White_Paper.md` &amp; `releases/WGI_2026_Sovereign_Audit_mutursprache-v2.0.pdf`):**
   * Expanded to 19 pages (~10,283 words) with direct engagement of World Bank’s December 2025 / September 2026 Methodology papers (PCA UCM, Section 5.2 equal-weight critique, Section 5.3 LOCF SE compression) and Fitch’s April 27, 2026 Master Criteria (`2020 → 2026` weight creep, Focus-16 sovereign table).
   * Fixed Acrobat font-extraction errors via strict `DejaVu` stack and HTML `<sub>`/`<sup>`, resolved v1.0 rating-scale typo (`7.50 = BBB`), and restored AI Transparency, CC BY-SA 4.0, and Replication Checksums.
 * **12-Page Magazine Visual Explainer (`releases/WGI_2026_Visual_Explainer_Magazine_mutursprache-v2.0.pdf`):**
-  * Warm ivory/navy/terracotta editorial magazine designed for WhatsApp and mobile sharing, with Plain-English Analogies, “Ask This Question” prompts, India VA micro-spotlight, “You Can Say This / Do Not Say This” Reader Playbook, and Plain-English Glossary.
+  * Warm ivory/navy/terracotta editorial magazine designed for mobile and general sharing, with Plain-English Analogies, “Ask This Question” prompts, India VA micro-spotlight, “You Can Say This / Do Not Say This” Reader Playbook, and Plain-English Glossary.
 * **7-Page Standalone Figure Explainers (`docs/figure-explainers.md` &amp; `releases/WGI_2026_Figure_Explainers_mutursprache-v2.0.pdf`):**
   * Non-expert chart-by-chart walkthroughs for Figures 1–6 with explicit denominators and caveats.
-* **6 Programmatic WhatsApp Infographic Cards (`figures/wgi_card_01.png`–`06.png`):**
+* **6 Programmatic Public Explainers (`figures/wgi_card_01.png`–`06.png`):**
   * Crisp 300-DPI `STEP 1 / STEP 2 / STEP 3` summary plates matching V-Dem WP3 Appendix A cards.
 * **Open-Science Governance Parity:** Added `LICENSE`, `REPLICATION.md`, `CITATION.cff`, `requirements.txt`, `SHA256SUMS.txt`, `docs/SOURCE_DOCUMENTS.md`, `figures/README.md`, and upgraded root `README.md` with badges, direct release links, and inline Visual Gallery.
 """

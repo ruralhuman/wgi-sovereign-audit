@@ -1,6 +1,6 @@
 # End-to-End Replication & Verification Guide (WGI 2026 Sovereign Audit `v2.1.0`)
 
-This runbook provides sequential, copy-paste instructions for developers, methodologists, and sovereign risk analysts to reproduce every CSV table, statistical test, dual-panel figure, WhatsApp infographic card, and publication PDF in **`wgi-sovereign-audit`** (`v2.1.0`).
+This runbook provides sequential, copy-paste instructions for developers, methodologists, and sovereign risk analysts to reproduce every CSV table, statistical test, dual-panel figure, public sharing infographic card, and publication PDF in **`wgi-sovereign-audit`** (`v2.1.0`).
 
 > **Source Provenance:** For exact editions, official URLs, and scope of all audited World Bank WGI, U.S. MCC, and Fitch Ratings primary files, see [`docs/SOURCE_DOCUMENTS.md`](./docs/SOURCE_DOCUMENTS.md).
 
@@ -10,7 +10,7 @@ This runbook provides sequential, copy-paste instructions for developers, method
 
 * **Software:** Python `3.11+`, Git, `shasum` (macOS/Linux).
 * **System libraries (macOS WeasyPrint):** If WeasyPrint reports missing shared libraries on macOS, install Cairo/Pango via Homebrew (`brew install pango cairo gdk-pixbuf libffi`). All pure data-audit and Matplotlib scripts run without WeasyPrint.
-* **Runtime expectations:** Complete Phases 1–4 audit pipeline, all 6 charts, all 6 WhatsApp PNG cards, and all 3 publication PDFs execute in under **90 seconds** on Apple Silicon.
+* **Runtime expectations:** Complete Phases 1–4 audit pipeline, all 6 charts, all 6 public explainer PNGs, and all 3 publication PDFs execute in under **90 seconds** on Apple Silicon.
 
 ```bash
 git clone https://github.com/ruralhuman/wgi-sovereign-audit.git
@@ -83,7 +83,7 @@ python3 scripts/wgi_phase4_charts.py
 # 2. Rebuild Full White Paper v2.1 (Markdown + 19-page Print-Ready PDF)
 python3 scripts/build_wgi_whitepaper_v2.py
 
-# 3. Rebuild 6 WhatsApp Cards (300-DPI PNG), 12-page Magazine Guide, 7-page Figure Explainers & Repo Docs
+# 3. Rebuild 6 Public Explainers (300-DPI PNG), 12-page Magazine Guide, 7-page Figure Explainers & Repo Docs
 python3 scripts/build_wgi_companion_suite.py
 ```
 
@@ -91,7 +91,7 @@ python3 scripts/build_wgi_companion_suite.py
 
 ## Step 4 — Cryptographic Checksum Verification
 
-Verify all tracked scripts, CSV outputs, figures, WhatsApp cards, and documentation against `SHA256SUMS.txt`:
+Verify all tracked scripts, CSV outputs, figures, public explainers, and documentation against `SHA256SUMS.txt`:
 
 ```bash
 shasum -a 256 -c SHA256SUMS.txt

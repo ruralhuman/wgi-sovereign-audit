@@ -2,14 +2,14 @@
 """
 WGI 2026 Sovereign Audit — Complete v2.1.0 Fact-Check & Regeneration Pipeline
 
-Synchronizes all figures, WhatsApp cards, documentation, metadata, and native WeasyPrint
+Synchronizes all figures, public explainers, documentation, metadata, and native WeasyPrint
 PDF release assets with the verified Phase 5 econometric robustness checks (v2.1):
 
   1. Recalculates cascading MCC ConCor noise rates at Phase 5 CC bounds (1.105x pure
      off-diagonal positive; 1.220x combined with WGI's admitted 9.4% LOCF compression),
      retiring the v2.0 1.578x (89.3% / 134/150) multiplier.
   2. Regenerates affected dual-panel figures (Fig 1, Fig 2, Fig 3, Fig 4, Fig 6; 300-DPI
-     PNG + vector SVG) and all 6 WhatsApp infographic cards (wgi_card_01..06.png) from
+     PNG + vector SVG) and all 6 public explainers (wgi_card_01..06.png) from
      verified Phase 1-5 CSVs. (Fig 5 is mathematically unchanged.)
   3. Updates all 10 documentation & governance files cleanly to v2.1.0 (White Paper MD,
      Figure Explainers MD, Visual Explainer Magazine HTML, Erratum v2.1, README,
@@ -650,7 +650,7 @@ def regenerate_figures_and_cards(mcc: dict):
         plt.close(fig)
         print("[OK] Regenerated fig06_india_deep_dive_vintage_and_counterfactuals (.png/.svg)")
 
-    # ---- Regenerate 6 WhatsApp Infographic Cards (wgi_card_01..06.png) with v2.1 Numbers ----
+    # ---- Regenerate 6 Public Explainers (wgi_card_01..06.png) with v2.1 Numbers ----
     mcc_off_str = f"{mcc['blocked_offdiag90_pct']:.1f}% at 1.105×" if mcc["blocked_offdiag90_pct"] is not None else "1.105× off-diag"
     mcc_cmb_str = f"{mcc['blocked_comb90_pct']:.1f}% (+LOCF)" if mcc["blocked_comb90_pct"] is not None else "1.220× +LOCF"
     cards = [
@@ -1279,7 +1279,7 @@ Even under the ultra-conservative **Same-Provider-Only** specification (`r = 0.1
     rn_v21_body = f"""# WGI 2026 Sovereign Audit — `v2.1.0` (Phase 5 Econometric Robustness & Full Native Rebuild)
 
 **Date:** December 28, 2026  
-This release preserves `v2.0.0` as an immutable pre-erratum snapshot and ships **natively rebuilt `v2.1.0` PDFs, regenerated figures (`fig01`–`fig04`, `fig06`), updated WhatsApp cards (`wgi_card_01`–`06`), and synchronized project documentation** reflecting the complete Phase 5 econometric robustness suite.
+This release preserves `v2.0.0` as an immutable pre-erratum snapshot and ships **natively rebuilt `v2.1.0` PDFs, regenerated figures (`fig01`–`fig04`, `fig06`), updated public explainers (`wgi_card_01`–`06`), and synchronized project documentation** reflecting the complete Phase 5 econometric robustness suite.
 
 ## Summary of Calibrated Changes (`v2.0 → v2.1`)
 * **Canonical Erratum:** [`docs/ERRATUM_AND_ROBUSTNESS_v2.1.md`](https://github.com/ruralhuman/wgi-sovereign-audit/blob/main/docs/ERRATUM_AND_ROBUSTNESS_v2.1.md) & `outputs/robustness_v21_summary.md`.

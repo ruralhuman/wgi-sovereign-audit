@@ -1,6 +1,6 @@
 # WGI 2026 Sovereign Audit — Figure Explainers (Figures 1–6, `v2.1`)
 
-Non-expert, publication-ready walkthroughs for all six dual-panel quantitative figures in the **WGI 2026 Sovereign Audit White Paper (v2.1)** (`docs/WGI_2026_Sovereign_Audit_White_Paper.md`), incorporating all Phase 5 econometric robustness calibrations (`docs/ERRATUM_AND_ROBUSTNESS_v2.1.md`).
+Non-expert, publication-ready walkthroughs for all six dual-panel quantitative figures in the **WGI 2026 Sovereign Audit White Paper (v2.1)** ([`docs/WGI_2026_Sovereign_Audit_White_Paper.md`](./WGI_2026_Sovereign_Audit_White_Paper.md)), incorporating all Phase 5 econometric robustness calibrations ([`docs/ERRATUM_AND_ROBUSTNESS_v2.1.md`](./ERRATUM_AND_ROBUSTNESS_v2.1.md)).
 
 ---
 

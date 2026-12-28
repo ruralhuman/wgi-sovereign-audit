@@ -15,9 +15,9 @@ All three publication PDFs and their cryptographic checksum manifest (`RELEASE_S
 | Document | Audience &amp; Scope | Release PDF (`v2.1.0`) | Markdown / Source Companion |
 | :--- | :--- | :--- | :--- |
 | **Full White Paper (v2.1)** | Subject-matter experts, sovereign risk &amp; aid analysts (23 pages, 6 figures, 11 tables) | [`WGI_2026_Sovereign_Audit_mutursprache-v2.1.pdf`](https://github.com/ruralhuman/wgi-sovereign-audit/releases/download/v2.1.0/WGI_2026_Sovereign_Audit_mutursprache-v2.1.pdf) | [`docs/WGI_2026_Sovereign_Audit_White_Paper.md`](./docs/WGI_2026_Sovereign_Audit_White_Paper.md) |
-| **Visual Explainer Magazine** | WhatsApp, mobile &amp; general readers (12 pages, analogies, Reader Playbook &amp; glossary) | [`WGI_2026_Visual_Explainer_Magazine_mutursprache-v2.1.pdf`](https://github.com/ruralhuman/wgi-sovereign-audit/releases/download/v2.1.0/WGI_2026_Visual_Explainer_Magazine_mutursprache-v2.1.pdf) | [`docs/WGI_2026_Visual_Explainer_Magazine.html`](./docs/WGI_2026_Visual_Explainer_Magazine.html) |
+| **Visual Explainer Magazine** | Mobile &amp; general readers (12 pages, analogies, Reader Playbook &amp; glossary) | [`WGI_2026_Visual_Explainer_Magazine_mutursprache-v2.1.pdf`](https://github.com/ruralhuman/wgi-sovereign-audit/releases/download/v2.1.0/WGI_2026_Visual_Explainer_Magazine_mutursprache-v2.1.pdf) | [`docs/WGI_2026_Visual_Explainer_Magazine.html`](./docs/WGI_2026_Visual_Explainer_Magazine.html) |
 | **Figure Explainers Companion** | Non-expert chart-by-chart walkthrough for Figures 1–6 (6 pages, reading caveats) | [`WGI_2026_Figure_Explainers_mutursprache-v2.1.pdf`](https://github.com/ruralhuman/wgi-sovereign-audit/releases/download/v2.1.0/WGI_2026_Figure_Explainers_mutursprache-v2.1.pdf) | [`docs/figure-explainers.md`](./docs/figure-explainers.md) |
-| **WhatsApp Infographic Cards** | 6 standalone 300-DPI shareable summary cards (`wgi_card_01.png`–`06.png`) | [`figures/README.md`](./figures/README.md) | [`scripts/build_wgi_companion_suite.py`](./scripts/build_wgi_companion_suite.py) |
+| **Public Explainers** | 6 standalone 300-DPI shareable public explainers (`wgi_card_01.png`–`06.png`) | [`figures/README.md`](./figures/README.md) | [`scripts/wgi_v21_full_rebuild.py`](./scripts/wgi_v21_full_rebuild.py) |
 
 * **Release Checksums:** Download [`RELEASE_SHA256SUMS.txt`](https://github.com/ruralhuman/wgi-sovereign-audit/releases/download/v2.1.0/RELEASE_SHA256SUMS.txt) and verify locally with `shasum -a 256 -c RELEASE_SHA256SUMS.txt` (see [`RELEASE_NOTES.md`](./RELEASE_NOTES.md) for the full changelog and [`docs/SOURCE_DOCUMENTS.md`](./docs/SOURCE_DOCUMENTS.md) for primary archive provenance).
 
@@ -26,7 +26,7 @@ All three publication PDFs and their cryptographic checksum manifest (`RELEASE_S
 
 ## Robustness Erratum (`v2.1`)
 
-See [`docs/ERRATUM_AND_ROBUSTNESS_v2.1.md`](./docs/ERRATUM_AND_ROBUSTNESS_v2.1.md) and `outputs/robustness_v21_summary.md` for Phase 5 checks that retire the `v2.0` `1.44×–1.62×` SE multipliers and `1.80–2.18n` global median band while confirming the `VA` equal-weight shift (`63.2 pp`) and general-equilibrium `No NGO` India gain (`+0.585n`).
+See [`docs/ERRATUM_AND_ROBUSTNESS_v2.1.md`](./docs/ERRATUM_AND_ROBUSTNESS_v2.1.md) and [`outputs/robustness_v21_summary.md`](./outputs/robustness_v21_summary.md) for Phase 5 checks that retire the `v2.0` `1.44×–1.62×` SE multipliers and `1.80–2.18n` global median band while confirming the `VA` equal-weight shift (`63.2 pp`) and general-equilibrium `No NGO` India gain (`+0.585n`).
 
 ## Six Verified Headline Findings
 
@@ -60,7 +60,7 @@ python3 scripts/wgi_phase2b_exact_fixes.py
 python3 scripts/wgi_phase3_complete_audit.py
 python3 scripts/wgi_phase3c_global_vintage_shock.py
 
-# 2. Publication Figures, White Paper v2.1, Magazine Guide, Figure Explainers & WhatsApp Cards
+# 2. Publication Figures, White Paper v2.1, Magazine Guide, Figure Explainers & Public Explainers
 python3 scripts/wgi_phase4_charts.py
 python3 scripts/build_wgi_whitepaper_v2.py
 python3 scripts/build_wgi_companion_suite.py
@@ -72,18 +72,46 @@ python3 scripts/wgi_v21_full_rebuild.py
 
 ---
 
-## Visual Gallery (Six Shareable Public-Explainer Cards)
+## Visual Gallery (Quantitative Figures &amp; Public Explainers)
 
-For chart-by-chart walkthroughs of the six dual-panel quantitative figures (`fig01`–`fig06`), see [`docs/figure-explainers.md`](./docs/figure-explainers.md) and [`figures/README.md`](./figures/README.md).
+All six dual-panel quantitative figures (`fig01`–`fig06`, 300-DPI PNG &amp; vector SVG) and six standalone **Public Explainers** (`wgi_card_01`–`06`) are embedded below. For full chart-by-chart walkthroughs and reading caveats, see [`docs/figure-explainers.md`](./docs/figure-explainers.md) and [`figures/README.md`](./figures/README.md).
 
-| Infographic Card | Flaw &amp; Headline Takeaway |
+### Quantitative Figures (`fig01`–`fig06`, `v2.1.0`)
+
+#### Figure 1 — WGI 2026 Source Architecture &amp; Equal-Weight Sensitivity
+![Figure 1 — WGI 2026 Source Architecture & Equal-Weight Sensitivity](./figures/fig01_wgi_equal_weight_and_pillars.png)
+*India `2025` `VA` UCM weights: `99.4%` NGO/Commercial vs. `0.6%` surveys; standardized implied-signal equal weighting shifts `VA` P95 by `63.2 pp` (`r_pct = 0.632`; pillar-balanced `r_pct = 0.611`) and lifts India `+8.05`–`+8.63 pp` (`+0.64n`–`+0.68n`).* ([PNG](./figures/fig01_wgi_equal_weight_and_pillars.png) · [SVG](./figures/fig01_wgi_equal_weight_and_pillars.svg) · [Explainer](./docs/figure-explainers.md))
+
+#### Figure 2 — Correlated Residuals &amp; Exact `2025` Bayesian MSE SE Decomposition
+![Figure 2 — Correlated Residuals & Exact Bayesian MSE SE Decomposition](./figures/fig02_correlated_error_and_se_inflation.png)
+*Off-diagonal `CC` `2025` residuals refute conditional independence (`+0.49` to `−0.50`); exact Bayesian MSE puts pure off-diagonal positive SE inflation at `1.083×–1.206×` (`1.184×–1.287×` combined with WGI’s admitted `5.2%–11.5%` LOCF compression; L2O `0.781×–1.010×`).* ([PNG](./figures/fig02_correlated_error_and_se_inflation.png) · [SVG](./figures/fig02_correlated_error_and_se_inflation.svg) · [Explainer](./docs/figure-explainers.md))
+
+#### Figure 3 — The 16-Year U.S. MCC Grant Cliff (`FY2012–FY2027`)
+![Figure 3 — The 16-Year U.S. MCC Grant Cliff](./figures/fig03_mcc_16yr_grant_cliff.png)
+*`72.0%` (`108/150`) of `ConCor`-blocked rejections sat inside WGI’s published `90%` CI (`54.7%` within `1.0 SE`), rising to `76.0%` (`114/150`) at `1.105×` and `80.7%` (`121/150`) at `1.220×` (`+LOCF`); `46.1%` (`288/625`) of all decisive rulings fell inside published `90%` CI.* ([PNG](./figures/fig03_mcc_16yr_grant_cliff.png) · [SVG](./figures/fig03_mcc_16yr_grant_cliff.svg) · [Explainer](./docs/figure-explainers.md))
+
+#### Figure 4 — Fitch Sovereign Rating Model: Direct Empirical Noise &amp; Scale-Swap Shock
+![Figure 4 — Fitch SRM Direct Empirical Noise & Scale-Swap Shock](./figures/fig04_fitch_srm_uncertainty_and_scaleswap.png)
+*Direct empirical cross-dimension error correlation (`r = 0.181–0.509`) yields `1.00n–1.35n` median `90%` noise (`52.4%–77.2% ≥ 1.00n`; India `1.31n–1.81n`); substituting WGI’s `0–100` score into Fitch’s percentile equation shifts `64.6%` (`133/206`) `≥ 0.50n`.* ([PNG](./figures/fig04_fitch_srm_uncertainty_and_scaleswap.png) · [SVG](./figures/fig04_fitch_srm_uncertainty_and_scaleswap.svg) · [Explainer](./docs/figure-explainers.md))
+
+#### Figure 5 — Global `WGI 2024 → WGI 2026` Vintage Revision (`2023` Overlap, `n = 199`)
+![Figure 5 — Global WGI 2024 to WGI 2026 Vintage Revision](./figures/fig05_global_vintage_shock_2023.png)
+*Global `2023` median shift is near zero (`−0.017n`), but regional means split cleanly (`ECA +0.063n` vs. `EAP −0.143n` and `South Asia −0.096n`; calibrated `mid_nm1 MAE = 0.03 pp`).* ([PNG](./figures/fig05_global_vintage_shock_2023.png) · [SVG](./figures/fig05_global_vintage_shock_2023.svg) · [Explainer](./docs/figure-explainers.md))
+
+#### Figure 6 — India Case Study: Retroactive `2020` Sign Flip &amp; Global GE `No NGO` Ladder
+![Figure 6 — India Case Study: Vintage Reversal & Global GE No-NGO Ladder](./figures/fig06_india_deep_dive_vintage_and_counterfactuals.png)
+*WGI 2026’s `2020` sign flip erases `85%` of India’s `2014–2023` gain (`−0.41n` swing); excluding correlated NGOs clears Fitch’s `0.50n` cliff in both Partial Equilibrium (`+0.613n`) and Global General Equilibrium (`+0.585n`, `n = 200`).* ([PNG](./figures/fig06_india_deep_dive_vintage_and_counterfactuals.png) · [SVG](./figures/fig06_india_deep_dive_vintage_and_counterfactuals.svg) · [Explainer](./docs/figure-explainers.md))
+
+### Public Explainers (`wgi_card_01`–`06`)
+
+| Public Explainer | Flaw &amp; Headline Takeaway |
 | :--- | :--- |
-| ![Flaw 01](figures/wgi_card_01.png) | **Flaw #1 — The Echo-Chamber Microphone:** `99.4%` NGO/Commercial vs. `0.6%` Gallup/IMD in India `VA`; `63.2 pp` global P95 std-EW shift (`VA r_pct = 0.632`; pillar-EW `r_pct = 0.611`); `+0.64n–+0.68n` India gain. |
-| ![Flaw 02](figures/wgi_card_02.png) | **Flaw #2 — The Shrinking Margin of Error:** Exact `2025` Bayesian MSE puts pure off-diag pos. SEs at `+8.3%` to `+20.6%` (`1.08×–1.21×`; L2O `0.78×–1.01×`), compounding `5.2%–11.5%` LOCF (`1.18×–1.29×` combined). |
-| ![Flaw 03](figures/wgi_card_03.png) | **Flaw #3 — The Aid Grant Cliff (MCC `FY12–FY27`):** `72.0%` (`108/150`) of `ConCor`-blocked rejections sat inside published `90%` CI (`76.0% (114/150)` at `1.105×`; `80.7% (121/150)` +LOCF); `9` exact `0.000` failures. |
-| ![Flaw 04](figures/wgi_card_04.png) | **Flaw #4 — Over One Notch of Empirical Noise in Fitch’s `#1` Input:** `22.1%` SRM weight (`2.40×` Gross Debt); `1.00–1.35` notches direct empirical median noise (`52.4%–77.2% ≥ 1.0n`; India `1.31–1.81n`). |
-| ![Flaw 05](figures/wgi_card_05.png) | **Flaw #5 — The `0–100` Scale-Swap Shock:** Swapping WGI 2026’s `0–100` score into Fitch’s percentile equation shifts `64.6%` of sovereigns `≥ 0.50n` (`-0.78n` to `+1.80n`). |
-| ![Flaw 06](figures/wgi_card_06.png) | **Flaw #6 — Rewriting History &amp; The NGO Cluster Penalty:** India’s `2020` sign flip erased `85%` of its `2014–2023` gain; excluding correlated NGOs lifts India `+0.613n` PE / `+0.585n` Global GE (`n = 200`, `BBB− → BBB`). |
+| ![Public Explainer 01](./figures/wgi_card_01.png) | **Flaw #1 — The Echo-Chamber Microphone:** `99.4%` NGO/Commercial vs. `0.6%` Gallup/IMD in India `VA`; `63.2 pp` global P95 std-EW shift (`VA r_pct = 0.632`; pillar-EW `r_pct = 0.611`); `+0.64n–+0.68n` India gain. |
+| ![Public Explainer 02](./figures/wgi_card_02.png) | **Flaw #2 — The Shrinking Margin of Error:** Exact `2025` Bayesian MSE puts pure off-diag pos. SEs at `+8.3%` to `+20.6%` (`1.08×–1.21×`; L2O `0.78×–1.01×`), compounding `5.2%–11.5%` LOCF (`1.18×–1.29×` combined). |
+| ![Public Explainer 03](./figures/wgi_card_03.png) | **Flaw #3 — The Aid Grant Cliff (MCC `FY12–FY27`):** `72.0%` (`108/150`) of `ConCor`-blocked rejections sat inside published `90%` CI (`76.0% (114/150)` at `1.105×`; `80.7% (121/150)` +LOCF); `9` exact `0.000` failures. |
+| ![Public Explainer 04](./figures/wgi_card_04.png) | **Flaw #4 — Over One Notch of Empirical Noise in Fitch’s `#1` Input:** `22.1%` SRM weight (`2.40×` Gross Debt); `1.00–1.35` notches direct empirical median noise (`52.4%–77.2% ≥ 1.0n`; India `1.31–1.81n`). |
+| ![Public Explainer 05](./figures/wgi_card_05.png) | **Flaw #5 — The `0–100` Scale-Swap Shock:** Swapping WGI 2026’s `0–100` score into Fitch’s percentile equation shifts `64.6%` of sovereigns `≥ 0.50n` (`-0.78n` to `+1.80n`). |
+| ![Public Explainer 06](./figures/wgi_card_06.png) | **Flaw #6 — Rewriting History &amp; The NGO Cluster Penalty:** India’s `2020` sign flip erased `85%` of its `2014–2023` gain; excluding correlated NGOs lifts India `+0.613n` PE / `+0.585n` Global GE (`n = 200`, `BBB− → BBB`). |
 
 ---
 
@@ -117,12 +145,12 @@ wgi-sovereign-audit/
 │   ├── wgi_phase4_charts.py                         # Phase 4: 6 dual-panel figures (SVG + 300-DPI PNG)
 │   ├── wgi_phase5_robustness_checks.py              # Phase 5 econometric stress tests (Checks 1–4)
 │   ├── wgi_v21_full_rebuild.py                      # v2.1.0 full fact-check, chart, doc & PDF rebuild
-│   └── build_wgi_companion_suite.py                 # 6 WhatsApp cards, Magazine Guide, Explainers & Docs
+│   └── build_wgi_companion_suite.py                 # 6 public explainers, Magazine Guide, Explainers & Docs
 ├── outputs/                                         # 34 verified CSV audit tables (Phases 1–5)
 └── figures/
     ├── README.md                                    # Figure & card provenance catalog
     ├── fig01_*.{svg,png} ... fig06_*.{svg,png}  # 6 dual-panel quantitative figures
-    └── wgi_card_01.png ... wgi_card_06.png          # 6 shareable 300-DPI WhatsApp infographic cards
+    └── wgi_card_01.png ... wgi_card_06.png          # 6 shareable 300-DPI public explainers
 ```
 
 > Raw third-party datasets (`archive/`) and compiled PDF binaries (`releases/`) are excluded from Git tracking via `.gitignore`; all compiled PDFs are distributed directly via [GitHub Releases (`v2.1.0`)](https://github.com/ruralhuman/wgi-sovereign-audit/releases/tag/v2.1.0).
