@@ -102,6 +102,11 @@ All six dual-panel quantitative figures (`fig01`–`fig06`, 300-DPI PNG &amp; ve
 ![Figure 6 — India Case Study: Vintage Reversal & Global GE No-NGO Ladder](./figures/fig06_india_deep_dive_vintage_and_counterfactuals.png)
 *WGI 2026’s `2020` sign flip erases `85%` of India’s `2014–2023` gain (`−0.41n` swing); excluding correlated NGOs clears Fitch’s `0.50n` cliff in both Partial Equilibrium (`+0.613n`) and Global General Equilibrium (`+0.585n`, `n = 200`).* ([PNG](./figures/fig06_india_deep_dive_vintage_and_counterfactuals.png) · [SVG](./figures/fig06_india_deep_dive_vintage_and_counterfactuals.svg) · [Explainer](./docs/figure-explainers.md))
 
+### Six-Panel Overview Poster (`v2.1.0`)
+
+![WGI 2026 Sovereign Audit — Six-Panel Visual Overview](./figures/wgi_2026_flaws_six_panel_v2.1.png)
+*Single-sheet non-expert overview pairing all six structural flaws with everyday metaphors and Phase 5 calibrated data.* ([PNG](./figures/wgi_2026_flaws_six_panel_v2.1.png) · [Generator Script](./scripts/build_wgi_six_panel_poster.py))
+
 ### Public Explainers (`wgi_card_01`–`06`)
 
 | Public Explainer | Flaw &amp; Headline Takeaway |
