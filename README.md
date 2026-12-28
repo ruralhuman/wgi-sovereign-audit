@@ -23,6 +23,11 @@ All three publication PDFs and their cryptographic checksum manifest (`RELEASE_S
 
 ---
 
+
+## Robustness Erratum (`v2.1`)
+
+See [`docs/ERRATUM_AND_ROBUSTNESS_v2.1.md`](./docs/ERRATUM_AND_ROBUSTNESS_v2.1.md) and `outputs/robustness_v21_summary.md` for Phase 5 checks that retire the `v2.0` `1.44×–1.62×` SE multipliers and `1.80–2.18n` global median band while confirming the `VA` equal-weight shift (`63.2 pp`) and general-equilibrium `No NGO` India gain (`+0.585n`).
+
 ## Six Verified Headline Findings
 
 | # | Structural Flaw | Scope | Verified Quantitative Evidence |

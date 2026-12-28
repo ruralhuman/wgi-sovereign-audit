@@ -14,3 +14,5 @@
 * **6 Programmatic WhatsApp Infographic Cards (`figures/wgi_card_01.png`–`06.png`):**
   * Crisp 300-DPI `STEP 1 / STEP 2 / STEP 3` summary plates matching V-Dem WP3 Appendix A cards.
 * **Open-Science Governance Parity:** Added `LICENSE`, `REPLICATION.md`, `CITATION.cff`, `requirements.txt`, `SHA256SUMS.txt`, `docs/SOURCE_DOCUMENTS.md`, `figures/README.md`, and upgraded root `README.md` with badges, direct release links, and inline Visual Gallery.
+
+* **Phase 5 Robustness Erratum (`docs/ERRATUM_AND_ROBUSTNESS_v2.1.md`):** Retires `v2.0` SE/Fitch bounds after exact `2025` MSE and cross-dimension error checks; preserves Check 1 and Check 4 findings.
