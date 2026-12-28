@@ -533,7 +533,7 @@ def regenerate_figures_and_cards(mcc: dict):
                 ax2.axhline(1.00, color=SLATE, ls=":", lw=0.9)
                 ax2.scatter(xv, yv, c=cols_pt, s=16, alpha=0.85, zorder=3)
                 for tag, dx, dy in [("ZWE", 8, 0.02), ("RUS", 10, -0.05), ("MEX", 12, 0.02), ("TUR", 12, 0.00),
-                                    ("BRA", 12, 0.02), ("IND", -22, 0.02), ("USA", 10, 0.05), ("JPN", -18, -0.14), ("LUX", -20, 0.18)]:
+                                    ("BRA", 12, 0.02), ("IND", -22, 0.02), ("USA", 10, 0.05), ("JPN", -18, -0.14), ("LUX", -12, 0.34)]:
                     m = f3b[f3b[ccol].astype(str).str.upper() == tag]
                     if not m.empty:
                         px, py = float(m[xcol].iloc[0]), float(m[ycol].iloc[0])
@@ -579,15 +579,27 @@ def regenerate_figures_and_cards(mcc: dict):
             ha="center", fontsize=8.3, color="#475569"
         )
 
-        # Panel A: Load India 2000-2023 vintage comparison CSV if present
-        v_csv = next((p for p in OUT.glob("*india*vintage*.csv")), None)
-        if v_csv is not None:
-            vd = pd.read_csv(v_csv)
-            ycol = next((c for c in vd.columns if "year" in c.lower()), vd.columns[0])
-            c24 = next((c for c in vd.columns if "2024" in c and "pct" in c.lower()), None)
-            c26 = next((c for c in vd.columns if "2026" in c and "pct" in c.lower()), None)
-            if c24 and c26:
-                yrs = vd[ycol]
+        # Panel A: Load India 2000-2023 vintage comparison CSV with flexible column matching
+        v_csv = OUT / "india_2000_2023_vintage_fitch_notches.csv"
+        if not v_csv.exists():
+            v_csv = next((p for p in OUT.glob("*india*vintage*.csv")), None)
+        if v_csv is None:
+            raise FileNotFoundError("Missing India 2000-2023 vintage CSV in outputs/")
+        vd = pd.read_csv(v_csv)
+        ycol = next((c for c in vd.columns if "year" in c.lower() or c.lower() == "yr"), vd.columns[0])
+        num_pct_cols = [
+            c for c in vd.columns if c != ycol
+            and pd.to_numeric(vd[c], errors="coerce").dropna().between(20, 80).mean() > 0.8
+        ]
+        c24 = next((c for c in num_pct_cols if any(k in c.lower() for k in ["2024", "24", "leg", "old"])), None)
+        c26 = next((c for c in num_pct_cols if any(k in c.lower() for k in ["2026", "26", "rev", "new"])), None)
+        if not (c24 and c26):
+            raise RuntimeError(f"Could not match 2024/2026 pct cols in {v_csv.name}; cols={list(vd.columns)}")
+        print(f"[OK] Fig 6A matched {v_csv.name}: year={ycol}, 2024={c24}, 2026={c26}")
+        if True:
+            if True:
+                vd = vd.sort_values(ycol)
+                yrs = pd.to_numeric(vd[ycol], errors="coerce")
                 v24 = pd.to_numeric(vd[c24], errors="coerce")
                 v26 = pd.to_numeric(vd[c26], errors="coerce")
                 ax1.plot(yrs, v24, color=BLUE, marker="o", ms=4, lw=1.8, label="WGI 2024 Vintage (Legacy)")
@@ -631,6 +643,7 @@ def regenerate_figures_and_cards(mcc: dict):
 
         fig.text(0.01, 0.01, "Source: Phase 3C Vintage Audit, Exact UCM Counterfactuals, & Phase 5 Check 4 Global GE (outputs/robustness_check4_global_no_ngo_ge.csv).", fontsize=7.2, color=SLATE)
         fig.tight_layout(rect=[0, 0.04, 1, 0.90])
+        assert len(ax1.lines) == 2, f"Fig 6A expected 2 vintage lines, got {len(ax1.lines)}"
         fig.savefig(FIGS / "fig06_india_deep_dive_vintage_and_counterfactuals.png", dpi=300)
         fig.savefig(FIGS / "fig06_india_deep_dive_vintage_and_counterfactuals.svg")
         plt.close(fig)
