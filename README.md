@@ -37,13 +37,13 @@ See [`docs/ERRATUM_AND_ROBUSTNESS_v2.1.md`](./docs/ERRATUM_AND_ROBUSTNESS_v2.1.m
 | **3** | **16-Year MCC Grant Cliff** | `FY2012–FY2027` (`n = 1,377`, `625` decisive) | **`72.0%` (`108/150`)** of `ConCor`-blocked rejections sat inside WGI’s published `90%` CI (`54.7%` `< 1.0 SE`); **`76.0% (114/150)`** (`1.105×` off-diag) and **`80.7% (121/150)`** (`1.220×` +LOCF); **9** failed at exact `0.000`. |
 | **4** | **Fitch SRM Rating-Notch Noise** | `206` sovereigns (`27 Apr 2026` coef `+0.079`) | WGI is Fitch’s **`#1` variable (`22.1%` wt., `2.40×` Gross Debt)**. With direct empirical cross-dim error `r = 0.181–0.509`, `90%` noise spans **`1.00–1.35` notches** median (**`52.4%–77.2% ≥ 1.0n`**; `89.3%–95.6% ≥ 0.50n`; India: **`1.31–1.81n`** around `BBB−`). |
 | **5** | **WGI 2026 Scale-Swap Shock** | `0–100` score vs. `pctrank` (`n = 206`) | WGI 2026 dropped `pctrank` from its default workbook while Fitch still specifies percentile ranks. Substituting scales shifts **`64.6%` (`133/206`)** by `≥ 0.50n` and **`35.9%` (`74/206`)** by `≥ 1.00n` (`-0.78n` to `+1.80n`). |
-| **6** | **Vintage Reversal &amp; NGO Cluster Drag** | `WGI 2024 → 2026` (`n = 199`) &amp; India (`2000–2025`) | Pure `2023` median is `-0.017n`, but regional means diverge (`ECA +0.063n` vs. `EAP -0.143n`, `South Asia -0.096n`). For India, a **2020 sign flip** erases **`85%`** of its `2014–2023` gain (`-0.41n`), while removing correlated NGOs in `2025` lifts India **`+7.76 pp` (`+0.613n`)**. |
+| **6** | **Vintage Reversal &amp; NGO Cluster Drag** | `WGI 2024 → 2026` (`n = 199`) &amp; India (`2000–2025`) | Pure `2023` median is `-0.017n`, but regional means diverge (`ECA +0.063n` vs. `EAP -0.143n`, `South Asia -0.096n`). For India, a **2020 sign flip** erases **`85%`** of its `2014–2023` gain (`-0.41n`), while removing correlated NGOs in `2025` lifts India **`+7.76 pp` (`+0.613n` PE)** and **`+7.41 pp` (`+0.585n` Global GE, `n = 200`)**. |
 
 ---
 
 ## Quick Start
 
-> **Full Developer Runbook:** See **[`REPLICATION.md`](./REPLICATION.md)** for the local `archive/` layout, exact verification checkpoints across Phases 1–4, and SHA-256 commands.
+> **Full Developer Runbook:** See **[`REPLICATION.md`](./REPLICATION.md)** for the local `archive/` layout, exact verification checkpoints across Phases 1–5, and SHA-256 commands.
 
 ```bash
 git clone https://github.com/ruralhuman/wgi-sovereign-audit.git
@@ -64,6 +64,10 @@ python3 scripts/wgi_phase3c_global_vintage_shock.py
 python3 scripts/wgi_phase4_charts.py
 python3 scripts/build_wgi_whitepaper_v2.py
 python3 scripts/build_wgi_companion_suite.py
+
+# 3. Phase 5 Econometric Robustness Suite & Full v2.1.0 Rebuild
+python3 scripts/wgi_phase5_robustness_checks.py
+python3 scripts/wgi_v21_full_rebuild.py
 ```
 
 ---
@@ -75,11 +79,11 @@ For chart-by-chart walkthroughs of the six dual-panel quantitative figures (`fig
 | Infographic Card | Flaw &amp; Headline Takeaway |
 | :--- | :--- |
 | ![Flaw 01](figures/wgi_card_01.png) | **Flaw #1 — The Echo-Chamber Microphone:** `99.4%` NGO/Commercial vs. `0.6%` Gallup/IMD in India `VA`; `63.2 pp` global P95 std-EW shift (`VA r_pct = 0.632`; pillar-EW `r_pct = 0.611`); `+0.64n–+0.68n` India gain. |
-| ![Flaw 02](figures/wgi_card_02.png) | **Flaw #2 — The Shrinking Margin of Error:** Off-diagonal residual correlations exact `2025` MSE puts pure off-diag pos. SEs at `+8.3%` to `+20.6%` (`1.08×–1.21×`; L2O `0.78×–1.01×`), compounding `5.2%–11.5%` LOCF (`1.18×–1.29×` combined). |
+| ![Flaw 02](figures/wgi_card_02.png) | **Flaw #2 — The Shrinking Margin of Error:** Exact `2025` Bayesian MSE puts pure off-diag pos. SEs at `+8.3%` to `+20.6%` (`1.08×–1.21×`; L2O `0.78×–1.01×`), compounding `5.2%–11.5%` LOCF (`1.18×–1.29×` combined). |
 | ![Flaw 03](figures/wgi_card_03.png) | **Flaw #3 — The Aid Grant Cliff (MCC `FY12–FY27`):** `72.0%` (`108/150`) of `ConCor`-blocked rejections sat inside published `90%` CI (`76.0% (114/150)` at `1.105×`; `80.7% (121/150)` +LOCF); `9` exact `0.000` failures. |
 | ![Flaw 04](figures/wgi_card_04.png) | **Flaw #4 — Over One Notch of Empirical Noise in Fitch’s `#1` Input:** `22.1%` SRM weight (`2.40×` Gross Debt); `1.00–1.35` notches direct empirical median noise (`52.4%–77.2% ≥ 1.0n`; India `1.31–1.81n`). |
 | ![Flaw 05](figures/wgi_card_05.png) | **Flaw #5 — The `0–100` Scale-Swap Shock:** Swapping WGI 2026’s `0–100` score into Fitch’s percentile equation shifts `64.6%` of sovereigns `≥ 0.50n` (`-0.78n` to `+1.80n`). |
-| ![Flaw 06](figures/wgi_card_06.png) | **Flaw #6 — Rewriting History &amp; The NGO Cluster Penalty:** India’s `2020` sign flip erased `85%` of its `2014–2023` gain; excluding correlated NGOs lifts India `+0.613n` (`BBB− → BBB`). |
+| ![Flaw 06](figures/wgi_card_06.png) | **Flaw #6 — Rewriting History &amp; The NGO Cluster Penalty:** India’s `2020` sign flip erased `85%` of its `2014–2023` gain; excluding correlated NGOs lifts India `+0.613n` PE / `+0.585n` Global GE (`n = 200`, `BBB− → BBB`). |
 
 ---
 
@@ -89,14 +93,15 @@ For chart-by-chart walkthroughs of the six dual-panel quantitative figures (`fig
 wgi-sovereign-audit/
 ├── README.md                                        # Overview, release links, findings & Visual Gallery
 ├── LICENSE                                          # CC BY-SA 4.0 license notice
-├── CITATION.cff                                     # Machine-readable citation manifest (v2.0.0)
-├── REPLICATION.md                                   # Sequential Phases 1–4 runbook & checkpoints
+├── CITATION.cff                                     # Machine-readable citation manifest (v2.1.0)
+├── REPLICATION.md                                   # Sequential Phases 1–5 runbook & checkpoints
 ├── RELEASE_NOTES.md                                 # Versioned release changelog
 ├── SHA256SUMS.txt                                   # Tracked-artifact SHA-256 checksum manifest
 ├── requirements.txt                                 # Python dependencies
 ├── .gitignore                                       # Excludes .venv/, archive/, downloads/, releases/
 ├── docs/
-│   ├── WGI_2026_Sovereign_Audit_White_Paper.md      # Complete White Paper v2.1 manuscript (19 pp PDF)
+│   ├── ERRATUM_AND_ROBUSTNESS_v2.1.md               # Phase 5 econometric robustness erratum (v2.1.0)
+│   ├── WGI_2026_Sovereign_Audit_White_Paper.md      # Complete White Paper v2.1 manuscript (23 pp PDF)
 │   ├── WGI_2026_Visual_Explainer_Magazine.html      # 12-page Magazine Visual Guide HTML source
 │   ├── figure-explainers.md                         # Non-expert walkthroughs for Figures 1–6
 │   └── SOURCE_DOCUMENTS.md                          # Provenance catalog of audited WGI, MCC & Fitch files
