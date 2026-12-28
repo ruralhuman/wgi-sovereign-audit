@@ -10,11 +10,12 @@ Open-science replication repository for the forensic methodological audit of the
 
 ## Published White Paper & Companion Suite (`v2.1.0`)
 
-All three publication PDFs and their cryptographic checksum manifest (`RELEASE_SHA256SUMS.txt`) are bundled under GitHub Release **[`v2.1.0`](https://github.com/ruralhuman/wgi-sovereign-audit/releases/tag/v2.1.0)** (PDF binaries are kept out of Git history via `.gitignore`):
+All four publication PDFs and their cryptographic checksum manifest (`RELEASE_SHA256SUMS.txt`) are bundled under GitHub Release **[`v2.1.0`](https://github.com/ruralhuman/wgi-sovereign-audit/releases/tag/v2.1.0)** (PDF binaries are kept out of Git history via `.gitignore`):
 
 | Document | Audience &amp; Scope | Release PDF (`v2.1.0`) | Markdown / Source Companion |
 | :--- | :--- | :--- | :--- |
 | **Full White Paper (v2.1)** | Subject-matter experts, sovereign risk &amp; aid analysts (23 pages, 6 figures, 11 tables) | [`WGI_2026_Sovereign_Audit_mutursprache-v2.1.pdf`](https://github.com/ruralhuman/wgi-sovereign-audit/releases/download/v2.1.0/WGI_2026_Sovereign_Audit_mutursprache-v2.1.pdf) | [`docs/WGI_2026_Sovereign_Audit_White_Paper.md`](./docs/WGI_2026_Sovereign_Audit_White_Paper.md) |
+| **The Wobbling Yardstick (WB Blue Edition)** | General public, journalists, investors &amp; policymakers (18 pages, 13 bespoke 220-DPI institutional-blue charts, Page ii Imprint &amp; Cover Art Note, reforms &amp; Reader Playbook) | [`The_Wobbling_Yardstick_WGI_2026_Illustrated_Guide_mutursprache-v2.1.pdf`](https://github.com/ruralhuman/wgi-sovereign-audit/releases/download/v2.1.0/The_Wobbling_Yardstick_WGI_2026_Illustrated_Guide_mutursprache-v2.1.pdf) | [`docs/The_Wobbling_Yardstick_WGI_2026_Illustrated_Guide.html`](./docs/The_Wobbling_Yardstick_WGI_2026_Illustrated_Guide.html) |
 | **Visual Explainer Magazine** | Mobile &amp; general readers (12 pages, analogies, Reader Playbook &amp; glossary) | [`WGI_2026_Visual_Explainer_Magazine_mutursprache-v2.1.pdf`](https://github.com/ruralhuman/wgi-sovereign-audit/releases/download/v2.1.0/WGI_2026_Visual_Explainer_Magazine_mutursprache-v2.1.pdf) | [`docs/WGI_2026_Visual_Explainer_Magazine.html`](./docs/WGI_2026_Visual_Explainer_Magazine.html) |
 | **Figure Explainers Companion** | Non-expert chart-by-chart walkthrough for Figures 1–6 (6 pages, reading caveats) | [`WGI_2026_Figure_Explainers_mutursprache-v2.1.pdf`](https://github.com/ruralhuman/wgi-sovereign-audit/releases/download/v2.1.0/WGI_2026_Figure_Explainers_mutursprache-v2.1.pdf) | [`docs/figure-explainers.md`](./docs/figure-explainers.md) |
 | **Public Explainers** | 6 standalone 300-DPI shareable public explainers (`wgi_card_01.png`–`06.png`) | [`figures/README.md`](./figures/README.md) | [`scripts/wgi_v21_full_rebuild.py`](./scripts/wgi_v21_full_rebuild.py) |
@@ -22,7 +23,6 @@ All three publication PDFs and their cryptographic checksum manifest (`RELEASE_S
 * **Release Checksums:** Download [`RELEASE_SHA256SUMS.txt`](https://github.com/ruralhuman/wgi-sovereign-audit/releases/download/v2.1.0/RELEASE_SHA256SUMS.txt) and verify locally with `shasum -a 256 -c RELEASE_SHA256SUMS.txt` (see [`RELEASE_NOTES.md`](./RELEASE_NOTES.md) for the full changelog and [`docs/SOURCE_DOCUMENTS.md`](./docs/SOURCE_DOCUMENTS.md) for primary archive provenance).
 
 ---
-
 
 ## Robustness Erratum (`v2.1`)
 
@@ -68,6 +68,12 @@ python3 scripts/build_wgi_companion_suite.py
 # 3. Phase 5 Econometric Robustness Suite & Full v2.1.0 Rebuild
 python3 scripts/wgi_phase5_robustness_checks.py
 python3 scripts/wgi_v21_full_rebuild.py
+
+# 4. Flagship 18-Page Plain-English Illustrated Guide (World Bank Blue Edition)
+python3 scripts/build_wgi_illustrated_guide.py \
+  --front-cover figures/wgi_cover_front_wb_blue.jpg \
+  --back-cover figures/wgi_cover_back_wb_blue.jpg \
+  --save-html
 ```
 
 ---
@@ -124,41 +130,48 @@ All six dual-panel quantitative figures (`fig01`–`fig06`, 300-DPI PNG &amp; ve
 
 ```text
 wgi-sovereign-audit/
-├── README.md                                        # Overview, release links, findings & Visual Gallery
-├── LICENSE                                          # CC BY-SA 4.0 license notice
-├── CITATION.cff                                     # Machine-readable citation manifest (v2.1.0)
-├── REPLICATION.md                                   # Sequential Phases 1–5 runbook & checkpoints
-├── RELEASE_NOTES.md                                 # Versioned release changelog
-├── SHA256SUMS.txt                                   # Tracked-artifact SHA-256 checksum manifest
-├── requirements.txt                                 # Python dependencies
-├── .gitignore                                       # Excludes .venv/, archive/, downloads/, releases/
+├── README.md                                                    # Overview, release links, findings & Visual Gallery
+├── LICENSE                                                      # CC BY-SA 4.0 license notice
+├── CITATION.cff                                                 # Machine-readable citation manifest (v2.1.0)
+├── REPLICATION.md                                               # Sequential Phases 1–5 runbook & checkpoints
+├── RELEASE_NOTES.md                                             # Versioned release changelog
+├── SHA256SUMS.txt                                               # Tracked-artifact SHA-256 checksum manifest
+├── requirements.txt                                             # Python dependencies
+├── .gitignore                                                   # Excludes .venv/, archive/, downloads/, releases/
 ├── docs/
-│   ├── ERRATUM_AND_ROBUSTNESS_v2.1.md               # Phase 5 econometric robustness erratum (v2.1.0)
-│   ├── WGI_2026_Sovereign_Audit_White_Paper.md      # Complete White Paper v2.1 manuscript (23 pp PDF)
-│   ├── WGI_2026_Visual_Explainer_Magazine.html      # 12-page Magazine Visual Guide HTML source
-│   ├── figure-explainers.md                         # Non-expert walkthroughs for Figures 1–6
-│   └── SOURCE_DOCUMENTS.md                          # Provenance catalog of audited WGI, MCC & Fitch files
+│   ├── ERRATUM_AND_ROBUSTNESS_v2.1.md                           # Phase 5 econometric robustness erratum (v2.1.0)
+│   ├── WGI_2026_Sovereign_Audit_White_Paper.md                  # Complete White Paper v2.1 manuscript (23 pp PDF)
+│   ├── The_Wobbling_Yardstick_WGI_2026_Illustrated_Guide.html   # 18-page World Bank Blue Illustrated Guide HTML
+│   ├── WGI_2026_Visual_Explainer_Magazine.html                  # 12-page Magazine Visual Guide HTML source
+│   ├── figure-explainers.md                                     # Non-expert walkthroughs for Figures 1–6
+│   └── SOURCE_DOCUMENTS.md                                      # Provenance catalog of audited WGI, MCC & Fitch files
 ├── scripts/
-│   ├── wgi_phase1_source_decomposition.py           # Phase 1: Exact UCM source-weight decomposition
-│   ├── wgi_phase1b_echo_chamber_and_drift.py        # Phase 1B: Echo-chamber & early drift diagnostics
-│   ├── wgi_phase2_exact_ucm_and_flaws.py            # Phase 2A: Equal-weight rank audit & counterfactuals
-│   ├── wgi_phase2b_exact_fixes.py                   # Phase 2B: Off-diagonal residual covariance & true SEs
-│   ├── wgi_phase3_mcc_fragility.py                  # Phase 3 (diagnostic): Initial MCC scorecard parser
-│   ├── wgi_phase3b_fitch_srm_and_mcc26.py           # Phase 3B (diagnostic): FY2026 MCC schema & Fitch SRM
-│   ├── wgi_phase3_complete_audit.py                 # Phase 3A/3B: Consolidated FY12–FY27 MCC & Fitch SRM
-│   ├── wgi_phase3c_global_vintage_shock.py          # Phase 3C: Calibrated WGI 2024->2026 vintage & India
-│   ├── wgi_phase4_charts.py                         # Phase 4: 6 dual-panel figures (SVG + 300-DPI PNG)
-│   ├── wgi_phase5_robustness_checks.py              # Phase 5 econometric stress tests (Checks 1–4)
-│   ├── wgi_v21_full_rebuild.py                      # v2.1.0 full fact-check, chart, doc & PDF rebuild
-│   └── build_wgi_companion_suite.py                 # 6 public explainers, Magazine Guide, Explainers & Docs
-├── outputs/                                         # 34 verified CSV audit tables (Phases 1–5)
+│   ├── wgi_phase1_source_decomposition.py                       # Phase 1: Exact UCM source-weight decomposition
+│   ├── wgi_phase1b_echo_chamber_and_drift.py                    # Phase 1B: Echo-chamber & early drift diagnostics
+│   ├── wgi_phase2_exact_ucm_and_flaws.py                        # Phase 2A: Equal-weight rank audit & counterfactuals
+│   ├── wgi_phase2b_exact_fixes.py                               # Phase 2B: Off-diagonal residual covariance & true SEs
+│   ├── wgi_phase3_mcc_fragility.py                              # Phase 3 (diagnostic): Initial MCC scorecard parser
+│   ├── wgi_phase3b_fitch_srm_and_mcc26.py                       # Phase 3B (diagnostic): FY2026 MCC schema & Fitch SRM
+│   ├── wgi_phase3_complete_audit.py                             # Phase 3A/3B: Consolidated FY12–FY27 MCC & Fitch SRM
+│   ├── wgi_phase3c_global_vintage_shock.py                      # Phase 3C: Calibrated WGI 2024->2026 vintage & India
+│   ├── wgi_phase4_charts.py                                     # Phase 4: 6 dual-panel figures (SVG + 300-DPI PNG)
+│   ├── wgi_phase5_robustness_checks.py                          # Phase 5 econometric stress tests (Checks 1–4)
+│   ├── wgi_v21_full_rebuild.py                                  # v2.1.0 full fact-check, chart, doc & PDF rebuild
+│   ├── build_wgi_whitepaper_v2.py                               # White Paper v2.1 native WeasyPrint PDF builder
+│   ├── build_wgi_companion_suite.py                             # Magazine Guide, Figure Explainers & Companion Docs
+│   ├── build_wgi_illustrated_guide.py                           # 18-page World Bank Blue Illustrated Guide builder
+│   ├── build_wgi_public_explainers.py                           # 6 standalone 300-DPI public explainer cards
+│   └── build_wgi_six_panel_poster.py                            # Single-sheet 6-panel visual overview poster
+├── outputs/                                                     # 34 verified CSV audit tables (Phases 1–5)
 └── figures/
-    ├── README.md                                    # Figure & card provenance catalog
-    ├── fig01_*.{svg,png} ... fig06_*.{svg,png}  # 6 dual-panel quantitative figures
-    └── wgi_card_01.png ... wgi_card_06.png          # 6 shareable 300-DPI public explainers
+    ├── README.md                                                # Figure, cover & card provenance catalog
+    ├── fig01_*.{svg,png} ... fig06_*.{svg,png}                  # 6 dual-panel quantitative figures
+    ├── wgi_2026_flaws_six_panel_v2.1.png                        # Single-sheet 6-panel visual overview poster
+    ├── wgi_card_01.png ... wgi_card_06.png                      # 6 shareable 300-DPI public explainers
+    └── wgi_cover_{front,back}_wb_blue.jpg                       # Bespoke World Bank Blue front & back cover art
 ```
 
-> Raw third-party datasets (`archive/`) and compiled PDF binaries (`releases/`) are excluded from Git tracking via `.gitignore`; all compiled PDFs are distributed directly via [GitHub Releases (`v2.1.0`)](https://github.com/ruralhuman/wgi-sovereign-audit/releases/tag/v2.1.0).
+> Raw third-party datasets (`archive/`) and compiled PDF binaries (`releases/`) are excluded from Git tracking via `.gitignore`; all four compiled PDFs are distributed directly via [GitHub Releases (`v2.1.0`)](https://github.com/ruralhuman/wgi-sovereign-audit/releases/tag/v2.1.0).
 
 ---
 

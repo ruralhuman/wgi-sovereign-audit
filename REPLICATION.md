@@ -118,3 +118,15 @@ cd releases && shasum -a 256 -c RELEASE_SHA256SUMS.txt
 python3 scripts/wgi_phase5_robustness_checks.py
 python3 scripts/wgi_v21_full_rebuild.py
 ```
+
+### Rebuild the 18-Page Plain-English Illustrated Guide (*The Wobbling Yardstick*, World Bank Blue Edition)
+
+```bash
+python3 scripts/build_wgi_illustrated_guide.py \
+  --front-cover figures/wgi_cover_front_wb_blue.jpg \
+  --back-cover figures/wgi_cover_back_wb_blue.jpg \
+  --save-html
+```
+
+- **Output PDF:** `releases/The_Wobbling_Yardstick_WGI_2026_Illustrated_Guide_mutursprache-v2.1.pdf` (**18 pages**, 13 bespoke 220-DPI institutional-blue charts, zero private paths or `file://` URIs verified via `pypdf`).
+- **HTML Preview:** `docs/The_Wobbling_Yardstick_WGI_2026_Illustrated_Guide.html`

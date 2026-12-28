@@ -44,3 +44,5 @@ All six publication-grade dual-panel quantitative figures (`300-DPI PNG` + vecto
 | **Flaw #6** | ![Public Explainer 06](./wgi_card_06.png) | [`wgi_card_06.png`](./wgi_card_06.png) |
 
 *Regenerated via [`scripts/wgi_v21_full_rebuild.py`](../scripts/wgi_v21_full_rebuild.py) · Licensed under CC BY-SA 4.0.*
+
+- `wgi_cover_front_wb_blue.jpg` & `wgi_cover_back_wb_blue.jpg` — Custom institutional-blue watercolor & architectural drafting front (*The Tilted Yardstick*) and back (*Toward Measured Equilibrium*) covers for the 18-page Illustrated Guide.
