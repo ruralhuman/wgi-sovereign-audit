@@ -679,25 +679,53 @@ def regenerate_figures_and_cards(mcc: dict):
          "STEP 2 · Removing V-Dem alone moves India only +0.080n (cluster effect, not 1 NGO).",
          "STEP 3 · Dropping NGOs globally (n=200 GE) still lifts India +7.41 pp (+0.585n, >0.50n cliff).", TEAL),
     ]
+    import textwrap
     for i, (kicker, big, s1, s2, s3, accent) in enumerate(cards, 1):
         fig, ax = plt.subplots(figsize=(6.4, 6.4), dpi=300)
         fig.patch.set_facecolor(IVORY)
-        ax.set_facecolor(IVORY); ax.axis("off")
-        ax.add_patch(mpatches.FancyBboxPatch((0.04, 0.04), 0.92, 0.92, boxstyle="round,pad=0.02",
-                                             facecolor="white", edgecolor="#CBD5E1", linewidth=1.6))
-        ax.add_patch(mpatches.Rectangle((0.04, 0.86), 0.92, 0.10, facecolor=NAVY, edgecolor="none"))
-        ax.text(0.08, 0.91, kicker, color="#FCD34D", fontsize=9.5, fontweight="bold", va="center")
-        ax.text(0.92, 0.91, "v2.1.0", color="#CBD5E1", fontsize=8.5, fontweight="bold", va="center", ha="right")
-        ax.text(0.50, 0.75, big, color=accent, fontsize=17.5, fontweight="bold", ha="center", va="center")
+        fig.subplots_adjust(left=0, right=1, top=1, bottom=0)
+        ax.set_facecolor(IVORY); ax.axis("off"); ax.set_xlim(0, 1); ax.set_ylim(0, 1)
+
+        ax.add_patch(mpatches.FancyBboxPatch((0.04, 0.04), 0.92, 0.92,
+                                             boxstyle="round,pad=0.012,rounding_size=0.025",
+                                             facecolor="white", edgecolor="#CBD5E1", linewidth=1.8))
+        ax.add_patch(mpatches.Rectangle((0.04, 0.85), 0.92, 0.11, facecolor=NAVY, edgecolor="none"))
+        t_k = ax.text(0.075, 0.905, kicker, color="#FCD34D", fontsize=11.0, fontweight="bold", va="center")
+        t_v = ax.text(0.925, 0.905, "v2.1.0", color="#CBD5E1", fontsize=10.0, fontweight="bold", va="center", ha="right")
+
+        big_fs = 18.0 if len(big) > 30 else 21.5
+        t_big = ax.text(0.50, 0.755, big, color=accent, fontsize=big_fs, fontweight="bold", ha="center", va="center")
+
+        step_texts = []
         for idx_s, st in enumerate([s1, s2, s3]):
-            yy = 0.57 - idx_s * 0.17
-            ax.add_patch(mpatches.FancyBboxPatch((0.08, yy - 0.055), 0.84, 0.12, boxstyle="round,pad=0.012",
-                                                 facecolor="#F8FAFC", edgecolor=accent, linewidth=1.1))
-            ax.text(0.11, yy + 0.005, st, color="#1E293B", fontsize=8.8, va="center", wrap=True)
-        ax.text(0.08, 0.08, "WGI 2026 Sovereign Audit · mutursprache.de (ISSN 3056-6541)", color=SLATE, fontsize=7.6)
-        ax.text(0.92, 0.08, "CC BY-SA 4.0", color=NAVY, fontsize=7.6, fontweight="bold", ha="right")
-        ax.set_xlim(0, 1); ax.set_ylim(0, 1)
-        fig.savefig(FIGS / f"wgi_card_{i:02d}.png", dpi=300, bbox_inches="tight", facecolor=IVORY)
+            yy = 0.575 - idx_s * 0.175
+            ax.add_patch(mpatches.FancyBboxPatch((0.08, yy - 0.062), 0.84, 0.132,
+                                                 boxstyle="round,pad=0.01,rounding_size=0.02",
+                                                 facecolor="#F8FAFC", edgecolor=accent, linewidth=1.3))
+            wrapped = textwrap.fill(st, width=54)
+            t = ax.text(0.105, yy + 0.004, wrapped, color="#1E293B", fontsize=11.6, va="center", linespacing=1.35)
+            step_texts.append((t, yy - 0.062, yy + 0.070))
+
+        t_fl = ax.text(0.075, 0.075, "WGI 2026 Sovereign Audit · mutursprache.de (ISSN 3056-6541)", color=SLATE, fontsize=8.4, va="center")
+        t_fr = ax.text(0.925, 0.075, "CC BY-SA 4.0", color=NAVY, fontsize=8.6, fontweight="bold", ha="right", va="center")
+
+        fig.canvas.draw()
+        r = fig.canvas.get_renderer()
+        inv = ax.transData.inverted()
+        bb_big = inv.transform(t_big.get_window_extent(renderer=r))
+        bb_k = inv.transform(t_k.get_window_extent(renderer=r))
+        bb_v = inv.transform(t_v.get_window_extent(renderer=r))
+        bb_fl = inv.transform(t_fl.get_window_extent(renderer=r))
+        bb_fr = inv.transform(t_fr.get_window_extent(renderer=r))
+        assert bb_k[1, 0] < bb_v[0, 0] - 0.03, f"Card {i} header overlap"
+        assert bb_big[0, 0] >= 0.065 and bb_big[1, 0] <= 0.935, f"Card {i} headline overflow"
+        assert bb_fl[1, 0] < bb_fr[0, 0] - 0.03, f"Card {i} footer overlap"
+        for idx_s, (t, y_lo, y_hi) in enumerate(step_texts, 1):
+            bb = inv.transform(t.get_window_extent(renderer=r))
+            assert bb[0, 0] >= 0.09 and bb[1, 0] <= 0.905, f"Card {i} STEP {idx_s} x-overflow"
+            assert bb[0, 1] >= y_lo and bb[1, 1] <= y_hi, f"Card {i} STEP {idx_s} y-overflow"
+
+        fig.savefig(FIGS / f"wgi_card_{i:02d}.png", dpi=300, facecolor=IVORY)
         plt.close(fig)
     print("[OK] Regenerated wgi_card_01.png .. wgi_card_06.png (v2.1.0)")
 
