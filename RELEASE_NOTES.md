@@ -9,7 +9,7 @@ This release preserves `v2.0.0` as an immutable pre-erratum snapshot and ships *
 * **MCC Cascading Recalibration (Check 5):** Preserves assumption-free published-SE cliff (**`72.0%` / `108/150`** inside published `90%` CI; **`54.7%`** within `1 SE`; **9** exact `0.000` failures); retires `89.3%` (`1.578×`) in favor of **`76.0% (114/150)`** (`1.105×` pure off-diag) and **`80.7% (121/150)`** (`1.220×` +LOCF).
 * **Fitch SRM Direct Empirical Noise (Check 3):** Retired `v2.0` `1.80–2.18n` score-correlation proxy band. Direct empirical cross-dimension error correlation (`r = 0.181–0.509`) yields **`1.00n–1.35n`** median `90%` CI (**`52.4%–77.2% ≥ 1.00n`**; **`89.3%–95.6% ≥ 0.50n`**; **India `1.31n–1.81n`**).
 * **Equal-Weight & Global General-Equilibrium Vindication (Checks 1 & 4):** Standardized implied-signal EW drops `VA` rank correlation to **`r_pct = 0.632`** (`P95 = 63.2 pp`; pillar-balanced `r_pct = 0.611`, `60.0 pp`) and lifts India **`+8.05` to `+8.63 pp` (`+0.64–+0.68n`)**. Global General-Equilibrium `No NGO` (`n = 200` move simultaneously) still lifts India **`+7.41 pp` (`+0.585n`)**, clearing Fitch’s `0.50n` cliff.
-* **Native WeasyPrint PDF Rebuild:** Rebuilt all three `v2.1.pdf` assets directly from updated Markdown/HTML sources, fixing the malformed compressed Page-1 stream present in the earlier stamped `v2.1.0` draft upload.
+* **Native WeasyPrint PDF Rebuild:** Rebuilt all three `v2.1.pdf` assets natively via WeasyPrint directly from the updated Markdown and HTML sources.
 
 ---
 
