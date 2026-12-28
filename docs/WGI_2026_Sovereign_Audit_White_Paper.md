@@ -17,7 +17,7 @@
 
 <div class="notice-box">
 <div class="notice-title">METHODOLOGICAL TRANSPARENCY &amp; AI ASSISTANCE DISCLAIMER</div>
-This White Paper—including local Python ingestion of the World Bank WGI 2026 Reproducibility Package and WGI 2024 legacy archive, UCM residual covariance auditing, 16-year MCC scorecard JSON parsing, Fitch SRM notch-transmission modeling, publication figure generation, and manuscript drafting—was directed, executed locally against official primary archives, and verified by Ajay Kumar using Google Gemini. Every weight share, correlated-error multiplier, MCC noise rate, Fitch notch band, vintage revision delta, and figure is directly reproducible from public primary files using the archived scripts in <code>scripts/</code>.
+This White Paper—including local Python ingestion of the World Bank WGI 2026 Reproducibility Package and WGI 2024 legacy archive, UCM residual covariance auditing, 16-year MCC scorecard JSON parsing, Fitch SRM notch-transmission modeling, publication figure generation, and manuscript drafting—was directed, executed locally against official primary archives, and verified by Ajay Kumar using Google Gemini Neon. Every weight share, correlated-error multiplier, MCC noise rate, Fitch notch band, vintage revision delta, and figure is directly reproducible from public primary files using the archived scripts in <code>scripts/</code>.
 </div>
 
 <div class="license-box">

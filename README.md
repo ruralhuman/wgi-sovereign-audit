@@ -159,7 +159,7 @@ wgi-sovereign-audit/
 
 ## AI Transparency &amp; Citation
 
-This audit pipeline, white paper, and visual explainers were directed, executed locally against official primary archives, and verified by **Ajay Kumar** using **Google Gemini** (2026).
+This audit pipeline, white paper, and visual explainers were directed, executed locally against official primary archives, and verified by **Ajay Kumar** using **Google Gemini Neon** (2026).
 
 ```bibtex
 @report{Kumar2026WGISovereignAudit,
