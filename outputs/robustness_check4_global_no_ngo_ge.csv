@@ -1,0 +1,201 @@
+code,name,official_comp_pct,global_no_ngo_comp_pct,delta_ge_pp,delta_ge_fitch_notches
+SAU,Saudi Arabia,55.48,66.47,10.99,0.868
+CHN,China,43.44,54.16,10.71,0.846
+EGY,"Egypt, Arab Rep.",25.87,34.92,9.06,0.716
+HUN,Hungary,58.1,66.55,8.45,0.668
+SLV,El Salvador,36.91,44.97,8.06,0.637
+QAT,Qatar,67.24,75.26,8.02,0.634
+KHM,Cambodia,25.76,33.35,7.59,0.6
+OMN,Oman,59.61,67.03,7.42,0.586
+IND,India,45.44,52.86,7.41,0.585
+PRK,"Korea, Dem. People's Rep.",10.45,17.61,7.15,0.565
+MYS,Malaysia,65.14,72.26,7.12,0.562
+AZE,Azerbaijan,36.21,43.12,6.92,0.546
+PHL,Philippines,40.05,46.83,6.78,0.536
+THA,Thailand,43.53,50.18,6.65,0.525
+SRB,Serbia,41.03,46.65,5.62,0.444
+BHR,Bahrain,51.15,56.75,5.6,0.443
+COG,"Congo, Rep.",12.97,18.48,5.51,0.436
+VNM,Viet Nam,43.71,49.0,5.3,0.419
+MRT,Mauritania,23.12,28.06,4.94,0.39
+TUR,Türkiye,31.42,36.07,4.65,0.367
+ARE,United Arab Emirates,69.56,74.19,4.63,0.366
+GAB,Gabon,28.82,33.44,4.61,0.364
+SWZ,Eswatini,21.08,25.66,4.58,0.362
+DOM,Dominican Republic,55.87,60.26,4.4,0.347
+RWA,Rwanda,54.96,59.18,4.22,0.333
+ETH,Ethiopia,22.13,26.14,4.01,0.317
+BTN,Bhutan,72.69,76.38,3.69,0.292
+SGP,Singapore,88.1,91.53,3.43,0.271
+NIC,Nicaragua,14.47,17.87,3.4,0.268
+ZMB,Zambia,36.54,39.92,3.37,0.267
+LCA,St. Lucia,68.34,71.67,3.33,0.263
+HKG,"Hong Kong SAR, China",77.91,81.22,3.32,0.262
+IRN,"Iran, Islamic Rep.",10.59,13.84,3.25,0.257
+IDN,Indonesia,42.88,46.09,3.21,0.254
+NAM,Namibia,58.98,61.97,2.99,0.236
+MEX,Mexico,30.03,32.99,2.96,0.234
+ERI,Eritrea,5.23,8.17,2.95,0.233
+BWA,Botswana,67.52,70.45,2.93,0.232
+UGA,Uganda,24.62,27.47,2.85,0.225
+MUS,Mauritius,72.89,75.67,2.78,0.219
+ALB,Albania,53.85,56.6,2.75,0.217
+TZA,Tanzania,33.29,36.02,2.73,0.216
+CIV,Côte d’Ivoire,35.84,38.55,2.71,0.214
+TJK,Tajikistan,17.15,19.84,2.7,0.213
+CMR,Cameroon,15.11,17.78,2.68,0.211
+TKM,Turkmenistan,13.81,16.28,2.46,0.194
+LAO,Lao PDR,28.71,31.13,2.42,0.191
+KWT,Kuwait,54.63,57.01,2.38,0.188
+RUS,Russian Federation,15.87,18.06,2.2,0.174
+PAK,Pakistan,16.54,18.71,2.17,0.172
+BHS,"Bahamas, The",68.25,70.18,1.93,0.153
+GEO,Georgia,50.89,52.82,1.92,0.152
+DMA,Dominica,63.85,65.74,1.89,0.15
+KAZ,Kazakhstan,41.66,43.5,1.84,0.145
+MAR,Morocco,39.75,41.41,1.66,0.131
+AGO,Angola,24.04,25.44,1.39,0.11
+VEN,"Venezuela, RB",4.24,5.57,1.33,0.105
+BLZ,Belize,48.16,49.48,1.32,0.104
+GNQ,Equatorial Guinea,11.49,12.77,1.27,0.101
+KEN,Kenya,32.05,33.3,1.25,0.099
+CUB,Cuba,24.33,25.57,1.24,0.098
+TUN,Tunisia,34.48,35.7,1.22,0.097
+PNG,Papua New Guinea,28.9,30.11,1.22,0.096
+AFG,Afghanistan,3.75,4.95,1.2,0.095
+UZB,Uzbekistan,32.22,33.15,0.92,0.073
+USA,United States,71.13,72.03,0.9,0.071
+PSE,West Bank and Gaza,20.12,20.98,0.86,0.068
+AUS,Australia,90.45,91.17,0.72,0.057
+DZA,Algeria,27.24,27.9,0.66,0.052
+BRN,Brunei Darussalam,72.82,73.48,0.66,0.052
+LIE,Liechtenstein,95.26,95.89,0.63,0.049
+JOR,Jordan,49.5,50.04,0.55,0.043
+ABW,Aruba,83.42,83.95,0.53,0.042
+GRD,Grenada,64.76,65.25,0.49,0.039
+MMR,Myanmar,4.38,4.88,0.5,0.039
+KOR,"Korea, Rep.",81.92,82.39,0.47,0.037
+MNE,Montenegro,60.12,60.58,0.46,0.036
+GRL,Greenland,87.31,87.76,0.45,0.035
+GUF,French Guiana,81.97,82.37,0.4,0.032
+BLR,Belarus,18.69,19.1,0.41,0.032
+COD,"Congo, Dem. Rep.",6.9,7.2,0.3,0.024
+JPN,Japan,91.26,91.53,0.28,0.022
+YEM,"Yemen, Rep.",2.61,2.88,0.27,0.021
+SDN,Sudan,2.28,2.53,0.25,0.02
+MAC,"Macao SAR, China",73.85,74.08,0.23,0.018
+MOZ,Mozambique,17.74,17.85,0.11,0.009
+VCT,St. Vincent and the Grenadines,69.64,69.74,0.1,0.008
+BDI,Burundi,9.75,9.82,0.07,0.005
+ISL,Iceland,92.21,92.25,0.03,0.003
+PRT,Portugal,78.3,78.27,-0.03,-0.002
+GRC,Greece,63.23,63.14,-0.09,-0.007
+JEY,"Jersey, Channel Islands",90.35,90.21,-0.14,-0.011
+TCD,Chad,10.07,9.91,-0.16,-0.013
+ISR,Israel,66.96,66.78,-0.18,-0.014
+CYM,Cayman Islands,82.41,82.24,-0.17,-0.014
+CHE,Switzerland,95.61,95.43,-0.18,-0.014
+PRI,Puerto Rico (U.S.),57.8,57.62,-0.19,-0.015
+NER,Niger,17.7,17.49,-0.21,-0.016
+NZL,New Zealand,95.55,95.28,-0.27,-0.021
+LUX,Luxembourg,95.77,95.51,-0.27,-0.021
+MWI,Malawi,36.65,36.37,-0.28,-0.022
+DJI,Djibouti,21.1,20.82,-0.28,-0.022
+COM,Comoros,20.41,20.07,-0.35,-0.027
+MNG,Mongolia,49.52,49.15,-0.37,-0.029
+MLT,Malta,72.23,71.77,-0.46,-0.036
+SSD,South Sudan,2.51,2.04,-0.47,-0.037
+MKD,North Macedonia,54.78,54.27,-0.51,-0.04
+SYR,Syrian Arab Republic,3.49,2.98,-0.51,-0.04
+ZAF,South Africa,50.47,49.88,-0.59,-0.046
+CPV,Cabo Verde,69.14,68.52,-0.62,-0.049
+LBY,Libya,6.32,5.69,-0.63,-0.05
+LBR,Liberia,26.41,25.77,-0.64,-0.05
+CAN,Canada,90.14,89.51,-0.63,-0.05
+BRB,Barbados,79.1,78.47,-0.63,-0.05
+SEN,Senegal,49.29,48.6,-0.68,-0.054
+SLE,Sierra Leone,23.22,22.5,-0.71,-0.056
+ZWE,Zimbabwe,12.42,11.71,-0.71,-0.056
+GHA,Ghana,50.79,50.07,-0.72,-0.057
+BRA,Brazil,41.12,40.38,-0.74,-0.058
+SYC,Seychelles,74.98,74.23,-0.75,-0.06
+CAF,Central African Republic,7.97,7.17,-0.81,-0.064
+WSM,Samoa,72.79,71.98,-0.81,-0.064
+HND,Honduras,24.26,23.42,-0.85,-0.067
+JAM,Jamaica,57.24,56.33,-0.91,-0.072
+FIN,Finland,95.08,94.15,-0.93,-0.073
+NOR,Norway,95.32,94.35,-0.97,-0.076
+KGZ,Kyrgyz Republic,27.03,26.03,-1.01,-0.08
+MDG,Madagascar,21.66,20.61,-1.04,-0.082
+GIN,Guinea,15.73,14.65,-1.08,-0.086
+SOM,Federal Republic of Somalia,2.95,1.84,-1.1,-0.087
+BEN,Benin,39.13,38.03,-1.1,-0.087
+BGR,Bulgaria,53.85,52.65,-1.2,-0.095
+BGD,Bangladesh,22.29,21.05,-1.24,-0.098
+ARG,Argentina,51.84,50.58,-1.27,-0.1
+PAN,Panama,49.58,48.3,-1.29,-0.102
+GUY,Guyana,45.67,44.35,-1.32,-0.104
+IRL,Ireland,90.16,88.82,-1.33,-0.105
+MDV,Maldives,41.6,40.26,-1.34,-0.106
+AUT,Austria,86.22,84.8,-1.42,-0.112
+DNK,Denmark,94.54,93.08,-1.46,-0.116
+NLD,Netherlands,89.76,88.27,-1.49,-0.118
+POL,Poland,73.07,71.5,-1.57,-0.124
+COL,Colombia,37.41,35.82,-1.59,-0.125
+SWE,Sweden,93.36,91.71,-1.65,-0.13
+LBN,Lebanon,17.45,15.79,-1.66,-0.131
+PRY,Paraguay,39.03,37.34,-1.68,-0.133
+HTI,Haiti,7.43,5.74,-1.7,-0.134
+MLI,Mali,12.99,11.25,-1.74,-0.137
+FJI,Fiji,64.37,62.57,-1.8,-0.142
+URY,Uruguay,83.35,81.55,-1.8,-0.142
+TWN,"Taiwan, China",85.93,84.12,-1.81,-0.143
+CZE,Czechia,83.93,82.09,-1.84,-0.145
+TGO,Togo,25.37,23.44,-1.94,-0.153
+TON,Tonga,61.13,59.18,-1.95,-0.154
+FRA,France,77.53,75.54,-1.99,-0.157
+GTM,Guatemala,29.21,27.03,-2.17,-0.172
+CYP,Cyprus,72.16,69.95,-2.21,-0.174
+LSO,Lesotho,38.85,36.64,-2.21,-0.175
+NGA,Nigeria,19.56,17.24,-2.31,-0.183
+LTU,Lithuania,85.49,83.15,-2.35,-0.185
+ROU,Romania,59.19,56.82,-2.37,-0.187
+ITA,Italy,72.34,69.95,-2.39,-0.189
+EST,Estonia,88.79,86.35,-2.44,-0.193
+MDA,Moldova,49.71,47.23,-2.48,-0.196
+GBR,United Kingdom,84.19,81.7,-2.49,-0.197
+IRQ,Iraq,13.21,10.62,-2.59,-0.204
+GMB,"Gambia, The",36.39,33.78,-2.61,-0.206
+PER,Peru,37.8,35.17,-2.64,-0.208
+LKA,Sri Lanka,43.63,40.98,-2.64,-0.209
+SUR,Suriname,45.28,42.59,-2.69,-0.212
+DEU,Germany,86.24,83.45,-2.79,-0.22
+ARM,Armenia,46.55,43.7,-2.85,-0.225
+HRV,Croatia,66.9,64.04,-2.86,-0.226
+ECU,Ecuador,30.67,27.73,-2.94,-0.233
+BOL,Bolivia,23.12,20.16,-2.96,-0.234
+STP,São Tomé and Príncipe,41.32,38.36,-2.96,-0.234
+SVK,Slovak Republic,65.89,62.88,-3.01,-0.238
+BFA,Burkina Faso,24.09,20.89,-3.2,-0.253
+XKX,Kosovo,45.67,42.13,-3.54,-0.28
+TTO,Trinidad and Tobago,51.69,48.05,-3.64,-0.287
+TUV,Tuvalu,67.72,64.03,-3.69,-0.292
+TLS,Timor-Leste,41.47,37.76,-3.71,-0.293
+KIR,Kiribati,63.4,59.69,-3.71,-0.293
+SVN,Slovenia,78.04,74.32,-3.72,-0.294
+FSM,"Micronesia, Fed. Sts.",66.38,62.64,-3.74,-0.296
+CRI,Costa Rica,75.11,71.29,-3.83,-0.302
+GNB,Guinea-Bissau,13.32,9.45,-3.87,-0.306
+BEL,Belgium,83.35,79.41,-3.93,-0.311
+NRU,Republic of Naoero,59.21,55.21,-4.0,-0.316
+LVA,Latvia,79.54,74.96,-4.58,-0.362
+BIH,Bosnia and Herzegovina,36.24,31.29,-4.95,-0.391
+MHL,Marshall Islands,63.18,58.18,-5.0,-0.395
+ESP,Spain,73.53,68.17,-5.35,-0.423
+UKR,Ukraine,33.78,28.23,-5.55,-0.439
+CHL,Chile,74.13,68.47,-5.66,-0.447
+NPL,Nepal,31.08,25.03,-6.06,-0.479
+PLW,Palau,73.91,67.75,-6.17,-0.487
+COK,Cook Islands,70.68,63.6,-7.08,-0.559
+SLB,Solomon Islands,45.52,37.93,-7.6,-0.6
+VUT,Vanuatu,53.19,45.09,-8.1,-0.64

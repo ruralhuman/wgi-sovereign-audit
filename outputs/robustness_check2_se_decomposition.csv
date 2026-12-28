@@ -1,0 +1,7 @@
+dimension,n_sources,n_economies,med_mult_diag25_only,med_mult_within_pillar_pos,med_mult_offdiag_pos_pooled,med_mult_l2o_debiased_psd,med_mult_l2o_shrunk20,india_mult_diag25_only,india_mult_within_pillar_pos,india_mult_offdiag_pos_pooled,india_mult_l2o_debiased_psd
+va,23,208,0.844,1.028,1.122,0.781,0.825,0.852,1.07,1.131,0.773
+pv,13,215,0.86,1.096,1.139,0.829,0.854,0.881,1.17,1.227,0.828
+ge,20,213,0.892,1.045,1.105,0.918,0.929,0.893,1.094,1.142,0.865
+rq,14,213,0.922,1.02,1.083,0.999,1.004,0.914,1.053,1.1,0.975
+rl,25,215,0.895,1.15,1.206,1.01,1.021,0.911,1.216,1.269,1.002
+cc,23,215,0.886,1.057,1.105,0.953,0.962,0.899,1.075,1.146,0.893
