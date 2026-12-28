@@ -171,7 +171,7 @@ This audit pipeline, white paper, and visual explainers were directed, executed 
   institution = {mutursprache},
   issn        = {3056-6541},
   date        = {2026-12-28},
-  url         = {https://github.com/ruralhuman/wgi-sovereign-audit},
+  url         = {https://mutursprache.de/2026/when-perception-noise-moves-sovereign-credit-aid-cliffs-launching-the-wgi-2026-sovereign-audit-v2-1-0/},
   note        = {Audits WGI 2026 UCM, correlated-error SEs, 16-year MCC grant
                  cliffs (FY2012--FY2027), and Fitch Ratings April 2026 SRM;
                  licensed under CC BY-SA 4.0}
