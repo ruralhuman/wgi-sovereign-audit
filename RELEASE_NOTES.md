@@ -1,3 +1,18 @@
+# WGI 2026 Sovereign Audit — `v2.1.0` (Phase 5 Econometric Robustness & Full Native Rebuild)
+
+**Date:** December 28, 2026  
+This release preserves `v2.0.0` as an immutable pre-erratum snapshot and ships **natively rebuilt `v2.1.0` PDFs, regenerated figures (`fig01`–`fig04`, `fig06`), updated WhatsApp cards (`wgi_card_01`–`06`), and synchronized project documentation** reflecting the complete Phase 5 econometric robustness suite.
+
+## Summary of Calibrated Changes (`v2.0 → v2.1`)
+* **Canonical Erratum:** [`docs/ERRATUM_AND_ROBUSTNESS_v2.1.md`](https://github.com/ruralhuman/wgi-sovereign-audit/blob/main/docs/ERRATUM_AND_ROBUSTNESS_v2.1.md) & `outputs/robustness_v21_summary.md`.
+* **SE Inflation Decomposed (Check 2):** Retired `v2.0` `1.44×–1.62×` multipliers. Exact `2025` Bayesian MSE puts pure off-diagonal positive correlation at **`1.083×–1.206×`** (`+8.3%` to `+20.6%`; L2O-debiased `0.781×–1.010×`), or **`1.184×–1.287×`** combined with WGI’s admitted `5.2%–11.5%` LOCF compression (`CC = 1.220×`).
+* **MCC Cascading Recalibration (Check 5):** Preserves assumption-free published-SE cliff (**`72.0%` / `108/150`** inside published `90%` CI; **`54.7%`** within `1 SE`; **9** exact `0.000` failures); retires `89.3%` (`1.578×`) in favor of **`1.105× off-diag bound`** (`1.105×` pure off-diag) and **`1.220× off-diag+LOCF bound`** (`1.220×` +LOCF).
+* **Fitch SRM Direct Empirical Noise (Check 3):** Retired `v2.0` `1.80–2.18n` score-correlation proxy band. Direct empirical cross-dimension error correlation (`r = 0.181–0.509`) yields **`1.00n–1.35n`** median `90%` CI (**`52.4%–77.2% ≥ 1.00n`**; **`89.3%–95.6% ≥ 0.50n`**; **India `1.31n–1.81n`**).
+* **Equal-Weight & Global General-Equilibrium Vindication (Checks 1 & 4):** Standardized implied-signal EW drops `VA` rank correlation to **`r_pct = 0.632`** (`P95 = 63.2 pp`; pillar-balanced `r_pct = 0.611`, `60.0 pp`) and lifts India **`+8.05` to `+8.63 pp` (`+0.64–+0.68n`)**. Global General-Equilibrium `No NGO` (`n = 200` move simultaneously) still lifts India **`+7.41 pp` (`+0.585n`)**, clearing Fitch’s `0.50n` cliff.
+* **Native WeasyPrint PDF Rebuild:** Rebuilt all three `v2.1.pdf` assets directly from updated Markdown/HTML sources, fixing the malformed compressed Page-1 stream present in the earlier stamped `v2.1.0` draft upload.
+
+---
+
 # Release Notes — `v2.0.0` (WGI 2026 Sovereign Audit Complete Publication Suite)
 
 **Date:** December 27, 2026  

@@ -44,7 +44,7 @@ Verify all derived CSV tables (`outputs/`), figures (`figures/`), scripts (`scri
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
-Verify compiled PDFs downloaded from [GitHub Release `v2.0.0`](https://github.com/ruralhuman/wgi-sovereign-audit/releases/tag/v2.0.0) against [`RELEASE_SHA256SUMS.txt`](https://github.com/ruralhuman/wgi-sovereign-audit/releases/download/v2.0.0/RELEASE_SHA256SUMS.txt):
+Verify compiled PDFs downloaded from [GitHub Release `v2.1.0`](https://github.com/ruralhuman/wgi-sovereign-audit/releases/tag/v2.1.0) against [`RELEASE_SHA256SUMS.txt`](https://github.com/ruralhuman/wgi-sovereign-audit/releases/download/v2.1.0/RELEASE_SHA256SUMS.txt):
 
 ```bash
 cd releases && shasum -a 256 -c RELEASE_SHA256SUMS.txt
