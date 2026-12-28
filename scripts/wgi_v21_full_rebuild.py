@@ -607,9 +607,10 @@ def regenerate_figures_and_cards(mcc: dict):
                 ax1.fill_between(yrs, v24, v26, where=(v26 >= v24), interpolate=True, color="#D1FAE5", alpha=0.65, label="Revised Upward (2005–2019)")
                 ax1.fill_between(yrs, v24, v26, where=(v26 < v24),  interpolate=True, color="#FEE2E2", alpha=0.70, label="Revised Downward (2020–2023)")
                 ax1.axvline(2019.5, color=SLATE, ls=":", lw=1.2)
-                ax1.text(2019.2, float(max(v24.max(), v26.max())) + 0.1, "2020\nSign Flip", ha="right", va="top", fontsize=7.8, fontweight="bold", color="#334155")
+                ax1.set_ylim(37.0, 52.2)
+                ax1.text(2019.8, 51.5, "2020\nSign Flip", ha="left", va="top", fontsize=7.8, fontweight="bold", color="#334155")
                 ax1.annotate("2014 → 2023 Trend Swing:\nWGI 2024: +6.19 pp (+0.49n)\nWGI 2026: +0.95 pp (+0.08n)\n(85% of decade gain erased)",
-                             xy=(2023, float(v26.iloc[-1])), xytext=(2009, 38.2),
+                             xy=(2023, float(v26.iloc[-1])), xytext=(2007.8, 37.8),
                              arrowprops=dict(arrowstyle="->", color=CRIMSON, lw=1.2),
                              fontsize=7.3, fontweight="bold", color="#7F1D1D",
                              bbox=dict(boxstyle="round,pad=0.35", facecolor="#FFF5F5", edgecolor=CRIMSON))
