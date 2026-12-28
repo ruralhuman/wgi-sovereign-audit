@@ -1,6 +1,6 @@
 # End-to-End Replication & Verification Guide (WGI 2026 Sovereign Audit `v2.1.0`)
 
-This runbook provides sequential, copy-paste instructions for developers, methodologists, and sovereign risk analysts to reproduce every CSV table, statistical test, dual-panel figure, public sharing infographic card, and publication PDF in **`wgi-sovereign-audit`** (`v2.1.0`).
+This runbook provides sequential, copy-paste instructions for developers, methodologists, and sovereign risk analysts to reproduce every CSV table, statistical test, dual-panel figure, public explainer, and publication PDF in **`wgi-sovereign-audit`** (`v2.1.0`).
 
 > **Source Provenance:** For exact editions, official URLs, and scope of all audited World Bank WGI, U.S. MCC, and Fitch Ratings primary files, see [`docs/SOURCE_DOCUMENTS.md`](./docs/SOURCE_DOCUMENTS.md).
 
@@ -69,21 +69,21 @@ python3 scripts/wgi_phase3c_global_vintage_shock.py
 | Script | Primary Outputs (`outputs/`) | Verified Checksum |
 | :--- | :--- | :--- |
 | `wgi_phase1*.py` &amp; `wgi_phase2*.py` | `india_2025_source_weights_detail.csv`, `global_2025_ucm_vs_equal_weight_illusion.csv`, `india_2025_exact_counterfactuals.csv`, `residual_corr_*_2025.csv`, `india_2025_correlated_se_audit.csv` | India `2025` VA UCM weights: `73.91%` NGO, `25.50%` Commercial, `0.59%` Survey (`GWP 0.28% / +2.598`, `WCY 0.31% / +2.450`); Phase 5 Check 1 std implied-signal EW P95 `63.21 pp` (`VA r_pct = 0.632`, `r_est = 0.048`; pillar-balanced `r_pct = 0.611`), India `+8.05`–`+8.63 pp` (`+0.64–+0.68n`); Phase 5 Check 2 pure off-diag pos. SEs `VA 1.122×`, `PV 1.139×`, `GE 1.105×`, `RQ 1.083×`, `RL 1.206×`, `CC 1.105×` (L2O `0.781×–1.010×`; combined with LOCF `1.184×–1.287×`). |
-| `wgi_phase3_complete_audit.py` | `mcc_fy2012_fy2027_verified_panel.csv`, `mcc_yearly_verified_summary.csv`, `fitch_srm_global_2025_audit.csv` | MCC: `1,377` CYs with SE; `625` decisive (`45.9%` pub 90% CI / `63.7%` true); `150` rejections (`108/150 = 72.0%` pub 90% CI; `82/150 = 54.7%` `<1 SE`; `134/150 = 89.3%` true); `9` exact `0.000` failures; `FY26–27` rescues `11` &amp; `12`. Fitch (`n=206`, Phase 5 Check 3 direct empirical cross-dim error `r=0.181–0.509`): `90%` CI median `1.00n` (`52.4% ≥ 1n`) to `1.35n` (`77.2% ≥ 1n`; India `1.31–1.81n`); Scale-Swap `-0.78n` to `+1.80n` (`64.6% ≥ 0.50n`, `35.9% ≥ 1.00n`). |
+| `wgi_phase3_complete_audit.py` | `mcc_fy2012_fy2027_verified_panel.csv`, `mcc_yearly_verified_summary.csv`, `fitch_srm_global_2025_audit.csv` | MCC: `1,377` CYs with SE; `625` decisive (`46.1%` / `288/625` pub 90% CI; `49.3%` / `308/625` at `1.105×`; `53.4%` / `334/625` at `1.220×` +LOCF); `150` rejections (`108/150 = 72.0%` pub 90% CI; `82/150 = 54.7%` `<1 SE`; `114/150 = 76.0%` at `1.105×`; `121/150 = 80.7%` at `1.220×` +LOCF); `9` exact `0.000` failures; `FY26–27` rescues `11` &amp; `12`. Fitch (`n=206`, Phase 5 Check 3 direct empirical cross-dim error `r=0.181–0.509`): `90%` CI median `1.00n` (`52.4% ≥ 1n`) to `1.35n` (`77.2% ≥ 1n`; India `1.31–1.81n`); Scale-Swap `-0.78n` to `+1.80n` (`64.6% ≥ 0.50n`, `35.9% ≥ 1.00n`). |
 | `wgi_phase3c_global_vintage_shock.py` | `india_2025_fitch_counterfactual_notches.csv`, `fitch_srm_global_vintage_shock_2023.csv`, `fitch_srm_vintage_shock_by_region.csv`, `india_2000_2023_vintage_fitch_notches.csv` | Legacy pctrank calibration (`mid_nm1`): `MAE = 0.0298 pp`. Pure `2023` vintage (`n=199`): median `-0.017n`, `ECA +0.063n` vs. `EAP -0.143n` &amp; `South Asia -0.096n`. India `2014→2023` swing `-5.24 pp` (`-0.41n`); `2025` `No VDM +0.080n`, `No Trio +0.130n`, `No NGO +0.613n PE / +0.585n Global GE (n=200)`. |
 
 ---
 
-## Step 3 — Regenerate Publication Charts, White Paper v2.1, Magazine Guide, &amp; Cards
+## Step 3 — Regenerate Publication Charts, White Paper v2.1, Magazine Guide, &amp; Public Explainers
 
 ```bash
 # 1. Regenerate all 6 dual-panel publication figures (Vector SVG + 300-DPI PNG)
 python3 scripts/wgi_phase4_charts.py
 
-# 2. Rebuild Full White Paper v2.1 (Markdown + 19-page Print-Ready PDF)
+# 2. Rebuild Full White Paper v2.1 (Markdown + 23-page Print-Ready PDF)
 python3 scripts/build_wgi_whitepaper_v2.py
 
-# 3. Rebuild 6 Public Explainers (300-DPI PNG), 12-page Magazine Guide, 7-page Figure Explainers & Repo Docs
+# 3. Rebuild 6 Public Explainers (300-DPI PNG), 12-page Magazine Guide, 6-page Figure Explainers & Repo Docs
 python3 scripts/build_wgi_companion_suite.py
 ```
 
