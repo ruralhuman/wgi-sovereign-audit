@@ -38,7 +38,7 @@ Outputs written to ./outputs/:
   - robustness_v21_summary.md
 
 Usage:
-    cd /Volumes/4tbSuperDrive/v-dem-workspace/wgi-sovereign-audit
+    cd wgi-sovereign-audit
     source .venv/bin/activate
     python3 scripts/wgi_phase5_robustness_checks.py
 """

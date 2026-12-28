@@ -17,7 +17,7 @@ Fixes applied in v2:
 - Fig 6A/B: Moves Panel A callout below data troughs; replaces Panel B legend with direct line label.
 
 Usage:
-    cd /Volumes/4tbSuperDrive/v-dem-workspace/wgi-sovereign-audit
+    cd wgi-sovereign-audit
     python3 scripts/wgi_phase4_charts.py
 """
 from __future__ import annotations

@@ -22,7 +22,7 @@ Fixes every editorial, technical, and typesetting flaw identified in v1.0:
     and Open-Science Replication & Checksums sections.
 
 Usage:
-    cd /Volumes/4tbSuperDrive/v-dem-workspace/wgi-sovereign-audit
+    cd wgi-sovereign-audit
     python3 scripts/build_wgi_whitepaper_v2.py
 """
 from __future__ import annotations

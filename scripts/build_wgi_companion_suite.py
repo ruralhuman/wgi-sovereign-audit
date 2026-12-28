@@ -19,7 +19,7 @@ in a single reproducible run:
 Strict DejaVu font stack guarantees zero Adobe Acrobat font-extraction errors.
 
 Usage:
-    cd /Volumes/4tbSuperDrive/v-dem-workspace/wgi-sovereign-audit
+    cd wgi-sovereign-audit
     pip install pypdfium2 markdown weasyprint
     python3 scripts/build_wgi_companion_suite.py
 """

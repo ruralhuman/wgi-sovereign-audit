@@ -21,7 +21,7 @@ PDF release assets with the verified Phase 5 econometric robustness checks (v2.1
      claims remain outside explicit erratum notices.
 
 Usage:
-    cd /Volumes/4tbSuperDrive/v-dem-workspace/wgi-sovereign-audit
+    cd wgi-sovereign-audit
     source .venv/bin/activate
     python3 scripts/wgi_v21_full_rebuild.py
 """
