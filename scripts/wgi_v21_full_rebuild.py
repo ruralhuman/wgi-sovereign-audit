@@ -79,8 +79,8 @@ def run_mcc_recalibration() -> dict:
     print(f"[INFO] Loaded MCC panel ({len(df)} rows); cols={list(df.columns)[:12]}")
 
     # Identify distance-in-SE column or compute from score / se
-    z_col = next((cols[k] for k in ["abs_z", "z_dist", "dist_se", "concor_z_abs", "abs_score_over_se", "z_score"] if k in cols), None)
-    score_col = next((cols[k] for k in ["concor_score", "concor", "cc_score", "score"] if k in cols), None)
+    z_col = next((cols[k] for k in ["z_to_zero", "abs_z", "z_dist", "dist_se", "concor_z_abs", "abs_score_over_se", "z_score"] if k in cols), None)
+    score_col = next((cols[k] for k in ["concor_val", "concor_score", "concor", "cc_score", "score"] if k in cols), None)
     se_col = next((cols[k] for k in ["concor_se", "wgi_se", "cc_se", "se", "stddev"] if k in cols), None)
 
     if z_col is not None:
@@ -94,8 +94,8 @@ def run_mcc_recalibration() -> dict:
         return res
 
     # Identify ConCor-blocked rejections (150) and decisive rulings (625)
-    blk_col = next((cols[k] for k in ["concor_blocked", "blocked_by_concor", "is_concor_blocked", "only_concor_fail", "concor_block"] if k in cols), None)
-    dec_col = next((cols[k] for k in ["decisive_concor", "is_decisive", "decisive", "concor_decisive"] if k in cols), None)
+    blk_col = next((cols[k] for k in ["decisive_fail_to_pass", "concor_blocked", "blocked_by_concor", "is_concor_blocked", "only_concor_fail", "concor_block"] if k in cols), None)
+    dec_col = next((cols[k] for k in ["decisive_any", "decisive_concor", "is_decisive", "decisive", "concor_decisive"] if k in cols), None)
 
     if blk_col is None:
         # Fallback: infer from boolean columns matching 150 rows
@@ -115,7 +115,7 @@ def run_mcc_recalibration() -> dict:
     z_cmb = Z90 * CC_MULT_COMBINED  # 2.0067 SE
 
     if blk_col:
-        sub_b = df[pd.to_numeric(df[blk_col], errors="coerce") == 1].dropna(subset=["_abs_z"])
+        sub_b = df[df[blk_col].astype(str).str.strip().str.lower().isin(["1", "1.0", "true"])].dropna(subset=["_abs_z"])
         nb = len(sub_b)
         b1 = int((sub_b["_abs_z"] <= 1.0).sum())
         bp = int((sub_b["_abs_z"] <= Z90).sum())
@@ -137,7 +137,7 @@ def run_mcc_recalibration() -> dict:
         )
 
     if dec_col:
-        sub_d = df[pd.to_numeric(df[dec_col], errors="coerce") == 1].dropna(subset=["_abs_z"])
+        sub_d = df[df[dec_col].astype(str).str.strip().str.lower().isin(["1", "1.0", "true"])].dropna(subset=["_abs_z"])
         nd = len(sub_d)
         dp = int((sub_d["_abs_z"] <= Z90).sum())
         do = int((sub_d["_abs_z"] <= z_off).sum())
@@ -169,9 +169,11 @@ def run_mcc_recalibration() -> dict:
     ]
     pd.DataFrame(rows).to_csv(OUT / "robustness_check5_mcc_recalibrated.csv", index=False)
 
-    yr_path = OUT / "mcc_yearly_verified_summary.csv"
-    if yr_path.exists():
-        res["yearly_df"] = pd.read_csv(yr_path)
+    fy_col = next((cols[k] for k in ["fy", "year", "fiscal_year"] if k in cols), None)
+    if dec_col and fy_col:
+        res["yearly_df"] = sub_d.groupby(fy_col)["_abs_z"].apply(lambda x: 100.0 * float((x <= Z90).mean())).reset_index(name="pub90_pct")
+    elif (OUT / "mcc_yearly_verified_summary.csv").exists():
+        res["yearly_df"] = pd.read_csv(OUT / "mcc_yearly_verified_summary.csv")
     return res
 
 
@@ -1357,6 +1359,7 @@ def run_post_build_factcheck():
         ("1.80-2.18n", r"1\.80[–-]2\.18|1\.80[–-]2\.17|90\.8%[–-]94\.7%"),
         ("MCC_89.3%", r"89\.3%[^0-9]*134|134/150|63\.7%|89\.3%`?\)?\s*true"),
         ("VA_r0.05_rank", r"rank correlation collapses to `r = 0\.05`|r = 0\.05"),
+        ("MCC_placeholder", r"off-diag bound|off-diag\+LOCF bound"),
     ]
     issues = 0
     for rel in targets:

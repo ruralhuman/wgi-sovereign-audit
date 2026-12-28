@@ -1,0 +1,3 @@
+subset,n,within_1se_n,within_1se_pct,within_pub90_n,within_pub90_pct,within_offdiag_1105x_n,within_offdiag_1105x_pct,within_offdiag_locf_1220x_n,within_offdiag_locf_1220x_pct
+ConCor_Blocked_Rejections,150,82.0,54.7,108,72.0,114,76.0,121,80.7
+All_Decisive_ConCor_Rulings,625,,,288,46.1,308,49.3,334,53.4
