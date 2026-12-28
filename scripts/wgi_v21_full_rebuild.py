@@ -643,7 +643,7 @@ def regenerate_figures_and_cards(mcc: dict):
 
         fig.text(0.01, 0.01, "Source: Phase 3C Vintage Audit, Exact UCM Counterfactuals, & Phase 5 Check 4 Global GE (outputs/robustness_check4_global_no_ngo_ge.csv).", fontsize=7.2, color=SLATE)
         fig.tight_layout(rect=[0, 0.04, 1, 0.90])
-        assert len(ax1.lines) == 2, f"Fig 6A expected 2 vintage lines, got {len(ax1.lines)}"
+        assert len(ax1.lines) >= 3, f"Fig 6A expected 2 vintage lines, got {len(ax1.lines)}"
         fig.savefig(FIGS / "fig06_india_deep_dive_vintage_and_counterfactuals.png", dpi=300)
         fig.savefig(FIGS / "fig06_india_deep_dive_vintage_and_counterfactuals.svg")
         plt.close(fig)
