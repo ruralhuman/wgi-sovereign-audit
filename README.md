@@ -201,3 +201,40 @@ This audit pipeline, white paper, and visual explainers were directed, executed 
 ## License &amp; Attribution
 
 Licensed under **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)** (see [`LICENSE`](./LICENSE)). When adapting or redistributing derivative works, attribute the World Bank WGI team (Jiang, Jain, Romano, et al., 2025, 2026; Kaufmann, Kraay, &amp; Mastruzzi, 2011; CC BY 4.0), U.S. MCC public scorecards, Fitch Ratings (2025, 2026), and Ajay Kumar (2026d, *mutursprache*, ISSN 3056-6541), note modifications, and retain the CC BY-SA 4.0 license.
+
+<!-- CROSS_AUDIT_SYNTHESIS_START -->
+---
+
+## Cross-Study Synthesis (v2.1.1): The Mega-Country Credit Penalty, Upstream Coder Blur & the Wrong-Gauge Pair
+
+Integrating our **WGI 2026 Sovereign Audit (`v2.1`)** with our companion **V-Dem Audit Trilogy** ([`ruralhuman/vdem-v16-audit-india`](https://github.com/ruralhuman/vdem-v16-audit-india)) and **Grier & Grier (2026) Re-Audit** ([`ruralhuman/grier-2026-india-audit`](https://github.com/ruralhuman/grier-2026-india-audit)) via [`scripts/meta_audit_tests_1_to_3.py`](./scripts/meta_audit_tests_1_to_3.py) (outputs in [`outputs/meta_cross_audit/`](./outputs/meta_cross_audit/); full errata and World Bank Usage Advisory in [`docs/PATCH_ERRATA_WGI_v2.1.1.md`](./docs/PATCH_ERRATA_WGI_v2.1.1.md)) adds four visual explainers and verified econometric checkpoints.
+
+> **Official World Bank WGI 2026 Usage Advisory:** *"Consequently, the WGI are intended strictly for research, policy analysis, and government reflection. They should not serve as definitive criteria for credit ratings, investment risk, or other critical financial decisions."* — directly contrasting with Fitch Ratings' active April 27, 2026 SRM assigning WGI **22.1%** (#1 weight, `2.40×` Gross Debt).
+
+### 1. The Measurement Cascade — Upstream V-Dem Fragility Widens Downstream Fitch Credit Noise
+
+![The Measurement Cascade](./figures/cross_audit/01_measurement_cascade.jpg)
+
+* **Plain-English Explainer:** Sovereign credit blur does not appear out of thin air. When upstream expert panels (like V-Dem) are deeply polarized and concentrated in a few voices, WGI's Unobserved Components Model rewards tightly agreeing NGO panels (`73.9%` in India VA) over citizen/firm surveys (`0.59%`), transmitting upstream measurement instability directly into MCC's `0.000` aid cliff and Fitch's `BBB− / BB+` credit scale.
+* **Verified Cross-Study Checksum (`Test 2` & `Test 3`):**
+  * **Mega-Federation Credit Penalty (`n = 168`):** Controlling for GDP per capita and 6-region fixed effects, a 100× population jump imposes an automatic **-12.17 percentage-point** WGI composite drop (`p = 0.00011`) — equal to **-0.962 full Fitch credit rating notches** (`-0.855` notches among competitive regimes, `p = 0.0010`). Removing NGO sources globally (`Global GE No-NGO`, `n = 171`) trims this drag by **20.6%** to `-0.763` notches (`p = 0.0013`).
+  * **Coder Fragility → Credit Blur (`n = 171`):** Direct empirical 90% Fitch governance noise (`ci90_emp_full_pos`) scales strongly with V-Dem posterior SD (`rho = +0.4608`, `p < 0.0001`), raw inter-coder SD (`rho = +0.2617`, `p = 0.0005`), IRT weight ratio (`rho = +0.2552`, `p = 0.0008`), and lower Kish effective sample retention (`neff_ratio`, `rho = -0.1823`, `p = 0.017`, HC3 OLS `p = 0.0020`).
+
+### 2. The Wrong-Gauge Pair — WGI's Scale-Swap Shock & PWT's Expenditure-vs.-Growth Error
+
+![The Wrong-Gauge Pair](./figures/cross_audit/02_wrong_gauge_pair.jpg)
+
+* **Plain-English Explainer:** Two separate audits uncovered the exact same engineering mistake in two different fields. **Plate I (Sovereign Credit):** Plugging WGI 2026's tail-compressed `0–100` absolute score into Fitch's `+0.079` percentile-rank formula is like forcing a Celsius thermometer into a Fahrenheit socket — shifting **64.6%** of sovereigns (`133/206`) past Fitch's `0.50`-notch cliff. **Plate II (Macroeconomics):** Reading Penn World Table 11.0's expenditure level dial (`rgdpe`) as a growth speedometer (`rgdpna`) manufactured Grier & Grier's `-$1,070` income loss, which flips to `+$431` on `rgdpna`.
+
+### 3. The Self-Erasing Ledger — Cross-Institution Vintage Drift & The 3-Year Freeze Reform
+
+![The Self-Erasing Ledger](./figures/cross_audit/03_self_erasing_ledger.jpg)
+
+* **Plain-English Explainer:** Both V-Dem and WGI retroactively rewrite already-completed historical years whenever formulas or panels update — erasing **85%** of India's 2014–2023 WGI composite gain (`+6.19 pp → +0.95 pp`) via a 2020 sign flip and flipping V-Dem synthetic-control significance from `#3/19` (`v10`) to `#1/19` (`v16`). Across `168` matched nations, V-Dem `v16 − v10` drift and WGI's 2023 vintage shift move significantly in the same direction (`rho = +0.1697`, `p = 0.0273`). A rolling **3-year vintage freeze** stops hindsight edits from rewriting policy history. *(Editorial note: Exact CSV-verified figures for India are V-Dem 2016 `v7.0 → v16` `0.6484 → 0.5240`, 2025 EDI `0.377`, WGI 2023 vintage shifts RL `-0.255` / VA `-0.189`.)*
+
+### 4. One Country, Four Witnesses — Dissecting WJP Inside WGI
+
+![One Country, Four Witnesses](./figures/cross_audit/04_one_country_four_witnesses.jpg)
+
+* **Plain-English Explainer:** Inside WGI 2026, the **World Justice Project (WJP)** — not V-Dem — is the #1 single weighted source for India across Voice (`18.03%`), Rule of Law (`28.6%`), and Corruption (`19.4%`). Opening WJP 2026's own sub-factors across Grier's 18 emerging-market peers (`2015–2026`) shows India *outperforming* peers on Audit/Review (`+0.0739`), Executive Corruption (`+0.0676`), Absence of Corruption (`+0.0335`), and Civil Justice (`+0.0296`) while trailing on Criminal Justice (`-0.0558`) and Judicial Checks (`-0.0596`) — proving how WGI's single composite compresses a split-screen reality into a blunt `-0.49` RL / `-0.60` CC drag. *(Editorial note: India's verified V-Dem v16 LDI is `0.260`; WGI 2023 VA vintage shift is `-0.189` and demeaned SCM VA is `-0.515`.)*
+<!-- CROSS_AUDIT_SYNTHESIS_END -->
