@@ -43,6 +43,15 @@ All six publication-grade dual-panel quantitative figures (`300-DPI PNG` + vecto
 | **Flaw #5** | ![Public Explainer 05](./wgi_card_05.png) | [`wgi_card_05.png`](./wgi_card_05.png) |
 | **Flaw #6** | ![Public Explainer 06](./wgi_card_06.png) | [`wgi_card_06.png`](./wgi_card_06.png) |
 
-*Regenerated via [`scripts/wgi_v21_full_rebuild.py`](../scripts/wgi_v21_full_rebuild.py) · Licensed under CC BY-SA 4.0.*
+## Cover Artwork (18-Page Illustrated Guide)
 
-- `wgi_cover_front_wb_blue.jpg` & `wgi_cover_back_wb_blue.jpg` — Custom institutional-blue watercolor & architectural drafting front (*The Tilted Yardstick*) and back (*Toward Measured Equilibrium*) covers for the 18-page Illustrated Guide.
+* `wgi_cover_front_wb_blue.jpg` & `wgi_cover_back_wb_blue.jpg` — Custom institutional-blue watercolor & architectural drafting front (*The Tilted Yardstick*) and back (*Toward Measured Equilibrium*) covers for *The Wobbling Yardstick*.
+
+## Cross-Study Editorial Plates (`cross_audit/`)
+
+* [`cross_audit/01_measurement_cascade.jpg`](./cross_audit/01_measurement_cascade.jpg) — *The Measurement Cascade* (V-Dem → WGI → MCC / Fitch / SCM).
+* [`cross_audit/02_wrong_gauge_pair.jpg`](./cross_audit/02_wrong_gauge_pair.jpg) — *The Wrong-Gauge Pair* (WGI `0–100` Scale-Swap & PWT `rgdpe`/`rgdpna`).
+* [`cross_audit/03_self_erasing_ledger.jpg`](./cross_audit/03_self_erasing_ledger.jpg) — *The Self-Erasing Ledger* (Retroactive vintage drift & 3-year freeze).
+* [`cross_audit/04_one_country_four_witnesses.jpg`](./cross_audit/04_one_country_four_witnesses.jpg) — *One Country, Four Witnesses* (V-Dem, WGI, WJP, PWT/WDI triangulation).
+
+*Regenerated via [`scripts/wgi_v21_full_rebuild.py`](../scripts/wgi_v21_full_rebuild.py) · Licensed under CC BY-SA 4.0.*

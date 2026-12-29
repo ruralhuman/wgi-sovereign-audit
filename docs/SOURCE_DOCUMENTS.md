@@ -12,8 +12,10 @@ This catalog documents every third-party dataset, scorecard archive, and institu
 | `wgiparameterestimates-2026.xlsx` | WGI 2026 (Sep 2026) | [govindicators.org](https://www.govindicators.org) (CC BY 4.0) | Time-invariant PCA-estimated UCM parameters (`α_k`, `β_k`, `σ_k`) used for exact source-weight shares and India `2025` exact counterfactuals (`No VDM`, `No Trio`, `No NGO`). |
 | `reproducibility-package/` | WGI 2026 (Sep 2026) | World Bank DECIG Policy Indicators Group | Official Stata/data reproducibility files used to cross-verify UCM equations, rescaling rules, and Section 5.2 equal-weight checks. |
 | `wgidataset.dta` | WGI 2024 Legacy (`1996–2023`) | [govindicators.org](https://www.govindicators.org) (CC BY 4.0) | Legacy release containing published `pctrank` column; used to calibrate `mid_nm1` (`MAE = 0.0298 pp`), audit global `2023` vintage revisions (`n = 199`), and trace India’s `2000–2023` sign flip (`Phase 3C`). |
-| *The Worldwide Governance Indicators: Methodology for Measuring Governance Using Perception Data* | Sep 2026 (C. N. Jiang, A. Jain, &amp; T. Romano) | World Bank Group (DECIG) | Primary methodology specification audited for Section 5.2 (equal-weight claim), Section 5.3 (`5.2%–11.5%` LOCF SE compression), and Annex 4 (`Eq. 9–10` independence assumption). |
-| *The Worldwide Governance Indicators: Revised Methodology for Measuring Governance Using Perception Data* | Dec 2025 (C. N. Jiang, A. Jain, T. Romano, &amp; T. Boyce) | World Bank Group (DECIG) | Documents transition to time-invariant PCA parameters and linear `0–100` synthetic-bound rescaling (`Eq. 5`, p. 19). |
+| *The Worldwide Governance Indicators: Methodology for Measuring Governance Using Perception Data* | Sep 2026 (C. N. Jiang, A. Jain, & T. Romano) | World Bank Group (DECIG) | Primary methodology specification audited for Section 5.2 (equal-weight claim), Section 5.3 (`5.2%–11.5%` LOCF SE compression), and Annex 4 (`Eq. 9–10` independence assumption). |
+| *The Worldwide Governance Indicators: Revised Methodology for Measuring Governance Using Perception Data* | Dec 2025 (C. N. Jiang, A. Jain, T. Romano, & T. Boyce) | World Bank Group (DECIG) | Documents transition to time-invariant PCA parameters and linear `0–100` synthetic-bound rescaling (`Eq. 5`, p. 19). |
+
+> **World Bank WGI 2026 Portal Usage Advisory:** Official WGI portal (`worldbank.org/en/publication/worldwide-governance-indicators`) explicitly notes: *"Consequently, the WGI are intended strictly for research, policy analysis, and government reflection. They should not serve as definitive criteria for credit ratings, investment risk, or other critical financial decisions."*
 
 ---
 
@@ -31,7 +33,7 @@ This catalog documents every third-party dataset, scorecard archive, and institu
 | Artifact | Effective Date | Official Source | Role in Audit |
 | :--- | :---: | :--- | :--- |
 | *Sovereign Rating Criteria — Master Criteria* | **27 April 2026** (active) | [Fitch Ratings](https://www.fitchratings.com/sovereigns) | Active 18-variable Sovereign Rating Model (SRM) weights (`WGI = 22.1%`, OLS coef `+0.079`, intercept `+4.877`, pp. 8, 27) and Qualitative Overlay (QO) reliance on WGI margins of error (p. 10). |
-| *Sovereign Rating Criteria* (prior editions) | 15 Sep 2025 &amp; 27 Apr 2020 | Fitch Ratings | Documents six-year WGI weight creep inside Fitch’s SRM (`20.4%` / `+0.075` in 2020 → `22.1%` / `+0.079` in 2026). |
+| *Sovereign Rating Criteria* (prior editions) | 15 Sep 2025 & 27 Apr 2020 | Fitch Ratings | Documents six-year WGI weight creep inside Fitch’s SRM (`20.4%` / `+0.075` in 2020 → `22.1%` / `+0.079` in 2026). |
 | *Interactive Sovereign Rating Model: Analytical Tool for Third Parties — Latest Annual Presentation* | 6 Feb 2025 (R. Shearman) | Fitch Ratings | Empirical SRM-to-final-rating distribution (`38%` exact match, `79%` within `±1` notch, `100%` within `±3` notches as of end-Dec 2024, p. 3). |
 
 ---

@@ -10,7 +10,7 @@ This runbook provides sequential, copy-paste instructions for developers, method
 
 * **Software:** Python `3.11+`, Git, `shasum` (macOS/Linux).
 * **System libraries (macOS WeasyPrint):** If WeasyPrint reports missing shared libraries on macOS, install Cairo/Pango via Homebrew (`brew install pango cairo gdk-pixbuf libffi`). All pure data-audit and Matplotlib scripts run without WeasyPrint.
-* **Runtime expectations:** Complete Phases 1–4 audit pipeline, all 6 charts, all 6 public explainer PNGs, and all 3 publication PDFs execute in under **90 seconds** on Apple Silicon.
+* **Runtime expectations:** Complete Phases 1–4 audit pipeline, all 6 charts, all 6 public explainer PNGs, and all 4 publication PDFs execute in under **90 seconds** on Apple Silicon.
 
 ```bash
 git clone https://github.com/ruralhuman/wgi-sovereign-audit.git
@@ -80,7 +80,7 @@ python3 scripts/wgi_phase3c_global_vintage_shock.py
 # 1. Regenerate all 6 dual-panel publication figures (Vector SVG + 300-DPI PNG)
 python3 scripts/wgi_phase4_charts.py
 
-# 2. Rebuild Full White Paper v2.1 (Markdown + 23-page Print-Ready PDF)
+# 2. Rebuild Full White Paper v2.1 (Markdown + Print-Ready PDF)
 python3 scripts/build_wgi_whitepaper_v2.py
 
 # 3. Rebuild 6 Public Explainers (300-DPI PNG), 12-page Magazine Guide, 6-page Figure Explainers & Repo Docs
@@ -97,7 +97,7 @@ Verify all tracked scripts, CSV outputs, figures, public explainers, and documen
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
-If you downloaded the compiled PDF bundle from [GitHub Release `v2.1.0`](https://github.com/ruralhuman/wgi-sovereign-audit/releases/tag/v2.1.0) into `./releases/`, verify all three PDFs with:
+If you downloaded the compiled PDF bundle from [GitHub Release `v2.1.0`](https://github.com/ruralhuman/wgi-sovereign-audit/releases/tag/v2.1.0) into `./releases/`, verify all four PDFs with:
 
 ```bash
 cd releases && shasum -a 256 -c RELEASE_SHA256SUMS.txt
@@ -130,3 +130,9 @@ python3 scripts/build_wgi_illustrated_guide.py \
 
 - **Output PDF:** `releases/The_Wobbling_Yardstick_WGI_2026_Illustrated_Guide_mutursprache-v2.1.pdf` (**18 pages**, 13 bespoke 220-DPI institutional-blue charts, zero private paths or `file://` URIs verified via `pypdf`).
 - **HTML Preview:** `docs/The_Wobbling_Yardstick_WGI_2026_Illustrated_Guide.html`
+
+### Optional Cross-Study Synthesis (Tests 1–3, `v2.1.1`)
+
+```bash
+python3 scripts/meta_audit_tests_1_to_3.py --workspace .. --out-dir outputs/meta_cross_audit
+```
