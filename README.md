@@ -238,3 +238,8 @@ Integrating our **WGI 2026 Sovereign Audit (`v2.1`)** with our companion **V-Dem
 
 * **Plain-English Explainer:** Inside WGI 2026, the **World Justice Project (WJP)** — not V-Dem — is the #1 single weighted source for India across Voice (`18.03%`), Rule of Law (`28.6%`), and Corruption (`19.4%`). Opening WJP 2026's own sub-factors across Grier's 18 emerging-market peers (`2015–2026`) shows India *outperforming* peers on Audit/Review (`+0.0739`), Executive Corruption (`+0.0676`), Absence of Corruption (`+0.0335`), and Civil Justice (`+0.0296`) while trailing on Criminal Justice (`-0.0558`) and Judicial Checks (`-0.0596`) — proving how WGI's single composite compresses a split-screen reality into a blunt `-0.49` RL / `-0.60` CC drag. *(Editorial note: India's verified V-Dem v16 LDI is `0.260`; WGI 2023 VA vintage shift is `-0.189` and demeaned SCM VA is `-0.515`.)*
 <!-- CROSS_AUDIT_SYNTHESIS_END -->
+
+## Germany WGI Ceiling & Band-Overlap Note
+
+* **High-ceiling stability:** Across 1996–2025, Germany `GOV_WGI_RL.EST` stays tightly compressed (~93rd–95th percentile globally; `2014` `1.719` → `2025` `1.604`, `Δ = -0.115`), with recent standard errors (`~0.15`) larger than most annual swings.
+* **Overlapping bands & cohort DiD:** Adjacent `GOV_WGI_RL.SC_LB`–`SC_UB` bands overlap across 2015–2025, and `did_vs_median_prev` sign flips depend heavily on whether the benchmark is global, EU ex-DEU, or high-income ex-DEU.
