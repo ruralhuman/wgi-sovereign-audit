@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this audit repository, scripts, white paper, or visual explainers, please cite it as below."
 type: software
 title: "WGI 2026 Sovereign Audit: From Perception Noise to Sovereign Credit & Aid Cliffs"
-version: "2.1.0"
-date-released: "2026-12-28"
+version: "2.1.1"
+date-released: "2027-01-02"
 license: "CC-BY-SA-4.0"
 repository-code: "https://github.com/ruralhuman/wgi-sovereign-audit"
 url: "https://mutursprache.de"
